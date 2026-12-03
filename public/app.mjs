@@ -4,6 +4,7 @@ import {trainingTemplates,graphicTemplates,applyDrill,graphicSvg} from "./templa
 const theme=document.querySelector("#theme");try{document.body.classList.toggle("light",localStorage.getItem("ft-theme")==="light");}catch{}
 theme?.addEventListener("click",()=>{const light=document.body.classList.toggle("light");try{localStorage.setItem("ft-theme",light?"light":"dark");}catch{}});
 const root=document.querySelector("#app");
+for(const el of document.querySelectorAll("[data-library-formation]")){if(el.dataset.libraryFormation==="2")el.selectedIndex=1;const update=()=>{const img=document.querySelector('[data-library-image="'+el.dataset.libraryFormation+'"]');img.src=el.value;img.alt=el.selectedOptions[0].textContent+" diagram";};el.addEventListener("change",update);update();}
 if(root)start().catch(e=>{root.textContent="Editor could not start: "+e.message;});
 async function start(){
  const cfg=JSON.parse(root.dataset.config),locale=cfg.locale;
