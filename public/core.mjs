@@ -19,6 +19,13 @@ export function newProject(count=11,preset=presets[count][0],id=crypto.randomUUI
 const isColor=v=>typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v);
 const string=(v,max)=>typeof v==="string"&&v.length<=max;
 const point=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1;
+export const phaseKeys=["possession","defending","pressing","retreat"];
+export function capturePhase(p){return {positions:p.players.filter(x=>!x.bench).map(({id,x,y})=>({id,x,y})),marks:structuredClone(p.marks)};}
+export function usePhase(p,key){const phase=p.phases?.[key];if(!phase)throw Error("No saved tactical state");const q=structuredClone(p),positions=new Map(phase.positions.map(x=>[x.id,x]));for(const x of q.players){const pos=positions.get(x.id);if(pos&&!x.locked&&!x.bench){x.x=pos.x;x.y=pos.y;}}q.marks=structuredClone(phase.marks);return q;}
+export function trimPhaseReferences(p){if(!p.phases)return;const ids=new Set(p.players.map(x=>x.id));for(const phase of Object.values(p.phases))phase.positions=phase.positions.filter(x=>ids.has(x.id));if(p.report){for(const k of ["actual","planned"])if(p.report[k])for(const id of Object.keys(p.report[k]))if(!ids.has(id))delete p.report[k][id];}}
+export function matchReportRows(p,labels){const r=p.report||{},rows=[];for(const [k,label] of [["opponent",labels.opponent],["score",labels.score],["notes",labels.notes],["custom",labels.custom]])if(r[k])rows.push([label,r[k],"",""]);for(const x of p.players.filter(x=>x.side==="home"))rows.push([x.number+" "+x.name,x.role,Object.hasOwn(r.actual||{},x.id)?String(r.actual[x.id]):"",Object.hasOwn(r.planned||{},x.id)?String(r.planned[x.id]):""]);for(const e of p.events){const x=p.players.find(v=>v.id===e.player);rows.push([labels.event,(x?.name||"")+" · "+e.type+" · "+e.minute+"'","",""]);}return rows;}
+export function reportMinutes(raw,players){const ids=new Set(players.map(x=>x.id)),result=Object.create(null);if(raw===undefined)return result;if(!raw||Array.isArray(raw)||typeof raw!=="object")throw Error("Invalid report minutes");for(const [id,v] of Object.entries(raw)){if(!ids.has(id)||typeof v!=="number"||!Number.isFinite(v)||v<0||v>180)throw Error("Invalid report minutes");result[id]=v;}return result;}
+
 export function validateProject(p){
  if(!p||p.schemaVersion!==3||!string(p.id,80)||!string(p.title,120)||!Object.hasOwn(presets,p.count)||!Number.isSafeInteger(p.revision)||p.revision<0)throw Error("Invalid project");
  rowsFor(p.preset,p.count);
@@ -30,7 +37,9 @@ export function validateProject(p){
  for(const f of p.frames){if(!Array.isArray(f)||f.length>80||!f.every(x=>point(x)&&playerIds.has(x.id)))throw Error("Invalid frame");}
  for(const e of p.events){if(!playerIds.has(e.player)||!string(e.type,32)||!string(e.minute,12))throw Error("Invalid event");}
  if(p.players.filter(x=>x.side==="home"&&!x.bench).length!==p.count)throw Error("Invalid starting player count");
- return {schemaVersion:3,id:p.id,title:p.title,count:p.count,preset:p.preset,style:p.style,orientation:p.orientation,direction:p.direction,home:p.home,away:p.away,gk:p.gk,kit:p.kit,players:p.players.map(({id,name,number,role,x,y,side,bench,captain,locked,hidden,group})=>({id,name,number,role,x,y,side,bench,captain,locked,hidden,...(group?{group}:{})})),marks:p.marks.map(({id,type,points,color,label,group,hidden,locked})=>({id,type,points:points.map(({x,y})=>({x,y})),color,label,...(group?{group}:{}),...(hidden?{hidden:true}:{}),...(locked?{locked:true}:{})})),frames:p.frames.map(f=>f.map(({id,x,y})=>({id,x,y}))),events:p.events.map(({player,type,minute})=>({player,type,minute})),revision:p.revision};
+ const phases=Object.create(null);if(p.phases!==undefined){if(!p.phases||Array.isArray(p.phases)||typeof p.phases!=="object")throw Error("Invalid tactical states");for(const [key,value] of Object.entries(p.phases)){if(!phaseKeys.includes(key)||!value||!Array.isArray(value.positions)||value.positions.length>80||!Array.isArray(value.marks)||value.marks.length>300)throw Error("Invalid tactical state");const seen=new Set();for(const pos of value.positions){if(!point(pos)||!playerIds.has(pos.id)||seen.has(pos.id))throw Error("Invalid tactical state position");seen.add(pos.id);}const validated=validateProject({...p,phases:undefined,report:undefined,marks:value.marks,frames:[],events:[]});phases[key]={positions:value.positions.map(({id,x,y})=>({id,x,y})),marks:validated.marks};}}
+ let report;if(p.report!==undefined){const r=p.report;if(!r||typeof r!=="object"||Array.isArray(r)||!string(r.opponent??"",120)||!string(r.score??"",40)||!string(r.notes??"",1000)||!string(r.custom??"",250))throw Error("Invalid match report");report={opponent:r.opponent??"",score:r.score??"",notes:r.notes??"",custom:r.custom??"",actual:reportMinutes(r.actual,p.players),planned:reportMinutes(r.planned,p.players)};}
+ return {schemaVersion:3,id:p.id,title:p.title,count:p.count,preset:p.preset,style:p.style,orientation:p.orientation,direction:p.direction,home:p.home,away:p.away,gk:p.gk,kit:p.kit,...(Object.keys(phases).length?{phases}:{}),...(report?{report}:{}),players:p.players.map(({id,name,number,role,x,y,side,bench,captain,locked,hidden,group})=>({id,name,number,role,x,y,side,bench,captain,locked,hidden,...(group?{group}:{})})),marks:p.marks.map(({id,type,points,color,label,group,hidden,locked})=>({id,type,points:points.map(({x,y})=>({x,y})),color,label,...(group?{group}:{}),...(hidden?{hidden:true}:{}),...(locked?{locked:true}:{})})),frames:p.frames.map(f=>f.map(({id,x,y})=>({id,x,y}))),events:p.events.map(({player,type,minute})=>({player,type,minute})),revision:p.revision};
 }
 export function parseProject(text){if(text.length>500000)throw Error("File too large");return validateProject(JSON.parse(text));}
 // Preserve identity and locked coordinates; retain starters before recruiting reserves.
@@ -97,7 +106,7 @@ export function pitchSvg(p,{transparent=false,selected="",interactive=false}={})
 /** Anonymous sharing removes all user-defined text, not only display names. */
 export function anonymousProject(project){
  const q=validateProject(project), ids=new Map(),groups=new Map();const groupFor=g=>{if(!g)return undefined;if(!groups.has(g))groups.set(g,crypto.randomUUID());return groups.get(g);};
- q.id=crypto.randomUUID();q.title="Shared lineup";q.revision=0;
+ q.id=crypto.randomUUID();q.title="Shared lineup";q.revision=0;delete q.phases;delete q.report;
  const roles=new Set(["GK","DF","MF","FW","SUB"]);
  q.players=q.players.map((p,i)=>{const id=crypto.randomUUID();ids.set(p.id,id);const role=roles.has(p.role)?p.role:(p.bench?"SUB":"Player");return {...p,id,role,name:role,number:String(i+1),group:groupFor(p.group)};});
  q.marks=q.marks.map(m=>({...m,id:crypto.randomUUID(),label:"",group:groupFor(m.group)}));
