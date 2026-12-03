@@ -90,3 +90,14 @@ footer{padding-block:24px;margin-top:0}.library-page .tiles{grid-template-column
 .pitch svg [data-mark]{cursor:grab}.pitch svg [data-mark]:active{cursor:grabbing}.pitch svg [data-mark]:focus-visible{outline:none;filter:drop-shadow(0 0 4px #c9fb72)}.mark-properties{margin:8px 0}.mark-properties label{display:flex;align-items:center;gap:6px}.mark-properties input[type=color]{height:38px}.mark-properties input[type=checkbox]{flex:none}.layer-item:focus-within{outline:2px solid var(--accent);outline-offset:1px}.canvas-status:focus-visible{outline:2px solid var(--accent)}
 
 @media(prefers-reduced-motion:reduce){.pitch svg *{animation:none!important;transition:none!important}}
+
+/* Reserve the initial editor canvas before the client module hydrates. */
+.editor-loading{min-height:inherit;display:grid;place-items:center;padding:24px;border:1px dashed var(--line);border-radius:12px;background:var(--panel);color:var(--muted);font-weight:700;text-align:center}
+.pitch{min-height:550px}
+.studio[data-orientation=horizontal] .pitch{min-height:350px}
+@media(max-width:820px){
+ .pitch{min-height:min(51vh,500px)}
+ .studio[data-orientation=horizontal] .pitch{min-height:min(35vh,350px)}
+ .editor-page #app[data-mode=tactics]{min-height:2400px}
+ .editor-page #app[data-mode=templates]{min-height:3600px}
+}
