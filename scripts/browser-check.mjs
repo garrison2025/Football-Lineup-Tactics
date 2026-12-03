@@ -43,10 +43,11 @@ try{
   }
  }
  console.log("Browser: 320/430px mobile workspace tab navigation passed.");
- await capture("mobile-lineup");
+ await evaluate('document.querySelector("#more-actions").click()');assert.equal(await evaluate('document.querySelector("#more-actions").getAttribute("aria-expanded")'),"true");assert.ok(await evaluate('document.querySelector("#save").getBoundingClientRect().height>0'));await evaluate('document.querySelector("#more-actions").click()');await evaluate('document.querySelector("#edit-selected").click()');assert.equal(await evaluate('document.querySelector("#studio").dataset.tab'),"squad");await evaluate('document.querySelector("[data-tab=pitch]").click()');await capture("mobile-lineup");
  await send("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
  await load("/");
  assert.equal(await evaluate('document.querySelectorAll("#pitch [data-kit-shape]").length'),11);assert.ok(await evaluate('document.querySelectorAll(".formation-card").length>=5'));assert.equal(await evaluate('document.querySelectorAll(".canvas-dock button").length'),8);await capture("desktop-lineup-dark");await evaluate('Array.from(document.querySelectorAll("[data-formation]")).find(b=>b.dataset.formation==="4-4-2").click()');assert.equal(await evaluate('document.querySelector("#preset").value'),"4-4-2");await evaluate('document.querySelector("#theme").click()');await capture("desktop-lineup-light");await evaluate('document.querySelector("#theme").click()');
+ await evaluate('document.querySelector("[data-pitch-style=indoor]").click()');assert.equal(await evaluate('document.querySelector("#style").value'),"indoor");await evaluate('document.querySelector("[data-pitch-style=grass]").click()');await evaluate('document.querySelector(".palette-card").click()');
  const change=async(id,value)=>evaluate('(()=>{const el=document.getElementById('+JSON.stringify(id)+');el.value='+JSON.stringify(value)+';el.dispatchEvent(new Event("change",{bubbles:true}));return true})()');
  const click=async(id)=>evaluate('document.getElementById('+JSON.stringify(id)+').click()');
  await change("name","Test goalkeeper");assert.match(await evaluate('document.querySelector("#starting-xi").textContent'),/Test goalkeeper/);
@@ -57,16 +58,16 @@ try{
  await load("/");assert.match(await evaluate('document.querySelector("#starting-xi").textContent'),/Test goalkeeper/);
  // Verify actual lineup download dimensions (not only the matchday renderer).
  await send("Page.setDownloadBehavior",{behavior:"allow",downloadPath:dir});
- await evaluate('document.querySelector("[data-inspector=export]").click()');assert.equal(await evaluate('document.querySelector("#export-lineup").hidden'),false);await change("resolution","1080x1350");await click("png");
+ await evaluate('document.querySelector("[data-inspector=export]").click()');assert.equal(await evaluate('document.querySelector("#export-lineup").hidden'),false);await change("resolution","1080x1350");assert.equal(await evaluate('document.querySelector("#export-preview-image").getAttribute("width")'),"1080");assert.equal(await evaluate('document.querySelector("#export-preview-image").getAttribute("height")'),"1350");assert.ok(await evaluate('document.querySelector("#export-preview-image").src.startsWith("data:image/svg+xml")'));await capture("desktop-export");await click("png");
  await until(async()=> (await readdir(dir)).includes("lineup-1080x1350.png"),"lineup portrait download",20000);
  const portrait=await readFile(join(dir,"lineup-1080x1350.png"));assert.equal(portrait.subarray(0,8).toString("hex"),"89504e470d0a1a0a");assert.equal(portrait.readUInt32BE(16),1080);assert.equal(portrait.readUInt32BE(20),1350);
  await change("resolution","4096");await click("png");
  await until(async()=> (await readdir(dir)).includes("lineup-2867x4096.png"),"lineup 4K download",30000);
  const fourK=await readFile(join(dir,"lineup-2867x4096.png"));assert.equal(fourK.readUInt32BE(16),2867);assert.equal(fourK.readUInt32BE(20),4096);
  console.log("Browser: lineup portrait and 4K longest-edge PNG downloads verified.");
- await load("/tactics-board/");await capture("desktop-tactics");assert.equal(await evaluate('document.querySelector("#drill-list").options.length'),36);await click("apply-drill");assert.match(await evaluate('document.querySelector("#pitch").innerHTML'),/Near-post run/);
+ await load("/tactics-board/");await capture("desktop-tactics");assert.equal(await evaluate('document.querySelectorAll("#training-templates .template-card").length'),6);await evaluate('document.querySelector("#training-templates .template-card").click()');assert.equal(await evaluate('document.querySelector("#drill-list").options.length'),36);await click("apply-drill");assert.match(await evaluate('document.querySelector("#pitch").innerHTML'),/Near-post run/);
  await until(async()=>/Saved locally/.test(await evaluate('document.querySelector("#status").textContent')),"tactics autosave");
- await load("/lineup-templates/");assert.equal(await evaluate('document.querySelector("#graphic-list").options.length'),30);assert.ok(await evaluate('document.querySelector("#graphic-preview svg")!==null'));assert.equal(await evaluate('document.querySelectorAll("#sheet-table tbody tr").length'),11);
+ await load("/lineup-templates/");assert.equal(await evaluate('document.querySelectorAll("#matchday-studio .template-card").length'),5);await evaluate('document.querySelector("#matchday-studio .template-card").click()');await evaluate('document.querySelector("#matchday-studio").scrollIntoView({block:"start"})');await capture("template-gallery");assert.equal(await evaluate('document.querySelector("#graphic-list").options.length'),30);assert.ok(await evaluate('document.querySelector("#graphic-preview svg")!==null'));assert.equal(await evaluate('document.querySelectorAll("#sheet-table tbody tr").length'),11);
  await send("Page.setDownloadBehavior",{behavior:"allow",downloadPath:dir});await click("graphic-png");await until(async()=> (await readdir(dir)).includes("matchday.png"),"graphic PNG download",20000);
  const bytes=await readFile(join(dir,"matchday.png"));assert.equal(bytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a");assert.equal(bytes.readUInt32BE(16),1080);assert.equal(bytes.readUInt32BE(20),1080);
  assert.deepEqual(errors,[]);console.log("Browser: edit, undo/redo, formation, IndexedDB reload, drill application, matchday template rendering and valid 1080×1080 PNG export passed.");
