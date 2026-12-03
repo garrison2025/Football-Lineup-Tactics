@@ -17,7 +17,11 @@ jobs:
           node-version: '22'
       - run: npm run check
       - run: node --check public/app.mjs
+      - name: Install pinned axe audit tool (CI only)
+        run: npm install --prefix "$RUNNER_TEMP/football-axe" --no-save --no-package-lock axe-core@4.14.1
       - run: node scripts/browser-check.mjs
+        env:
+          AXE_SOURCE: ${{ runner.temp }}/football-axe/node_modules/axe-core/axe.min.js
       - uses: actions/upload-artifact@v4
         with:
           name: preview-dist
@@ -28,3 +32,36 @@ jobs:
           name: ui-screenshots
           path: artifacts/ui
           retention-days: 7
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build
+      - name: Install pinned test-only tools
+        run: npm install --prefix "$RUNNER_TEMP/football-qa" --no-save --no-package-lock lighthouse@13.6.0 playwright@1.58.2
+      - name: Install browser engines
+        run: |
+          "$RUNNER_TEMP/football-qa/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - run: node scripts/quality-check.mjs
+        env:
+          QA_DIR: ${{ runner.temp }}/football-qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-reports
+          path: artifacts/quality
+          retention-days: 14
+  live-release:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/verify-live.mjs
