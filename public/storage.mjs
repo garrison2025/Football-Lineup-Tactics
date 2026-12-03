@@ -22,3 +22,10 @@ export function saveProject(db,p,expected){
 }
 export function versions(db,id){return new Promise((resolve,reject)=>{const r=db.transaction("snapshots").objectStore("snapshots").get(id);r.onsuccess=()=>resolve(r.result?.versions||[]);r.onerror=()=>reject(r.error);});}
 export function deleteProject(db,id,expected){return new Promise((resolve,reject)=>{const tx=db.transaction(["projects","snapshots"],"readwrite"),s=tx.objectStore("projects");let error;tx.oncomplete=()=>resolve();tx.onabort=()=>reject(error||tx.error);const r=s.get(id);r.onsuccess=()=>{if(r.result?.project.revision!==expected){error=Error("Project changed in another tab.");tx.abort();return;}s.delete(id);tx.objectStore("snapshots").delete(id);};});}
+export function restoreBackup(db,text){
+ if(typeof text!=="string"||text.length>10000000)throw Error("Backup exceeds 10 MB");
+ const parsed=JSON.parse(text);if(parsed?.schemaVersion!==3||!Array.isArray(parsed.projects)||!parsed.projects.length||parsed.projects.length>5000)throw Error("Invalid project backup");
+ // Validate the entire backup before any write. Always restore as independent copies.
+ const copies=parsed.projects.map(raw=>({...parseProject(JSON.stringify(raw)),id:crypto.randomUUID(),revision:1}));
+ return new Promise((resolve,reject)=>{const tx=db.transaction("projects","readwrite"),s=tx.objectStore("projects");tx.oncomplete=()=>resolve(copies.length);tx.onabort=()=>reject(tx.error||Error("Restore aborted"));for(const project of copies)s.add({id:project.id,project,updated:Date.now()});});
+}
