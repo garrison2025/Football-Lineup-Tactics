@@ -33,6 +33,11 @@ try{
   assert.deepEqual(errors,[],r.path+" uncaught exception");
  }
  console.log("Browser: 48/48 pages at 390px, expected defaults, runtime anchors and no page overflow.");
+ await load("/");
+ assert.equal(await evaluate('document.querySelector("link[rel=icon][sizes=any]").getAttribute("href")'),"/brand-v3/icon.svg");
+ for(const file of ["icon.svg","icon-32.png","favicon.ico","apple-touch-icon.png"]){const res=await fetch("http://127.0.0.1:4173/brand-v3/"+file);assert.ok(res.ok,file);}
+ assert.ok(await evaluate('Promise.all(["/brand-v3/icon.svg","/brand-v3/icon-32.png","/brand-v3/favicon.ico","/brand-v3/apple-touch-icon.png"].map(async src=>{const i=new Image();i.src=src;await i.decode();return i.naturalWidth>0})).then(a=>a.every(Boolean))'));console.log("Browser: versioned SVG, PNG, ICO and Apple icon decoded.");
+
  for(const width of [320,430]){
   await send("Emulation.setDeviceMetricsOverride",{width,height:844,deviceScaleFactor:1,mobile:true});await load("/");
   assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'));
