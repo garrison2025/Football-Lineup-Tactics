@@ -83,3 +83,5 @@ footer{padding-block:24px;margin-top:0}.library-page .tiles{grid-template-column
 .video-controls{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.video-controls progress{width:100px;accent-color:var(--accent)}.video-controls button{min-height:38px}.video-controls .status{flex:1;min-width:120px}@media(max-width:820px){.video-controls button{min-height:44px}}
 
 .comparison-stats{color:var(--muted);font-size:12px;text-align:center;margin-top:12px}
+
+.team-actions{margin:12px 0}.team-actions select{min-width:200px;flex:1}.team-actions button{min-height:38px}@media(max-width:820px){.team-actions select{width:100%}.team-actions button{min-height:44px;flex:1 1 40%}}
