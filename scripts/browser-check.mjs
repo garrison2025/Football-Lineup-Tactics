@@ -25,12 +25,15 @@ try{
  await mkdir("artifacts/ui",{recursive:true});
  const capture=async name=>{const shot=await send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});await writeFile("artifacts/ui/"+name+".png",Buffer.from(shot.data,"base64"));};
  const routes=JSON.parse(await readFile("config/seo-routes.json","utf8")).routes;
+ const auditResults=[];const axeSource=process.env.AXE_SOURCE?await readFile(process.env.AXE_SOURCE,"utf8"):null;
+ async function axePage(path,state){if(!axeSource)return;await evaluate(axeSource+"\n;true");const a=await evaluate('axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]}}).then(x=>({violations:x.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:x.incomplete.map(v=>v.id)}))');auditResults.push({path,state,...a});console.log("axe",path,state,a.violations.map(v=>v.id+":"+v.nodes.length).join(",")||"no violations");}
+
  for(const r of routes){
   await load(r.path,r.toolMode==="formation-library");
   const result=await evaluate('({title:document.title,anchors:'+JSON.stringify(r.moduleAnchors)+'.filter(x=>!document.querySelector(x)),width:document.documentElement.scrollWidth,viewport:innerWidth,players:document.querySelectorAll("#pitch [data-player]").length})');
   assert.equal(result.title,r.title,r.path);assert.deepEqual(result.anchors,[],r.path+" missing actual anchors");assert.ok(result.width<=result.viewport+1,r.path+" horizontal overflow "+result.width+"/"+result.viewport);
   if(r.defaultPlayerCount)assert.equal(result.players,r.defaultPlayerCount,r.path+" player count");
-  assert.deepEqual(errors,[],r.path+" uncaught exception");
+  assert.deepEqual(errors,[],r.path+" uncaught exception");if(axeSource&&["/","/es/","/pt/","/tactics-board/","/lineup-templates/","/formations/"].includes(r.path))await axePage(r.path,"mobile-default");
  }
  console.log("Browser: 48/48 pages at 390px, expected defaults, runtime anchors and no page overflow.");
  await load("/es/");assert.equal(await evaluate('document.querySelector("#style option[value=grass]").textContent'),"Césped");assert.equal(await evaluate('document.querySelector("#swap").textContent'),"Sustituir");
@@ -96,5 +99,5 @@ try{
  const sheet=await evaluate('(async()=>{const {graphicTemplates,graphicSvg}=await import("/templates.mjs"),{newProject}=await import("/core.mjs"),p=newProject();p.title="Example FC";const c=document.createElement("canvas");c.width=1500;c.height=1800;const ctx=c.getContext("2d");ctx.fillStyle="#101820";ctx.fillRect(0,0,c.width,c.height);for(let i=0;i<graphicTemplates.length;i++){const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(graphicSvg(p,graphicTemplates[i],{opponent:"Example United",score:"2 – 1",detail:"Sample match",subtitle:"EXAMPLE ONLY"}));await im.decode();ctx.drawImage(im,(i%5)*300+6,Math.floor(i/5)*300+6,288,288);}return c.toDataURL("image/png").split(",")[1];})()');await writeFile("artifacts/ui/poster-contact-sheet.png",Buffer.from(sheet,"base64"));
 
  const bytes=await readFile(join(dir,"matchday.png"));assert.equal(bytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a");assert.equal(bytes.readUInt32BE(16),1080);assert.equal(bytes.readUInt32BE(20),1080);
- assert.deepEqual(errors,[]);console.log("Browser: edit, undo/redo, formation, IndexedDB reload, drill application, matchday template rendering and valid 1080×1080 PNG export passed.");
+ if(axeSource){await axePage("/lineup-templates/","desktop");await writeFile("artifacts/ui/axe-report.json",JSON.stringify(auditResults,null,2));}assert.deepEqual(errors,[]);console.log("Browser: edit, undo/redo, formation, IndexedDB reload, drill application, matchday template rendering and valid 1080×1080 PNG export passed.");
 }catch(e){console.error("Chrome diagnostics:",chromeLog);throw e;}finally{socket?.close();chrome.kill();server.kill();await sleep(500);await rm(dir,{recursive:true,force:true}).catch(()=>{});}
