@@ -68,6 +68,9 @@ try{
  const fourK=await readFile(join(dir,"lineup-2867x4096.png"));assert.equal(fourK.readUInt32BE(16),2867);assert.equal(fourK.readUInt32BE(20),4096);
  console.log("Browser: lineup portrait and 4K longest-edge PNG downloads verified.");
  await load("/tactics-board/");await capture("desktop-tactics");
+ assert.ok(await evaluate('document.querySelector(".brand-symbol").src.endsWith("/icon.svg")'));assert.ok(await evaluate('document.querySelector("#animation").open'));
+ await click("frame");assert.equal(await evaluate('document.querySelectorAll(".timeline-card").length'),1);await evaluate('document.querySelector("[data-move=left]").click()');await click("frame");assert.equal(await evaluate('document.querySelectorAll(".timeline-card").length'),2);await evaluate('document.querySelector(".timeline-card").click()');assert.equal(await evaluate('document.querySelector("#timeline-range").value'),"0");await click("frame-apply");await click("play");await until(async()=>await evaluate('document.querySelector("#play").disabled===false'),"animation playback",5000);await evaluate('document.querySelector("#animation").scrollIntoView({block:"start",behavior:"instant"})');await capture("desktop-animation");await click("frame-delete");assert.equal(await evaluate('document.querySelectorAll(".timeline-card").length'),1);await click("clearframes");assert.equal(await evaluate('document.querySelectorAll(".timeline-card").length'),0);await evaluate('scrollTo({top:0,behavior:"instant"})');
+
  await change("orientation","horizontal");assert.equal(await evaluate('document.querySelector("#studio").dataset.orientation'),"horizontal");
  const field=await evaluate('(()=>{const s=document.querySelector("#pitch svg"),m=s.getScreenCTM(),a=s.createSVGPoint(),b=s.createSVGPoint();a.x=200;a.y=200;b.x=500;b.y=350;const x=a.matrixTransform(m),y=b.matrixTransform(m);return [x.x,x.y,y.x,y.y]})()');
  await evaluate('document.querySelector("[data-tool=run]").click()');
