@@ -49,3 +49,25 @@ footer{padding-block:24px;margin-top:0}.library-page .tiles{grid-template-column
 @media(max-width:820px){:root{--page-pad:12px}.nav{min-height:54px;gap:7px 11px}.brand{font-size:16px}.nav a:not(.brand){font-size:12px}main{padding-top:16px}.page-intro{display:block;margin:0 0 15px}.page-intro h1{font-size:26px;letter-spacing:-.8px;margin:5px 0 6px}.page-intro .lead{font-size:13px}.studio{border-radius:13px}.toolbar{padding:8px}.toolbar button,.toolbar select{font-size:11px;min-height:44px}.workspace{height:auto;min-height:0}.pitch-wrap{padding:9px 8px}.pitch-wrap>.pitch{width:100%;flex:none}.pitch-wrap>.pitch svg{max-width:100%;max-height:min(53svh,560px)}.studio[data-orientation=horizontal] .pitch-wrap>.pitch svg{max-height:min(43svh,420px)}.board-title #board-name{font-size:16px}.board-hud{gap:1px}.hud-cell{padding:5px 3px}.hud-cell span{font-size:8px}.hud-cell strong{font-size:13px}.canvas-dock button{font-size:9px;min-height:44px}.canvas-header #selection{font-size:11px}.sidebar{height:auto;max-height:none}.content{width:100%;margin:20px 0 0}.editorial-feature{grid-template-columns:1fr;min-height:0}.feature-copy{padding:20px}.feature-copy h2{font-size:25px}.feature-visual{border-left:0;border-top:1px solid var(--line);padding:16px;min-height:230px}.feature-visual .example{width:145px}.feature-visual-head,.visual-footer{font-size:10px}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.related-grid .related-card{gap:7px;padding:10px;min-height:86px;align-items:flex-start}.related-icon{width:26px;height:26px;border-radius:6px}.related-icon svg{width:17px;height:17px}.related-copy strong{font-size:12px}.related-copy small{font-size:11px}.related-arrow{display:none}.faq-panel{grid-template-columns:1fr;gap:15px;padding:17px;margin-top:22px}.library-page .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:10px}}
 @media(max-width:350px){:root{--page-pad:8px}.related-grid{grid-template-columns:1fr}.hud-cell span{font-size:7px}.page-intro h1{font-size:24px}.toolbar button{font-size:10px}}
 @media print{.board-hud,.editorial-feature,.related-grid,.faq-panel{display:none!important}.workspace{height:auto!important}.pitch-wrap>.pitch svg{max-height:85vh!important}}
+
+/* Visual QA: fit the entire SVG viewBox inside the editing stage, not just its box. */
+@media(min-width:1100px){
+ .nav{min-height:60px}.page-intro{margin-bottom:16px}.page-intro h1{font-size:clamp(28px,2.65vw,38px);margin:5px 0 6px}.page-intro .lead{font-size:13px;max-width:125ch}
+ main{padding-top:18px}.toolbar{padding:9px 14px}.workspace{height:clamp(620px,calc(100svh - 246px),800px)}
+ .pitch-wrap{display:grid;grid-template-columns:66px minmax(0,1fr) 96px;grid-template-rows:auto auto minmax(0,1fr) auto;gap:9px 10px;padding:14px 15px 12px}
+ .board-title{grid-column:1/-1;grid-row:1}.canvas-header{grid-column:1/-1;grid-row:2}
+ .pitch-wrap>.pitch,.studio[data-orientation=horizontal] .pitch-wrap>.pitch{grid-column:2;grid-row:3;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
+ .pitch-wrap>.pitch svg,.studio[data-orientation=horizontal] .pitch-wrap>.pitch svg{width:100%;height:100%;max-width:100%;max-height:100%}
+ .canvas-dock{grid-column:1;grid-row:3;align-self:center;width:100%;grid-template-columns:1fr;padding:5px;gap:2px;box-shadow:none}
+ .canvas-dock button{font-size:10px;min-height:44px;padding:4px 2px;gap:3px}
+ .board-hud{grid-column:3;grid-row:3;align-self:center;grid-template-columns:1fr;width:100%;max-width:none}
+ .hud-cell{padding:10px 4px}.hud-cell span{font-size:8px}.hud-cell strong{font-size:15px}
+ .canvas-hint{grid-column:1/-1;grid-row:4;text-align:left;margin:0;padding-right:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .canvas-status{grid-column:1/-1;grid-row:4;justify-self:end;max-width:125px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .full .pitch-wrap{display:flex}.full .pitch-wrap>.pitch,.full[data-orientation=horizontal] .pitch-wrap>.pitch{height:auto;width:100%;flex:none}.full .pitch-wrap>.pitch svg,.full[data-orientation=horizontal] .pitch-wrap>.pitch svg{width:auto;height:auto;max-height:76vh;max-width:100%}
+ .full .canvas-status{max-width:100%;text-align:center;white-space:normal}
+ .full .canvas-hint{padding-right:0}
+}
+@media(min-width:821px) and (max-width:1099px){.pitch-wrap>.pitch svg,.studio[data-orientation=horizontal] .pitch-wrap>.pitch svg{width:100%;height:100%;max-width:100%;max-height:100%}.full .pitch-wrap>.pitch svg{height:auto;max-height:76vh}}
+@media(max-width:820px){.page-intro h1{font-size:25px}.page-intro .lead{font-size:12px}.nav{padding-block:7px}.pitch-wrap>.pitch svg{max-height:min(46svh,440px)}.canvas-hint{display:none}.canvas-dock{margin-top:2px}.board-title{padding:0}.canvas-header{padding:0}.board-hud{margin-top:2px}.hud-cell{padding:4px 3px}}
+@media print{.pitch-wrap{display:flex}.pitch-wrap>.pitch svg{height:auto!important;width:auto!important;max-height:85vh!important}.workspace{display:block;height:auto}}
