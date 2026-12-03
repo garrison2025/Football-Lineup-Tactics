@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: node --check public/app.mjs
       - name: Install pinned axe audit tool (CI only)
@@ -40,6 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm ci --no-audit --no-fund
       - run: npm run build
       - name: Install pinned test-only tools
         run: npm install --prefix "$RUNNER_TEMP/football-qa" --no-save --no-package-lock lighthouse@13.6.0 playwright@1.58.2
@@ -49,6 +51,23 @@ jobs:
       - run: node scripts/quality-check.mjs
         env:
           QA_DIR: ${{ runner.temp }}/football-qa
+      - name: Build isolated editor for offline regression
+        run: npm run build:editor
+        env:
+          EDITOR_ORIGIN: http://127.0.0.1:4174
+          PUBLIC_SITE_ORIGIN: http://127.0.0.1:4173
+          EDITOR_TEST: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editor-dist
+          path: dist-editor
+          retention-days: 7
+      - name: Verify isolated editor and offline reload
+        run: node scripts/editor-check.mjs
+        env:
+          QA_DIR: ${{ runner.temp }}/football-qa
+      - name: Verify public-only candidate output
+        run: node scripts/public-candidate-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

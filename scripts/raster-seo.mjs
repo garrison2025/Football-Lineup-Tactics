@@ -1,0 +1,3 @@
+import sharp from "sharp";
+import assert from "node:assert/strict";
+export async function rasterImages(svg){const source=Buffer.from(svg);const raster=sharp(source,{density:144,limitInputPixels:4000000}).resize(840,1200,{fit:"contain",background:{r:0,g:0,b:0,alpha:0}});const [png,webp]=await Promise.all([raster.clone().png({compressionLevel:9}).toBuffer(),raster.clone().webp({quality:88}).toBuffer()]);for(const [format,bytes] of [["png",png],["webp",webp]]){const m=await sharp(bytes).metadata();assert.equal(m.format,format);assert.equal(m.width,840);assert.equal(m.height,1200);}return {png,webp};}
