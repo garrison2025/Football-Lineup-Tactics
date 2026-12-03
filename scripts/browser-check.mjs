@@ -1,5 +1,5 @@
 import {spawn} from "node:child_process";
-import {mkdtemp,readFile,readdir,rm} from "node:fs/promises";
+import {mkdtemp,readFile,readdir,rm,mkdir,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import assert from "node:assert/strict";
@@ -22,6 +22,8 @@ try{
  await new Promise((resolve,reject)=>{socket.addEventListener("open",resolve,{once:true});socket.addEventListener("error",reject,{once:true});});
  socket.addEventListener("message",e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const x=pending.get(m.id);clearTimeout(x.timeout);pending.delete(m.id);m.error?x.reject(Error(m.error.message)):x.resolve(m.result);}if(m.method==="Runtime.exceptionThrown")errors.push(m.params.exceptionDetails.text+" "+(m.params.exceptionDetails.exception?.description||""));if(m.method==="Page.javascriptDialogOpening")send("Page.handleJavaScriptDialog",{accept:true,promptText:"12"}).catch(()=>{});});
  await send("Runtime.enable");await send("Page.enable");await send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await mkdir("artifacts/ui",{recursive:true});
+ const capture=async name=>{const shot=await send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});await writeFile("artifacts/ui/"+name+".png",Buffer.from(shot.data,"base64"));};
  const routes=JSON.parse(await readFile("config/seo-routes.json","utf8")).routes;
  for(const r of routes){
   await load(r.path,r.toolMode==="formation-library");
@@ -41,8 +43,10 @@ try{
   }
  }
  console.log("Browser: 320/430px mobile workspace tab navigation passed.");
+ await capture("mobile-lineup");
  await send("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
  await load("/");
+ assert.equal(await evaluate('document.querySelectorAll("#pitch [data-kit-shape]").length'),11);assert.ok(await evaluate('document.querySelectorAll(".formation-card").length>=5'));assert.equal(await evaluate('document.querySelectorAll(".canvas-dock button").length'),8);await capture("desktop-lineup-dark");await evaluate('document.querySelector("[data-formation=\\"4-4-2\\"]").click()');assert.equal(await evaluate('document.querySelector("#preset").value'),"4-4-2");await evaluate('document.querySelector("#theme").click()');await capture("desktop-lineup-light");await evaluate('document.querySelector("#theme").click()');
  const change=async(id,value)=>evaluate('(()=>{const el=document.getElementById('+JSON.stringify(id)+');el.value='+JSON.stringify(value)+';el.dispatchEvent(new Event("change",{bubbles:true}));return true})()');
  const click=async(id)=>evaluate('document.getElementById('+JSON.stringify(id)+').click()');
  await change("name","Test goalkeeper");assert.match(await evaluate('document.querySelector("#starting-xi").textContent'),/Test goalkeeper/);
@@ -60,7 +64,7 @@ try{
  await until(async()=> (await readdir(dir)).includes("lineup-2867x4096.png"),"lineup 4K download",30000);
  const fourK=await readFile(join(dir,"lineup-2867x4096.png"));assert.equal(fourK.readUInt32BE(16),2867);assert.equal(fourK.readUInt32BE(20),4096);
  console.log("Browser: lineup portrait and 4K longest-edge PNG downloads verified.");
- await load("/tactics-board/");assert.equal(await evaluate('document.querySelector("#drill-list").options.length'),36);await click("apply-drill");assert.match(await evaluate('document.querySelector("#pitch").innerHTML'),/Near-post run/);
+ await load("/tactics-board/");await capture("desktop-tactics");assert.equal(await evaluate('document.querySelector("#drill-list").options.length'),36);await click("apply-drill");assert.match(await evaluate('document.querySelector("#pitch").innerHTML'),/Near-post run/);
  await until(async()=>/Saved locally/.test(await evaluate('document.querySelector("#status").textContent')),"tactics autosave");
  await load("/lineup-templates/");assert.equal(await evaluate('document.querySelector("#graphic-list").options.length'),30);assert.ok(await evaluate('document.querySelector("#graphic-preview svg")!==null'));assert.equal(await evaluate('document.querySelectorAll("#sheet-table tbody tr").length'),11);
  await send("Page.setDownloadBehavior",{behavior:"allow",downloadPath:dir});await click("graphic-png");await until(async()=> (await readdir(dir)).includes("matchday.png"),"graphic PNG download",20000);
