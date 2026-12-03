@@ -28,6 +28,13 @@ jobs:
           name: preview-dist
           path: dist
           retention-days: 7
+      - name: Open exported files with independent parsers
+        run: python3 scripts/export-verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: export-samples
+          path: artifacts/exports
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: ui-screenshots
