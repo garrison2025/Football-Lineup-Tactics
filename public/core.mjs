@@ -64,7 +64,7 @@ export function pitchSvg(p,{transparent=false,selected="",interactive=false}={})
  const [x,y]=coord(pl),c=pl.role==="GK"?p.gk:pl.side==="away"?p.away:p.home;
  const rgb=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4),ink=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]>.179?"#11231b":"#ffffff",active=pl.id===selected;
  const shirt="M-13 -24L-30 -15 -23 1 -16 -2 -16 24 16 24 16 -2 23 1 30 -15 13 -24 8 -19Q0 -13 -8 -19Z";
- s+='<g '+(interactive?'data-player="'+esc(pl.id)+'" tabindex="0" role="button" aria-pressed="'+active+'" aria-label="'+esc(pl.number+" "+pl.name+(pl.captain?" ©":""))+'"':'')+' transform="translate('+x+' '+y+')"><rect x="-34" y="-30" width="68" height="58" rx="12" fill="#000" opacity="'+(active?".28":".12")+'"/>';
+ s+='<g '+(interactive?'data-player="'+esc(pl.id)+'" tabindex="0" role="button" aria-pressed="'+active+'" aria-label="'+esc(pl.number+pl.name+(pl.captain?" ©":""))+'"':'')+' transform="translate('+x+' '+y+')"><rect x="-34" y="-30" width="68" height="58" rx="12" fill="#000" opacity="'+(active?".28":".12")+'"/>';
  if(active)s+='<rect x="-35" y="-31" width="70" height="60" rx="12" fill="none" stroke="#c9fb72" stroke-width="2.8" stroke-dasharray="5 3"/>';
  s+='<path data-kit-shape="true" d="'+shirt+'" fill="'+c+'" stroke="#0e2b20" stroke-width="1.5" stroke-linejoin="round"/>';
  if(p.kit!=="solid")s+='<path d="'+(p.kit==="split"?'M0 -16V22H14V-2L21 0 28 -14 13 -22 8 -18Z':'M-10 -17H-5V22H-10ZM5 -17H10V22H5Z')+'" fill="#102d25" opacity=".48"/>';

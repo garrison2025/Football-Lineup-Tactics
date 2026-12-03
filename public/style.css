@@ -98,6 +98,8 @@ footer{padding-block:24px;margin-top:0}.library-page .tiles{grid-template-column
 @media(max-width:820px){
  .pitch{min-height:min(51vh,500px)}
  .studio[data-orientation=horizontal] .pitch{min-height:min(35vh,350px)}
+ .editor-page #app[data-mode=home],.editor-page #app[data-mode=small-sided]{min-height:950px}
+ .editor-page #app[data-mode=futsal],.editor-page #app[data-mode=formation-detail]{min-height:1100px}
  .editor-page #app[data-mode=tactics]{min-height:2400px}
  .editor-page #app[data-mode=templates]{min-height:3600px}
 }
