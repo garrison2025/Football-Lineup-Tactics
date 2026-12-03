@@ -1,0 +1,6 @@
+# Implementation status — V2.2 preview
+The repository was empty. The imported configuration retains all 48 routes and 493 country-keyword mappings (419 strings) but not raw proprietary export rows. A dependency-free Node static generator and native SVG/JavaScript editor are used in place of the suggested Astro/React stack to reduce maintenance; this is an engineering decision for the preview, not an assertion of full V2.2 compliance.
+
+Preview must remain noindex, no ads and without a live sitemap. Do not enable production indexing until all F01–F76 and release gates pass. In particular: complete locale translations, independent ad-free origin and real ad/CMP review, verified IndexedDB transaction/migration/asset support, 36 training and 30 matchday templates, advanced object layers/animation/export, full static PNG/WebP image assets, offline caching, browser/real-device validation, editorial content depth, and final domain/Cloudflare/GSC verification. Monthly workflow is configured; public repository inactivity suspension and notification/rollback still require validation.
+
+Build: Node 22, npm run check, npm run dev. Cloudflare Pages build command npm run build; output dist; no production domain or ad IDs configured. Preview checks do not establish rankings, revenue, later-entrant gate, or commercial release readiness.

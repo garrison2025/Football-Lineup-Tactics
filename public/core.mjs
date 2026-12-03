@@ -1,0 +1,52 @@
+export const presets={5:["2-2","1-2-1","3-1"],6:["2-2-1","3-1-1","2-1-2"],7:["2-3-1","3-2-1","2-2-2"],8:["3-3-1","2-3-2","3-2-2"],9:["3-3-2","3-2-3","4-3-1"],11:["4-3-3","4-4-2","4-2-3-1","4-4-2-diamond","3-4-3","3-5-2","5-3-2","4-2-4","4-1-3-2","4-1-2-3","4-1-4-1","4-4-1-1","4-2-1-3","4-3-2-1","4-3-1-2","4-2-2-2","4-5-1","3-2-3-2","3-2-4-1","3-1-4-2","1-5-4"]};
+export const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
+export const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export function rowsFor(preset,count){
+ const input=preset==="4-4-2-diamond"?"4-1-2-1-2":preset;
+ if(!/^[1-9](?:-[1-9]){1,5}$/.test(input))throw Error("Invalid formation");
+ const rows=input.split("-").map(Number);
+ if(rows.reduce((s,n)=>s+n,0)!==count-1)throw Error("Formation must have "+(count-1)+" outfield players plus goalkeeper");
+ return rows;
+}
+export function layout(preset,count){
+ const rows=rowsFor(preset,count), out=[{x:.92,y:.5,role:"GK"}];
+ rows.forEach((n,i)=>Array.from({length:n},(_,j)=>out.push({x:.72-i*.58/Math.max(1,rows.length-1),y:(j+1)/(n+1),role:i===0?"DF":i===rows.length-1?"FW":"MF"})));
+ return out;
+}
+export function newProject(count=11,preset=presets[count][0],id=crypto.randomUUID()){
+ return {schemaVersion:3,id,title:"My starting XI",count,preset,style:"grass",orientation:"vertical",direction:1,home:"#e8f4ef",away:"#f59e0b",gk:"#f4d35e",kit:"solid",players:layout(preset,count).map((p,i)=>({...p,id:crypto.randomUUID(),name:p.role,number:String(i+1),side:"home",bench:false,captain:false,locked:false,hidden:false})),marks:[],frames:[],events:[],revision:0};
+}
+const isColor=v=>typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v);
+const string=(v,max)=>typeof v==="string"&&v.length<=max;
+const point=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1;
+export function validateProject(p){
+ if(!p||p.schemaVersion!==3||!string(p.id,80)||!string(p.title,120)||!presets[p.count]||!Number.isSafeInteger(p.revision)||p.revision<0)throw Error("Invalid project");
+ rowsFor(p.preset,p.count);
+ if(!["grass","indoor","plain"].includes(p.style)||!["vertical","horizontal"].includes(p.orientation)||![1,-1].includes(p.direction)||![p.home,p.away,p.gk].every(isColor)||!["solid","stripe","split"].includes(p.kit))throw Error("Invalid appearance");
+ if(!Array.isArray(p.players)||p.players.length>80||!Array.isArray(p.marks)||p.marks.length>300||!Array.isArray(p.frames)||p.frames.length>60||!Array.isArray(p.events)||p.events.length>500)throw Error("Project exceeds limits");
+ const ids=new Set();
+ for(const x of p.players){if(!point(x)||!string(x.id,80)||ids.has(x.id)||!string(x.name,60)||!string(x.number,8)||!string(x.role,16)||!["home","away"].includes(x.side)||!["bench","captain","locked","hidden"].every(k=>typeof x[k]==="boolean"))throw Error("Invalid player");ids.add(x.id);}
+ for(const m of p.marks){if(!string(m.id,80)||ids.has(m.id)||!["run","pass","dribble","zone","text","ball","cone"].includes(m.type)||!Array.isArray(m.points)||m.points.length<1||m.points.length>2||!m.points.every(point)||!isColor(m.color)||!string(m.label,120))throw Error("Invalid annotation");ids.add(m.id);}
+ for(const f of p.frames){if(!Array.isArray(f)||f.length>80||!f.every(x=>point(x)&&ids.has(x.id)))throw Error("Invalid frame");}
+ for(const e of p.events){if(!ids.has(e.player)||!string(e.type,32)||!string(e.minute,12))throw Error("Invalid event");}
+ if(p.players.filter(x=>x.side==="home"&&!x.bench).length!==p.count)throw Error("Invalid starting player count");
+ return {schemaVersion:3,id:p.id,title:p.title,count:p.count,preset:p.preset,style:p.style,orientation:p.orientation,direction:p.direction,home:p.home,away:p.away,gk:p.gk,kit:p.kit,players:p.players.map(({id,name,number,role,x,y,side,bench,captain,locked,hidden})=>({id,name,number,role,x,y,side,bench,captain,locked,hidden})),marks:p.marks.map(({id,type,points,color,label})=>({id,type,points:points.map(({x,y})=>({x,y})),color,label})),frames:p.frames.map(f=>f.map(({id,x,y})=>({id,x,y}))),events:p.events.map(({player,type,minute})=>({player,type,minute})),revision:p.revision};
+}
+export function parseProject(text){if(text.length>500000)throw Error("File too large");return validateProject(JSON.parse(text));}
+export function formationChange(p,preset,count=p.count){const pos=layout(preset,count);const home=p.players.filter(x=>x.side==="home"&&!x.bench),extra=p.players.filter(x=>x.side==="away"||x.bench);return {...p,count,preset,players:[...pos.map((x,i)=>({...x,...(home[i]||{id:crypto.randomUUID(),name:x.role,number:String(i+1),side:"home",bench:false,captain:false,locked:false,hidden:false}),x:home[i]?.locked?home[i].x:x.x,y:home[i]?.locked?home[i].y:x.y,role:home[i]?.locked?home[i].role:x.role})),...home.slice(count).map(x=>({...x,bench:true})),...extra],frames:[]};}
+export function geometry(players,L=105,W=68){const p=players.filter(x=>!x.bench&&!x.hidden&&x.side==="home");if(!p.length)return null;const x=p.map(v=>v.x),y=p.map(v=>v.y);return {depth:(Math.max(...x)-Math.min(...x))*L,width:(Math.max(...y)-Math.min(...y))*W,centerX:x.reduce((a,b)=>a+b,0)/x.length*L,centerY:y.reduce((a,b)=>a+b,0)/y.length*W};}
+export function rotationMinutes(starters,changes,duration){if(!Number.isInteger(duration)||duration<0||new Set(starters).size!==starters.length)throw Error("Invalid rotation");const active=new Set(starters),totals=new Map(starters.map(x=>[x,0]));let last=0;for(const c of [...changes,{second:duration,off:[],on:[]}].sort((a,b)=>a.second-b.second)){if(!Number.isInteger(c.second)||c.second<last||c.second>duration||c.off.length!==c.on.length)throw Error("Invalid substitution");for(const id of active)totals.set(id,(totals.get(id)||0)+c.second-last);last=c.second;for(const id of c.off){if(!active.delete(id))throw Error("Player not on pitch");}for(const id of c.on){if(active.has(id))throw Error("Player already on pitch");active.add(id);}}return Object.fromEntries(totals);}
+export function pitchSvg(p,{transparent=false,selected="",interactive=false}={}){
+ const X=x=>p.direction===1?x:1-x, coord=o=>p.orientation==="horizontal"?[40+X(o.x)*720,40+o.y*480]:[40+o.y*480,40+X(o.x)*720], h=p.orientation==="horizontal", w=h?800:560, ht=h?560:800;
+ const grass=p.style==="indoor"?"#a16c43":p.style==="plain"?"#234139":"#166346";
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+ht+'" width="'+w+'" height="'+ht+'" role="img" aria-label="'+esc(p.title)+'"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#ffd365"/></marker></defs>';
+ if(!transparent){s+='<rect width="100%" height="100%" rx="20" fill="'+grass+'"/>';if(p.style==="grass")for(let i=0;i<10;i+=2)s+='<rect x="'+(h?40+i*72:40)+'" y="'+(h?40:40+i*72)+'" width="'+(h?72:480)+'" height="'+(h?480:72)+'" fill="#ffffff" opacity=".045"/>';}
+ s+='<g fill="none" stroke="#e4f4e9" stroke-width="2" opacity=".85"><rect x="40" y="40" width="'+(w-80)+'" height="'+(ht-80)+'" rx="2"/><circle cx="'+w/2+'" cy="'+ht/2+'" r="62"/>';
+ s+=h?'<path d="M400 40V520M40 135H155V425H40M760 135H645V425H760M40 215H80V345H40M760 215H720V345H760"/>':'<path d="M40 400H520M135 40V155H425V40M135 760V645H425V760M215 40V80H345V40M215 760V720H345V760"/>';
+ s+='</g>';
+ for(const m of p.marks){const [x,y]=coord(m.points[0]),[x2,y2]=coord(m.points[1]||m.points[0]);if(m.type==="zone")s+='<rect x="'+Math.min(x,x2)+'" y="'+Math.min(y,y2)+'" width="'+Math.abs(x2-x)+'" height="'+Math.abs(y2-y)+'" rx="8" fill="'+m.color+'" opacity=".25" stroke="'+m.color+'"/>';else if(m.type==="text")s+='<text x="'+x+'" y="'+y+'" fill="'+m.color+'" font-size="20" font-family="sans-serif">'+esc(m.label)+'</text>';else if(m.type==="ball")s+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke="#17211f" stroke-width="3"/>';else if(m.type==="cone")s+='<path d="M'+(x-10)+' '+(y+10)+'L'+x+' '+(y-12)+'L'+(x+10)+' '+(y+10)+'Z" fill="'+m.color+'"/>';else s+='<path d="M'+x+' '+y+(m.type==="dribble"?' Q'+(x+35)+' '+(y2-35)+' '+x2+' '+y2:' L'+x2+' '+y2)+'" fill="none" stroke="'+m.color+'" stroke-width="4" '+(m.type==="pass"?'stroke-dasharray="9 8" ':'')+'marker-end="url(#arrow)"/>';}
+ for(const pl of p.players.filter(x=>!x.bench&&!x.hidden)){const [x,y]=coord(pl),c=pl.role==="GK"?p.gk:pl.side==="away"?p.away:p.home;s+='<g '+(interactive?'data-player="'+esc(pl.id)+'" tabindex="0" role="button" aria-label="'+esc(pl.name+" "+pl.number)+'"':'')+' transform="translate('+x+' '+y+')"><circle r="28" fill="#071c19" opacity=".85"/><circle r="25" fill="'+c+'" stroke="'+(pl.id===selected?"#70ffca":"#142c25")+'" stroke-width="'+(pl.id===selected?4:2)+'"/>';
+ if(p.kit!=="solid")s+='<path d="M-7 -20V20M7 -20V20" stroke="#173b34" stroke-width="'+(p.kit==="split"?9:4)+'" opacity=".55"/>';
+ s+='<text y="7" font-family="sans-serif" text-anchor="middle" fill="#081d18" font-size="20" font-weight="bold">'+esc(pl.number)+'</text><rect x="-44" y="29" width="88" height="23" rx="6" fill="#102b26"/><text y="45" font-family="sans-serif" fill="#fff" text-anchor="middle" font-size="14">'+esc(pl.name.slice(0,12)+(pl.captain?" ©":""))+'</text></g>';}
+ return s+'</svg>';
+}
