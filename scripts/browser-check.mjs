@@ -31,6 +31,16 @@ try{
   assert.deepEqual(errors,[],r.path+" uncaught exception");
  }
  console.log("Browser: 48/48 pages at 390px, expected defaults, runtime anchors and no page overflow.");
+ for(const width of [320,430]){
+  await send("Emulation.setDeviceMetricsOverride",{width,height:844,deviceScaleFactor:1,mobile:true});await load("/");
+  assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'));
+  for(const tab of ["squad","tools","tactics","export","pitch"]){
+   await evaluate('document.querySelector("[data-tab="+ '+JSON.stringify(tab)+' +"]").click()');
+   assert.equal(await evaluate('document.querySelector("#studio").dataset.tab'),tab);
+   assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'));
+  }
+ }
+ console.log("Browser: 320/430px mobile workspace tab navigation passed.");
  await send("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
  await load("/");
  const change=async(id,value)=>evaluate('(()=>{const el=document.getElementById('+JSON.stringify(id)+');el.value='+JSON.stringify(value)+';el.dispatchEvent(new Event("change",{bubbles:true}));return true})()');
@@ -43,7 +53,7 @@ try{
  await load("/");assert.match(await evaluate('document.querySelector("#starting-xi").textContent'),/Test goalkeeper/);
  // Verify actual lineup download dimensions (not only the matchday renderer).
  await send("Page.setDownloadBehavior",{behavior:"allow",downloadPath:dir});
- await change("resolution","1080x1350");await click("png");
+ await evaluate('document.querySelector("[data-inspector=export]").click()');assert.equal(await evaluate('document.querySelector("#export-lineup").hidden'),false);await change("resolution","1080x1350");await click("png");
  await until(async()=> (await readdir(dir)).includes("lineup-1080x1350.png"),"lineup portrait download",20000);
  const portrait=await readFile(join(dir,"lineup-1080x1350.png"));assert.equal(portrait.subarray(0,8).toString("hex"),"89504e470d0a1a0a");assert.equal(portrait.readUInt32BE(16),1080);assert.equal(portrait.readUInt32BE(20),1350);
  await change("resolution","4096");await click("png");
