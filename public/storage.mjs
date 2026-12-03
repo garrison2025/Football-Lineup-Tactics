@@ -6,6 +6,8 @@ export function openStore(){
   req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error("Close other editor tabs before upgrading storage"));req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>db.close();resolve(db);};
  });
 }
+// Read only the active project during startup, not every saved project.
+export function readProject(db,id){return new Promise((resolve,reject)=>{const tx=db.transaction("projects"),r=tx.objectStore("projects").get(id);r.onerror=()=>reject(r.error);r.onsuccess=()=>resolve(r.result||null);});}
 export function listProjects(db){
  return new Promise((resolve,reject)=>{const tx=db.transaction("projects"),r=tx.objectStore("projects").getAll();r.onerror=()=>reject(r.error);r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.updated-a.updated));});
 }
