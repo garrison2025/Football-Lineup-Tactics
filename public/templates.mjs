@@ -1,4 +1,5 @@
 import {newProject,esc,pitchSvg} from "./core.mjs";
+import {translate} from "./i18n.mjs";
 // Original illustrative practice diagrams. x = longitudinal, y = lateral, 0..1.
 const d=(name,goal,points,kind="pass")=>({name,goal,points,kind});
 const drills=[
@@ -61,22 +62,51 @@ const categories=[
  ["Player feature",["Player of the match","Rating","Key event","Captain","Thank you"],["mvp","rating","key","captain","thanks"]]
 ];
 export const graphicTemplates=categories.flatMap(([category,names,kinds],i)=>names.map((name,j)=>({category,name,kind:kinds[j],id:"graphic-"+i+"-"+j})));
-export function graphicSvg(p,t,{ratio="1:1",opponent="",score="",subtitle="",detail="",playerId=""}={}){
- const [w,h]=ratio==="16:9"?[1920,1080]:ratio==="4:5"?[1080,1350]:[1080,1080],margin=64,available=w-margin*2,fit=esc;
+export function graphicSvg(p,t,{ratio="1:1",opponent="",score="",subtitle="",detail="",playerId="",locale="en"}={}){
+ const L=s=>translate(s,locale);const [w,h]=ratio==="16:9"?[1920,1080]:ratio==="4:5"?[1080,1350]:[1080,1080],margin=64,available=w-margin*2,fit=esc;
  const players=p.players.filter(x=>x.side==="home"),starters=players.filter(x=>!x.bench),bench=players.filter(x=>x.bench),selected=players.find(x=>x.id===playerId)||starters[0];
  const themes=[["#0b231e","#195b44","#c7f477"],["#111d31","#244f85","#8bd5ff"],["#2c1a12","#85432b","#ffc46b"],["#251b33","#623d86","#d4b4ff"],["#142626","#2d6765","#9af4e5"],["#26251b","#74682c","#f7e180"]],theme=themes[Math.max(0,categories.findIndex(c=>c[0]===t.category))],accent=theme[2];
  const text=(x,y,v,size=36,color="#edf8f2",weight=500,maxWidth=w-x-margin)=>{const value=String(v).slice(0,64),fontSize=Math.max(12,Math.min(size,maxWidth/(Math.max(1,value.length)*.64)));return '<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+fontSize+'" font-weight="'+weight+'" fill="'+color+'">'+fit(value)+'</text>';};
  let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'"><defs><linearGradient id="poster-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+theme[0]+'"/><stop offset="1" stop-color="'+theme[1]+'"/></linearGradient><pattern id="poster-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M0 64V0H64" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern></defs><rect width="100%" height="100%" fill="url(#poster-gradient)"/><rect width="100%" height="100%" fill="url(#poster-grid)"/><path d="M'+(w*.64)+' 0H'+w+'V'+h+'H'+(w*.24)+'Z" fill="'+theme[1]+'" opacity=".28"/><rect x="0" y="0" width="100%" height="12" fill="'+accent+'"/><rect x="'+margin+'" y="'+(h-93)+'" width="'+available+'" height="1" fill="#fff" opacity=".2"/>';
- s+=text(margin,88,t.category.toUpperCase(),25,accent,800)+text(margin,150,t.name,54,"#fff",800)+text(margin,202,p.title,34)+text(margin,h-42,subtitle,25,"#c5dbd0");
- const list=(arr,x,y,cols=1)=>{const cw=(available/cols),max=Math.min(arr.length,cols*Math.floor((h-y-90)/42));for(let i=0;i<max;i++){const pl=arr[i],c=Math.floor(i/Math.max(1,Math.ceil(max/cols))),row=i%Math.max(1,Math.ceil(max/cols));const xx=x+c*cw,yy=y+row*42;s+='<rect x="'+xx+'" y="'+(yy-28)+'" width="'+(cw-12)+'" height="38" rx="6" fill="#ffffff" opacity="'+(row%2?".045":".085")+'"/>'+text(xx+12,yy,pl.number,23,accent,800,46)+text(xx+67,yy,pl.name+" · "+pl.role,25,"#edf8f2",600,cw-85);}};
- const pitch=()=>{const ph=Math.min(h-300,720),pw=ph*560/800;const q={...p,orientation:"vertical"},inner=pitchSvg(q).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");s+='<svg x="'+(w-pw)/2+'" y="235" width="'+pw+'" height="'+ph+'" viewBox="0 0 560 800">'+inner+'</svg>';};
- if(["pitch","preview","shape","recap","youth","media"].includes(t.kind)){pitch();s+=text(margin,h-112,p.count+"v"+p.count+" · "+p.preset,26,accent,750);if(t.kind==="preview"||t.kind==="recap")s+=text(margin,230,opponent,22,accent,650);}
- else if(t.kind==="list"||t.kind==="announcement")list(starters,margin,285,2);
- else if(t.kind==="bench")list(bench,margin,285,2);
- else if(t.kind==="combined"||t.kind==="depth"||t.kind==="rotation"){list(players.map(x=>({...x,role:x.bench?"SUB":x.role})),margin,285,2);}
- else if(["versus","time","venue","score","final"].includes(t.kind)){const cardY=280,cardW=(available-36)/2;s+='<rect x="'+margin+'" y="'+cardY+'" width="'+available+'" height="370" rx="22" fill="#000" opacity=".22"/><path d="M'+w/2+' 300V625" stroke="#fff" opacity=".2"/>'+text(margin+25,370,p.title,44,"#fff",800,cardW-42)+text(w/2+25,370,opponent||"—",44,"#fff",800,cardW-42);if(["score","final"].includes(t.kind)){s+=text(margin+25,535,score||"—",116,accent,850,available-50)+text(margin+25,610,detail,30);}else{s+=text(margin+25,505,t.kind==="versus"?"VS":detail||"—",78,accent,800,available-50)+text(margin+25,610,t.kind==="versus"?detail:score,28);}}
- else if(["mvp","rating","key","captain","thanks","kit"].includes(t.kind)){const shirt="M-55 -90 -115 -55 -86 5 -60 -9 -60 92 60 92 60 -9 86 5 115 -55 55 -90 30 -73Q0 -47 -30 -73Z";s+='<g transform="translate('+w/2+' 455)"><circle r="160" fill="#000" opacity=".22" stroke="'+accent+'" stroke-width="2"/><path d="'+shirt+'" fill="'+p.home+'" stroke="#111" stroke-width="3"/><text y="28" text-anchor="middle" font-family="system-ui" font-weight="850" font-size="65" fill="#10221f">'+esc(selected?.number||"—")+'</text></g>'+text(margin,690,selected?.name||"Select player",64,"#fff",800)+text(margin,750,detail||selected?.role||"",38,accent,700);}
- else if(["events","timeline","report","minutes","changes"].includes(t.kind)){const ev=p.events.slice(0,12);ev.forEach((e,i)=>{if(285+i*43<h-90)s+=text(margin,285+i*43,e.minute+"'  "+(players.find(x=>x.id===e.player)?.name||"")+" · "+e.type,30);});if(!ev.length)s+=text(margin,300,detail||"No events recorded",38);}
- else s+=text(margin,350,detail||"Add your own notes",42);
+ s+=text(margin,88,L(t.category).toUpperCase(),25,accent,800)+text(margin,150,L(t.name),54,"#fff",800)+text(margin,202,p.title,34)+text(margin,h-42,subtitle,25,"#c5dbd0");
+ const panel=(x,y,ww,hh,opacity=.09)=>'<rect x="'+x+'" y="'+y+'" width="'+ww+'" height="'+hh+'" rx="18" fill="#fff" fill-opacity="'+opacity+'" stroke="#fff" stroke-opacity=".12"/>';
+ const label=(x,y,v,max=available)=>text(x,y,L(v),24,accent,750,max);
+ const empty=(message,x=margin,y=285,ww=available)=>{s+=panel(x,y,ww,190,.06)+text(x+22,y+82,L(message),38,"#fff",750,ww-44);};
+ const list=(arr,x,y,ww=available,cols=1)=>{if(!arr.length){empty("No substitutes added",x,y,ww);return;}const cw=ww/cols,max=Math.min(arr.length,cols*Math.floor((h-y-140)/46)),rows=Math.ceil(max/cols);for(let i=0;i<max;i++){const pl=arr[i],col=Math.floor(i/rows),row=i%rows,xx=x+col*cw,yy=y+row*46;s+=panel(xx,yy,cw-12,40,row%2?.045:.09)+text(xx+10,yy+28,pl.number,23,accent,800,44)+text(xx+63,yy+28,pl.name+" · "+pl.role,25,"#edf8f2",600,cw-76);}if(max<arr.length)s+=text(x,h-110,"+"+(arr.length-max),20,accent,700);};
+ const field=(x,y,ww,hh)=>{const q={...p,orientation:"vertical"},inner=pitchSvg(q).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");s+='<svg x="'+x+'" y="'+y+'" width="'+ww+'" height="'+hh+'" viewBox="0 0 560 800">'+inner+'</svg>';};
+ const stat=(x,y,ww,value,title)=>{s+=panel(x,y,ww,120)+label(x+18,y+32,title,ww-36)+text(x+18,y+90,value,52,"#fff",800,ww-36);};
+ const half=available/2-12;
+ const side=(title)=>{const fw=Math.min(available*.55,(h-340)*.7),fh=fw/.7,xx=margin+fw+26,ww=available-fw-26;field(margin,255,fw,fh);s+=label(xx,285,title,ww)+text(xx,345,p.preset,52,"#fff",850,ww);list(starters,xx,375,ww);};
+ const portrait=(kind)=>{const k=["kit","mvp","rating","key","captain","thanks"].indexOf(kind),cx=k===2||k===5?w*.7:w*.28,cy=k===0?410:475,xx=cx>w/2?margin:w*.51,ww=w*.42,shirt="M-55 -90 -115 -55 -86 5 -60 -9 -60 92 60 92 60 -9 86 5 115 -55 55 -90 30 -73Q0 -47 -30 -73Z",color=selected?.role==="GK"?p.gk:p.home,rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4),ink=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]>.179?"#11231b":"#fff";s+='<g transform="translate('+cx+' '+cy+')">'+(k===2?'<rect x="-165" y="-165" width="330" height="330" rx="40" fill="#000" opacity=".22"/>':'<circle r="160" fill="#000" opacity=".22" stroke="'+accent+'" stroke-width="2"/>')+'<path d="'+shirt+'" fill="'+color+'" stroke="#111" stroke-width="3"/><text y="28" text-anchor="middle" font-family="system-ui" font-weight="850" font-size="65" fill="'+ink+'">'+esc(selected?.number||"—")+'</text></g>'+label(xx,350,t.name,ww)+text(xx,435,selected?.name||L("Select player"),65,"#fff",800,ww)+text(xx,510,kind==="kit"?L(p.kit==="stripe"?"Stripes":p.kit==="split"?"Split":"Solid"):detail||selected?.role||"—",40,accent,700,ww);if(k===4&&selected?.captain)s+=text(xx,585,"C",70,accent,850,ww);};
+ const events=p.events.filter(e=>players.some(x=>x.id===e.player));
+ const eventRows=(arr,vertical=false)=>{if(!arr.length){empty("No events recorded");return;}const sorted=arr.slice().sort((a,b)=>parseFloat(a.minute)-parseFloat(b.minute)),max=Math.min(sorted.length,Math.floor((h-370)/56));if(vertical)s+='<path d="M'+(margin+22)+' 288V'+(288+max*56)+'" stroke="'+accent+'" stroke-width="3"/>';sorted.slice(0,max).forEach((ev,i)=>{const y=275+i*56;s+=panel(margin+(vertical?42:0),y,available-(vertical?42:0),48)+text(margin+(vertical?55:14),y+33,ev.minute+"'",26,accent,800,65)+text(margin+(vertical?140:100),y+33,(players.find(x=>x.id===ev.player)?.name||"")+" · "+L(ev.type),30,"#fff",650,available-150);if(vertical)s+='<circle cx="'+(margin+22)+'" cy="'+(y+24)+'" r="6" fill="'+accent+'"/>';});};
+ const big=(title,value)=>{s+=panel(margin,280,available,340)+label(margin+30,338,title)+text(margin+30,478,value||"—",124,"#fff",850,available-60)+text(margin+30,570,detail,35,accent,650,available-60);};
+ switch(t.kind){
+ case "pitch":side("Starting XI");break;
+ case "list":stat(margin,265,half,String(starters.length),"Starters");stat(margin+half+24,265,half,p.preset,"Formation");list(starters,margin,416,available,2);break;
+ case "kit":case "mvp":case "rating":case "key":case "captain":case "thanks":portrait(t.kind);break;
+ case "media":field(margin+available*.18,248,available*.64,h-375);s+=label(margin,h-120,p.count+"v"+p.count+" · "+p.preset);break;
+ case "youth":stat(margin,250,half,p.count+"v"+p.count,"Format");stat(margin+half+24,250,half,String(bench.length),"Substitutes");field(margin,392,available,h-515);break;
+ case "bench":s+=label(margin,265,"Substitutes");list(bench,margin,290,available,2);break;
+ case "combined":s+=label(margin,265,"Starters",half)+label(margin+half+24,265,"Substitutes",half);list(starters,margin,290,half);list(bench,margin+half+24,290,half);break;
+ case "rotation":stat(margin,260,half,String(starters.length),"Starters");stat(margin+half+24,260,half,String(bench.length),"Substitutes");list([...starters,...bench],margin,408,available,2);break;
+ case "depth":{const roles=[...new Set(players.map(x=>x.role))];roles.slice(0,8).forEach((role,i)=>{const y=264+i*75,active=starters.filter(x=>x.role===role),reserve=bench.filter(x=>x.role===role);s+=panel(margin,y,available,64)+label(margin+14,y+38,role,110)+text(margin+140,y+38,active.map(x=>x.name).join(", ")||"—",28,"#fff",650,available*.47)+text(margin+available*.67,y+38,reserve.map(x=>x.name).join(", ")||"—",24,accent,600,available*.30);});break;}
+ case "announcement":list(players,margin,300,available,3);break;
+ case "versus":s+=panel(margin,280,half,300)+panel(margin+half+24,280,half,300)+text(margin+22,405,p.title,64,"#fff",850,half-44)+text(margin+half+46,405,opponent||"—",64,"#fff",850,half-44)+text(w/2-30,543,"VS",50,accent,850,80)+text(margin,680,detail,32);break;
+ case "time":big("Kick-off time",detail);s+=text(margin,685,opponent,45);break;
+ case "venue":s+=panel(margin,270,available,350)+'<path d="M'+(margin+95)+' 338c-50 0-67 60-25 105l25 30 25-30c42-45 25-105-25-105Z" fill="'+accent+'"/>'+text(margin+180,410,detail||"—",66,"#fff",850,available-210)+text(margin+180,480,opponent,32);break;
+ case "preview":side(opponent||"Pre-match shape");break;
+ case "notes":case "review":s+=panel(margin,270,available,h-400,.06)+label(margin+30,320,t.name)+text(margin+30,405,detail||L("Add your own notes"),42,"#fff",650,available-60);break;
+ case "score":big("Half-time score",score);s+=text(margin,685,opponent,40);break;
+ case "events":eventRows(events);break;
+ case "changes":s+=label(margin,260,"Substitution plan");list(bench,margin,295,available,2);break;
+ case "shape":field(margin+available*.18,246,available*.64,h-375);s+=label(margin,h-120,p.preset);break;
+ case "final":big("Final score",score);s+=text(margin,690,p.title+" / "+opponent,40);break;
+ case "timeline":eventRows(events,true);break;
+ case "recap":side("Formation recap");break;
+ case "minutes":s+=label(margin,270,"Playing time")+text(margin,315,detail||L("Add your own notes"),34);list(players,margin,360,available,2);break;
+ case "report":stat(margin,258,half,String(events.length),"Match events");stat(margin+half+24,258,half,p.preset,"Formation");s+=panel(margin,410,available,270)+text(margin+24,495,detail||L("Add your own notes"),38,"#fff",650,available-48);break;
+ default:empty("Add your own notes");
+ }
  return s+"</svg>";
 }
