@@ -41,6 +41,15 @@ try{
  await change("preset","4-4-2");assert.equal(await evaluate('document.querySelectorAll("#pitch [data-player]").length'),11);
  await click("save");await until(async()=>/Saved locally/.test(await evaluate('document.querySelector("#status").textContent')),"IndexedDB save");
  await load("/");assert.match(await evaluate('document.querySelector("#starting-xi").textContent'),/Test goalkeeper/);
+ // Verify actual lineup download dimensions (not only the matchday renderer).
+ await send("Page.setDownloadBehavior",{behavior:"allow",downloadPath:dir});
+ await change("resolution","1080x1350");await click("png");
+ await until(async()=> (await readdir(dir)).includes("lineup-1080x1350.png"),"lineup portrait download",20000);
+ const portrait=await readFile(join(dir,"lineup-1080x1350.png"));assert.equal(portrait.subarray(0,8).toString("hex"),"89504e470d0a1a0a");assert.equal(portrait.readUInt32BE(16),1080);assert.equal(portrait.readUInt32BE(20),1350);
+ await change("resolution","4096");await click("png");
+ await until(async()=> (await readdir(dir)).includes("lineup-2867x4096.png"),"lineup 4K download",30000);
+ const fourK=await readFile(join(dir,"lineup-2867x4096.png"));assert.equal(fourK.readUInt32BE(16),2867);assert.equal(fourK.readUInt32BE(20),4096);
+ console.log("Browser: lineup portrait and 4K longest-edge PNG downloads verified.");
  await load("/tactics-board/");assert.equal(await evaluate('document.querySelector("#drill-list").options.length'),36);await click("apply-drill");assert.match(await evaluate('document.querySelector("#pitch").innerHTML'),/Near-post run/);
  await until(async()=>/Saved locally/.test(await evaluate('document.querySelector("#status").textContent')),"tactics autosave");
  await load("/lineup-templates/");assert.equal(await evaluate('document.querySelector("#graphic-list").options.length'),30);assert.ok(await evaluate('document.querySelector("#graphic-preview svg")!==null'));assert.equal(await evaluate('document.querySelectorAll("#sheet-table tbody tr").length'),11);

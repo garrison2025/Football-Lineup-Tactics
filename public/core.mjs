@@ -65,3 +65,35 @@ export function pitchSvg(p,{transparent=false,selected="",interactive=false}={})
  s+='<text y="7" font-family="sans-serif" text-anchor="middle" fill="#081d18" font-size="20" font-weight="bold">'+esc(pl.number)+'</text><rect x="-44" y="29" width="88" height="23" rx="6" fill="#102b26"/><text y="45" font-family="sans-serif" fill="#fff" text-anchor="middle" font-size="14">'+esc(pl.name.slice(0,12)+(pl.captain?" ©":""))+'</text></g>';}
  return s+'</svg>';
 }
+
+/** Anonymous sharing removes all user-defined text, not only display names. */
+export function anonymousProject(project){
+ const q=validateProject(project), ids=new Map();
+ q.id=crypto.randomUUID();q.title="Shared lineup";q.revision=0;
+ const roles=new Set(["GK","DF","MF","FW","SUB"]);
+ q.players=q.players.map((p,i)=>{const id=crypto.randomUUID();ids.set(p.id,id);const role=roles.has(p.role)?p.role:(p.bench?"SUB":"Player");return {...p,id,role,name:role,number:String(i+1)};});
+ q.marks=q.marks.map(m=>({...m,id:crypto.randomUUID(),label:""}));
+ q.frames=q.frames.map(f=>f.map(x=>({...x,id:ids.get(x.id)})));q.events=[];
+ return validateProject(q);
+}
+export function shareFragment(project,limit=8192){
+ const q=anonymousProject(project),json=JSON.stringify(q);
+ const bytes=new TextEncoder().encode(json);
+ // Avoid spreading an unbounded byte array onto the JS call stack.
+ if(bytes.length>limit)return {json,fragment:null};
+ const fragment="#share="+encodeURIComponent(btoa(String.fromCharCode(...bytes)));
+ return {json,fragment:fragment.length<=limit?fragment:null};
+}
+export function exportDimensions(value,orientation="vertical",customWidth,customHeight){
+ const sizes={"1080x1080":[1080,1080],"1080x1350":[1080,1350],"1920x1080":[1920,1080]};
+ let size=sizes[value];
+ if(value==="4096")size=orientation==="horizontal"?[4096,2867]:[2867,4096];
+ if(value==="custom")size=[Number(customWidth),Number(customHeight)];
+ if(!size||size.some(n=>!Number.isSafeInteger(n)||n<1||n>4096))throw Error("Both output dimensions must be whole pixels from 1 to 4096");
+ return size;
+}
+export function sizedPitchSvg(project,width,height,transparent=false){
+ exportDimensions("custom",project.orientation,width,height);
+ // SVG viewBox retains the pitch aspect ratio inside the selected canvas.
+ return pitchSvg(project,{transparent}).replace(/ width="\d+" height="\d+" role="img"/,' width="'+width+'" height="'+height+'" preserveAspectRatio="xMidYMid meet" role="img"');
+}
