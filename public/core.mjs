@@ -33,7 +33,24 @@ export function validateProject(p){
  return {schemaVersion:3,id:p.id,title:p.title,count:p.count,preset:p.preset,style:p.style,orientation:p.orientation,direction:p.direction,home:p.home,away:p.away,gk:p.gk,kit:p.kit,players:p.players.map(({id,name,number,role,x,y,side,bench,captain,locked,hidden,group})=>({id,name,number,role,x,y,side,bench,captain,locked,hidden,...(group?{group}:{})})),marks:p.marks.map(({id,type,points,color,label,group,hidden,locked})=>({id,type,points:points.map(({x,y})=>({x,y})),color,label,...(group?{group}:{}),...(hidden?{hidden:true}:{}),...(locked?{locked:true}:{})})),frames:p.frames.map(f=>f.map(({id,x,y})=>({id,x,y}))),events:p.events.map(({player,type,minute})=>({player,type,minute})),revision:p.revision};
 }
 export function parseProject(text){if(text.length>500000)throw Error("File too large");return validateProject(JSON.parse(text));}
-export function formationChange(p,preset,count=p.count){const pos=layout(preset,count);const home=p.players.filter(x=>x.side==="home"&&!x.bench),extra=p.players.filter(x=>x.side==="away"||x.bench);return {...p,count,preset,players:[...pos.map((x,i)=>({...x,...(home[i]||{id:crypto.randomUUID(),name:x.role,number:String(i+1),side:"home",bench:false,captain:false,locked:false,hidden:false}),x:home[i]?.locked?home[i].x:x.x,y:home[i]?.locked?home[i].y:x.y,role:home[i]?.locked?home[i].role:x.role})),...home.slice(count).map(x=>({...x,bench:true})),...extra],frames:[]};}
+// Preserve identity and locked coordinates; retain starters before recruiting reserves.
+export function formationChange(p,preset,count=p.count){
+ const slots=layout(preset,count),home=p.players.filter(x=>x.side==="home"&&!x.bench),bench=p.players.filter(x=>x.side==="home"&&x.bench),away=p.players.filter(x=>x.side==="away"),locked=home.filter(x=>x.locked);
+ if(locked.length>count)throw Error("Unlock excess starters before reducing the lineup");
+ const used=new Set(),assigned=Array(count).fill(null),role=x=>{const r=x.role.toUpperCase();if(/^(GK|POR|GOL)$/.test(r))return "GK";if(/^(DF|CB|LB|RB|LWB|RWB|SW)$/.test(r))return "DF";if(/^(MF|DM|CM|AM|LM|RM|CDM|CAM)$/.test(r))return "MF";if(/^(FW|ST|CF|LW|RW|SS)$/.test(r))return "FW";return "";};
+ const cost=(p,s)=>(role(p)===s.role?0:role(p)==="GK"||s.role==="GK"?100:10)+Math.hypot(p.x-s.x,p.y-s.y);
+ const assign=(i,p)=>{const s=slots[i];used.add(p.id);assigned[i]={...p,bench:false,x:p.locked?p.x:s.x,y:p.locked?p.y:s.y,role:p.locked||!["GK","DF","MF","FW"].includes(p.role)?p.role:s.role};};
+ const nearest=(players,indices)=>{let best=null;for(const i of indices)for(const x of players){const c=cost(x,slots[i]);if(!best||c<best.c-1e-9)best={i,x,c};}return best;};
+ // Lock GK and other locked starters first; no locked player is silently benched.
+ for(const x of [...locked].sort((a,b)=>Number(role(b)==="GK")-Number(role(a)==="GK"))){const hit=nearest([x],slots.map((_,i)=>i).filter(i=>!assigned[i]));assign(hit.i,x);}
+ // Protect the goalkeeper role when a current starter is available.
+ if(!assigned[0]){const g=home.find(x=>!used.has(x.id)&&role(x)==="GK");if(g)assign(0,g);}
+ for(const pool of [home,bench.filter(x=>!x.locked)]){while(true){const hit=nearest(pool.filter(x=>!used.has(x.id)),slots.map((_,i)=>i).filter(i=>!assigned[i]));if(!hit)break;assign(hit.i,hit.x);}}
+ const numbers=new Set(p.players.filter(x=>x.side==="home").map(x=>x.number));for(let i=0;i<count;i++)if(!assigned[i]){let n=1;while(numbers.has(String(n)))n++;numbers.add(String(n));assigned[i]={...slots[i],id:crypto.randomUUID(),name:slots[i].role,number:String(n),side:"home",bench:false,captain:false,locked:false,hidden:false};}
+ const players=[...assigned,...home.filter(x=>!used.has(x.id)).map(x=>({...x,bench:true})),...bench.filter(x=>!used.has(x.id)),...away];
+ // Animation frames represent the prior shape. Keep them only for a no-op.
+ return {...p,count,preset,players,frames:count===p.count&&preset===p.preset?p.frames:[]};
+}
 export function geometry(players,L=105,W=68){const p=players.filter(x=>!x.bench&&!x.hidden&&x.side==="home");if(!p.length)return null;const x=p.map(v=>v.x),y=p.map(v=>v.y);return {depth:(Math.max(...x)-Math.min(...x))*L,width:(Math.max(...y)-Math.min(...y))*W,centerX:x.reduce((a,b)=>a+b,0)/x.length*L,centerY:y.reduce((a,b)=>a+b,0)/y.length*W};}
 export function rotationMinutes(starters,changes,duration){
  if(!Number.isSafeInteger(duration)||duration<0||new Set(starters).size!==starters.length||!Array.isArray(changes))throw Error("Invalid rotation");
