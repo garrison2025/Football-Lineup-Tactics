@@ -36,6 +36,7 @@ async function start(){
  const canvasHeader=canvas.firstElementChild;canvasHeader.classList.add("canvas-header");const exit=document.createElement("button");exit.type="button";exit.className="exit-focus";exit.textContent=ui[8];exit.addEventListener("click",()=>studio.classList.remove("full"));canvasHeader.append(exit);
  const hint=document.createElement("p");hint.className="canvas-hint";hint.textContent=ui[7];canvas.insertBefore(hint,$("#status"));$("#status").classList.add("canvas-status");
  const tabs=studio.querySelector(".mobile-tabs");tabs.setAttribute("role","group");tabs.setAttribute("aria-label",ui[5]);tabs.innerHTML=[["pitch",ui[3],"pitch"],["squad",ui[4],"squad"],["tools",ui[0],"style"],["tactics",ui[1],"tactics"],["export",ui[2],"export"]].map(([id,label,k])=>'<button type="button" data-tab="'+id+'" aria-pressed="false">'+icon(k)+'<span>'+esc(label)+'</span></button>').join("");
+ canvas.after(tabs);
  let inspector=pro?"tactics":"style";
  function syncPanels(){if(!pro&&inspector==="tactics")inspector="style";studio.dataset.inspector=inspector;for(const pane of right.querySelectorAll("[data-pane]"))pane.hidden=pane.dataset.pane!==inspector;for(const el of inspectorTabs.querySelectorAll("button"))el.setAttribute("aria-pressed",String(el.dataset.inspector===inspector));for(const el of tabs.querySelectorAll("button"))el.setAttribute("aria-pressed",String(el.dataset.tab===studio.dataset.tab));}
  function openInspector(name){if(name==="tactics")pro=true;inspector=name;studio.dataset.tab=name==="style"?"tools":name;render();}
