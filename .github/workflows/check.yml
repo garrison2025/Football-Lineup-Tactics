@@ -16,6 +16,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - name: Record exact build dependency lock for review
+        run: node -e 'console.log("DEPENDENCY_LOCK:"+JSON.stringify(require("./package-lock.json")))'
       - run: npm run check
       - run: node --check public/app.mjs
       - name: Install pinned axe audit tool (CI only)
@@ -57,6 +59,11 @@ jobs:
           EDITOR_ORIGIN: http://127.0.0.1:4174
           PUBLIC_SITE_ORIGIN: http://127.0.0.1:4173
           EDITOR_TEST: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editor-dist
+          path: dist-editor
+          retention-days: 7
       - name: Verify isolated editor and offline reload
         run: node scripts/editor-check.mjs
         env:

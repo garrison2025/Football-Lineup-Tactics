@@ -1,12 +1,14 @@
 import {parseProject} from "./core.mjs";
 import {validateTeam} from "./teams.mjs";
-export function openStore(){
+export function openStore(name="football-studio"){
  return new Promise((resolve,reject)=>{
-  const req=indexedDB.open("football-studio",2);
+  let refused=false;const req=indexedDB.open(name,2);
   req.onupgradeneeded=()=>{const db=req.result;for(const name of ["projects","snapshots","teams"])if(!db.objectStoreNames.contains(name))db.createObjectStore(name,{keyPath:"id"});};
-  req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error("Close other editor tabs before upgrading storage"));req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>db.close();resolve(db);};
+  req.onerror=()=>reject(req.error);req.onblocked=()=>{refused=true;reject(Error("Close other editor tabs before upgrading storage"));};req.onsuccess=()=>{const db=req.result;if(refused){db.close();return;}db.onversionchange=()=>db.close();resolve(db);};
  });
 }
+// Legacy format actually used by this app: schema-3 project JSON in localStorage. Save the migrated copy before replacing the old pointer.
+export async function migrateLegacyProject(db,raw){if(typeof raw!=="string"||!raw.trimStart().startsWith("{"))throw Error("Not a legacy JSON project");const source=parseProject(raw);return saveProject(db,{...source,id:crypto.randomUUID(),revision:0},null);}
 // Read only the active project during startup, not every saved project.
 export function readProject(db,id){return new Promise((resolve,reject)=>{const tx=db.transaction("projects"),r=tx.objectStore("projects").get(id);r.onerror=()=>reject(r.error);r.onsuccess=()=>resolve(r.result||null);});}
 export function listProjects(db){
