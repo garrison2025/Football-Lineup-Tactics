@@ -39,7 +39,7 @@ try{
  await load("/es/");assert.equal(await evaluate('document.querySelector("#style option[value=grass]").textContent'),"Césped");assert.equal(await evaluate('document.querySelector("#swap").textContent'),"Sustituir");
  await load("/pt/");assert.equal(await evaluate('document.querySelector("#style option[value=grass]").textContent'),"Gramado");assert.equal(await evaluate('document.querySelector("#swap").textContent'),"Substituir");
  console.log("Browser: Spanish and Portuguese core controls localized with stable option values.");
- await load("/");
+ await load("/");assert.deepEqual(await evaluate('performance.getEntriesByType("resource").map(e=>new URL(e.name).pathname).filter(p=>["/professional-export.mjs","/kit-assets.mjs","/drill-guides.mjs"].includes(p))'),[],"Optional modules must not load on cold home startup");console.log("Browser: optional modules excluded from homepage initial requests.");
  assert.equal(await evaluate('document.querySelector("link[rel=icon][sizes=any]").getAttribute("href")'),"/brand-v3/icon.svg");
  for(const file of ["icon.svg","icon-32.png","favicon.ico","apple-touch-icon.png"]){const res=await fetch("http://127.0.0.1:4173/brand-v3/"+file);assert.ok(res.ok,file);}
  assert.ok(await evaluate('Promise.all(["/brand-v3/icon.svg","/brand-v3/icon-32.png","/brand-v3/favicon.ico","/brand-v3/apple-touch-icon.png"].map(async src=>{const i=new Image();i.src=src;await i.decode();return i.naturalWidth>0})).then(a=>a.every(Boolean))'));console.log("Browser: versioned SVG, PNG, ICO and Apple icon decoded.");
