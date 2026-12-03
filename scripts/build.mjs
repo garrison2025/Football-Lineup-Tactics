@@ -33,4 +33,5 @@ put("/_redirects","/soccer-lineup-maker/ / 301\n/football-formation-creator/ / 3
 put("/brand-v3/icon.svg",iconSvg);put("/icon.svg",iconSvg);
 const ico=icoIcon();put("/brand-v3/favicon.ico",ico);put("/favicon.ico",ico);
 put("/brand-v3/icon-32.png",pngIcon(32));put("/brand-v3/apple-touch-icon.png",pngIcon(180));
+put("/release.json",JSON.stringify({commit:process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||"local",routes:routes.length}));
 console.log("Built "+routes.length+" content routes (preview, noindex)");
