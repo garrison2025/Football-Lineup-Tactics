@@ -107,3 +107,5 @@ footer{padding-block:24px;margin-top:0}.library-page .tiles{grid-template-column
  .editor-loading img{height:min(46svh,440px,calc((100vw - 48px)*1.42857))}
 }
 @media print{#app[data-loading]{min-height:0}.editor-loading{display:none}}
+
+#formation-preview{width:100%;margin-top:7px;font-size:12px;min-height:36px}.formation-dialog #preview-preset{width:100%}.formation-dialog #preview-pitch{display:flex;justify-content:center;margin:12px 0}.formation-dialog #preview-pitch svg{max-height:42vh;width:auto;height:auto;max-width:100%}
