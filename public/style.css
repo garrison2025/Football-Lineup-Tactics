@@ -21,3 +21,5 @@ body{font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-se
 @media(prefers-reduced-motion:no-preference){button,a{transition:background 160ms,border-color 160ms,color 160ms,transform 160ms}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.workspace-title,.canvas-hint,.exit-focus{display:none!important}.pitch-wrap{background:white;background-image:none}.pitch svg{max-height:85vh;filter:none}.studio{box-shadow:none}}
+
+@media(max-width:760px){.pitch-wrap{order:-2}.mobile-tabs{order:-1;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}.full .mobile-tabs{display:none!important}}
