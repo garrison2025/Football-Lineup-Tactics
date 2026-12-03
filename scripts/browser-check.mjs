@@ -3,9 +3,10 @@ import {mkdtemp,readFile,readdir,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import assert from "node:assert/strict";
-const dir=await mkdtemp(join(tmpdir(),"football-browser-")),port=9229;
+const dir=await mkdtemp(join(tmpdir(),"football-browser-"));let port;
 const server=spawn(process.execPath,["scripts/serve.mjs"],{stdio:"inherit"});
-const chrome=spawn(process.env.CHROME_BIN||"google-chrome",["--headless=new","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--no-first-run","--no-default-browser-check","--remote-debugging-address=127.0.0.1","--remote-debugging-port="+port,"--user-data-dir="+dir,"about:blank"],{stdio:"ignore"});
+const chrome=spawn(process.env.CHROME_BIN||"google-chrome",["--headless=new","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--no-first-run","--no-default-browser-check","--remote-debugging-address=127.0.0.1","--remote-debugging-port=0","--user-data-dir="+dir,"about:blank"],{stdio:["ignore","ignore","pipe"]});
+let chromeLog="";chrome.stderr.on("data",b=>{chromeLog=(chromeLog+b.toString()).slice(-6000);});
 chrome.on("error",e=>console.error("Browser error",e.message));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let socket,seq=0;const pending=new Map();let errors=[];
@@ -15,7 +16,8 @@ async function evaluate(expression){const r=await send("Runtime.evaluate",{expre
 async function load(path,lib=false){errors=[];await send("Page.navigate",{url:"http://127.0.0.1:4173"+path});await until(async()=>await evaluate('location.pathname==='+JSON.stringify(path)+' && document.readyState==="complete" && '+(lib?'!!document.querySelector("[data-library-formation]")':'!!document.querySelector("#pitch svg") && !!document.querySelector("#project-list")')),"page "+path);await sleep(120);}
 try{
  await until(async()=> (await fetch("http://127.0.0.1:4173/")).ok,"local server");
- const targets=await until(async()=>{const r=await fetch("http://127.0.0.1:"+port+"/json/list");return (await r.json()).find(x=>x.type==="page");},"Chrome CDP");
+ port=await until(async()=>Number((await readFile(join(dir,"DevToolsActivePort"),"utf8")).split("\n")[0]),"Chrome DevTools port",60000);
+ const targets=await until(async()=>{const r=await fetch("http://127.0.0.1:"+port+"/json/list");return (await r.json()).find(x=>x.type==="page");},"Chrome CDP",30000);
  socket=new WebSocket(targets.webSocketDebuggerUrl);
  await new Promise((resolve,reject)=>{socket.addEventListener("open",resolve,{once:true});socket.addEventListener("error",reject,{once:true});});
  socket.addEventListener("message",e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const x=pending.get(m.id);clearTimeout(x.timeout);pending.delete(m.id);m.error?x.reject(Error(m.error.message)):x.resolve(m.result);}if(m.method==="Runtime.exceptionThrown")errors.push(m.params.exceptionDetails.text+" "+(m.params.exceptionDetails.exception?.description||""));if(m.method==="Page.javascriptDialogOpening")send("Page.handleJavaScriptDialog",{accept:true,promptText:"12"}).catch(()=>{});});
@@ -45,4 +47,4 @@ try{
  await send("Page.setDownloadBehavior",{behavior:"allow",downloadPath:dir});await click("graphic-png");await until(async()=> (await readdir(dir)).includes("matchday.png"),"graphic PNG download",20000);
  const bytes=await readFile(join(dir,"matchday.png"));assert.equal(bytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a");assert.equal(bytes.readUInt32BE(16),1080);assert.equal(bytes.readUInt32BE(20),1080);
  assert.deepEqual(errors,[]);console.log("Browser: edit, undo/redo, formation, IndexedDB reload, drill application, matchday template rendering and valid 1080×1080 PNG export passed.");
-}finally{socket?.close();chrome.kill();server.kill();await sleep(500);await rm(dir,{recursive:true,force:true}).catch(()=>{});}
+}catch(e){console.error("Chrome diagnostics:",chromeLog);throw e;}finally{socket?.close();chrome.kill();server.kill();await sleep(500);await rm(dir,{recursive:true,force:true}).catch(()=>{});}
