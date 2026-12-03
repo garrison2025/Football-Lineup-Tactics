@@ -1,4 +1,4 @@
-export const presets={5:["2-2","1-2-1","3-1"],6:["2-2-1","3-1-1","2-1-2"],7:["2-3-1","3-2-1","2-2-2"],8:["3-3-1","2-3-2","3-2-2"],9:["3-3-2","3-2-3","4-3-1"],11:["4-3-3","4-4-2","4-2-3-1","4-4-2-diamond","3-4-3","3-5-2","5-3-2","4-2-4","4-1-3-2","4-1-2-3","4-1-4-1","4-4-1-1","4-2-1-3","4-3-2-1","4-3-1-2","4-2-2-2","4-5-1","3-2-3-2","3-2-4-1","3-1-4-2","1-5-4"]};
+export const presets={5:["2-2","1-2-1","3-1"],6:["2-2-1","2-1-2","3-2","3-1-1"],7:["2-3-1","3-2-1","2-2-2"],8:["3-3-1","2-3-2","3-2-2"],9:["3-3-2","3-2-3","4-3-1"],11:["4-3-3","4-4-2","4-2-3-1","4-4-2-diamond","3-4-3","3-5-2","5-3-2","4-2-4","4-1-3-2","4-1-2-3","4-1-4-1","4-4-1-1","4-2-1-3","4-3-2-1","4-3-1-2","4-2-2-2","4-5-1","3-2-3-2","3-2-4-1","3-1-4-2","1-5-4"]};
 export const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 export const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export function rowsFor(preset,count){
@@ -24,18 +24,33 @@ export function validateProject(p){
  rowsFor(p.preset,p.count);
  if(!["grass","indoor","plain"].includes(p.style)||!["vertical","horizontal"].includes(p.orientation)||![1,-1].includes(p.direction)||![p.home,p.away,p.gk].every(isColor)||!["solid","stripe","split"].includes(p.kit))throw Error("Invalid appearance");
  if(!Array.isArray(p.players)||p.players.length>80||!Array.isArray(p.marks)||p.marks.length>300||!Array.isArray(p.frames)||p.frames.length>60||!Array.isArray(p.events)||p.events.length>500)throw Error("Project exceeds limits");
- const ids=new Set();
- for(const x of p.players){if(!point(x)||!string(x.id,80)||ids.has(x.id)||!string(x.name,60)||!string(x.number,8)||!string(x.role,16)||!["home","away"].includes(x.side)||!["bench","captain","locked","hidden"].every(k=>typeof x[k]==="boolean"))throw Error("Invalid player");ids.add(x.id);}
+ const ids=new Set(),playerIds=new Set();
+ for(const x of p.players){if(!point(x)||!string(x.id,80)||ids.has(x.id)||!string(x.name,60)||!string(x.number,8)||!string(x.role,16)||!["home","away"].includes(x.side)||!["bench","captain","locked","hidden"].every(k=>typeof x[k]==="boolean"))throw Error("Invalid player");ids.add(x.id);playerIds.add(x.id);}
  for(const m of p.marks){if(!string(m.id,80)||ids.has(m.id)||!["run","pass","dribble","zone","text","ball","cone"].includes(m.type)||!Array.isArray(m.points)||m.points.length<1||m.points.length>2||!m.points.every(point)||!isColor(m.color)||!string(m.label,120))throw Error("Invalid annotation");ids.add(m.id);}
- for(const f of p.frames){if(!Array.isArray(f)||f.length>80||!f.every(x=>point(x)&&ids.has(x.id)))throw Error("Invalid frame");}
- for(const e of p.events){if(!ids.has(e.player)||!string(e.type,32)||!string(e.minute,12))throw Error("Invalid event");}
+ for(const f of p.frames){if(!Array.isArray(f)||f.length>80||!f.every(x=>point(x)&&playerIds.has(x.id)))throw Error("Invalid frame");}
+ for(const e of p.events){if(!playerIds.has(e.player)||!string(e.type,32)||!string(e.minute,12))throw Error("Invalid event");}
  if(p.players.filter(x=>x.side==="home"&&!x.bench).length!==p.count)throw Error("Invalid starting player count");
  return {schemaVersion:3,id:p.id,title:p.title,count:p.count,preset:p.preset,style:p.style,orientation:p.orientation,direction:p.direction,home:p.home,away:p.away,gk:p.gk,kit:p.kit,players:p.players.map(({id,name,number,role,x,y,side,bench,captain,locked,hidden})=>({id,name,number,role,x,y,side,bench,captain,locked,hidden})),marks:p.marks.map(({id,type,points,color,label})=>({id,type,points:points.map(({x,y})=>({x,y})),color,label})),frames:p.frames.map(f=>f.map(({id,x,y})=>({id,x,y}))),events:p.events.map(({player,type,minute})=>({player,type,minute})),revision:p.revision};
 }
 export function parseProject(text){if(text.length>500000)throw Error("File too large");return validateProject(JSON.parse(text));}
 export function formationChange(p,preset,count=p.count){const pos=layout(preset,count);const home=p.players.filter(x=>x.side==="home"&&!x.bench),extra=p.players.filter(x=>x.side==="away"||x.bench);return {...p,count,preset,players:[...pos.map((x,i)=>({...x,...(home[i]||{id:crypto.randomUUID(),name:x.role,number:String(i+1),side:"home",bench:false,captain:false,locked:false,hidden:false}),x:home[i]?.locked?home[i].x:x.x,y:home[i]?.locked?home[i].y:x.y,role:home[i]?.locked?home[i].role:x.role})),...home.slice(count).map(x=>({...x,bench:true})),...extra],frames:[]};}
 export function geometry(players,L=105,W=68){const p=players.filter(x=>!x.bench&&!x.hidden&&x.side==="home");if(!p.length)return null;const x=p.map(v=>v.x),y=p.map(v=>v.y);return {depth:(Math.max(...x)-Math.min(...x))*L,width:(Math.max(...y)-Math.min(...y))*W,centerX:x.reduce((a,b)=>a+b,0)/x.length*L,centerY:y.reduce((a,b)=>a+b,0)/y.length*W};}
-export function rotationMinutes(starters,changes,duration){if(!Number.isInteger(duration)||duration<0||new Set(starters).size!==starters.length)throw Error("Invalid rotation");const active=new Set(starters),totals=new Map(starters.map(x=>[x,0]));let last=0;for(const c of [...changes,{second:duration,off:[],on:[]}].sort((a,b)=>a.second-b.second)){if(!Number.isInteger(c.second)||c.second<last||c.second>duration||c.off.length!==c.on.length)throw Error("Invalid substitution");for(const id of active)totals.set(id,(totals.get(id)||0)+c.second-last);last=c.second;for(const id of c.off){if(!active.delete(id))throw Error("Player not on pitch");}for(const id of c.on){if(active.has(id))throw Error("Player already on pitch");active.add(id);}}return Object.fromEntries(totals);}
+export function rotationMinutes(starters,changes,duration){
+ if(!Number.isSafeInteger(duration)||duration<0||new Set(starters).size!==starters.length||!Array.isArray(changes))throw Error("Invalid rotation");
+ const groups=new Map();for(const c of changes){
+  if(!Number.isSafeInteger(c.second)||c.second<0||c.second>duration||!Array.isArray(c.off)||!Array.isArray(c.on))throw Error("Invalid substitution");
+  const group=groups.get(c.second)||{off:[],on:[]};group.off.push(...c.off);group.on.push(...c.on);groups.set(c.second,group);
+ }
+ if(!groups.has(duration))groups.set(duration,{off:[],on:[]});
+ const active=new Set(starters),totals=new Map(starters.map(x=>[x,0]));let last=0;
+ for(const [second,{off,on}] of [...groups.entries()].sort((a,b)=>a[0]-b[0])){
+  const offSet=new Set(off),onSet=new Set(on);if(offSet.size!==off.length||onSet.size!==on.length||off.length!==on.length||off.some(id=>onSet.has(id)))throw Error("Conflicting or unequal substitutions");
+  if(off.some(id=>!active.has(id))||on.some(id=>active.has(id)))throw Error("Invalid active player at substitution");
+  for(const id of active)totals.set(id,(totals.get(id)||0)+second-last);last=second;
+  for(const id of off)active.delete(id);for(const id of on)active.add(id);
+ }
+ return Object.fromEntries(totals);
+}
 export function pitchSvg(p,{transparent=false,selected="",interactive=false}={}){
  const X=x=>p.direction===1?x:1-x, coord=o=>p.orientation==="horizontal"?[40+X(o.x)*720,40+o.y*480]:[40+o.y*480,40+X(o.x)*720], h=p.orientation==="horizontal", w=h?800:560, ht=h?560:800;
  const grass=p.style==="indoor"?"#a16c43":p.style==="plain"?"#234139":"#166346";
