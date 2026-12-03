@@ -18,3 +18,5 @@ const detailRoutes=r.filter(x=>x.toolMode==="formation-detail");assert.equal(det
 assert.equal(existsSync("dist/sitemap.xml"),release.mode==="production");if(release.mode!=="production")assert.match(readFileSync("dist/_headers","utf8"),/X-Robots-Tag: noindex/);
 
 for(const route of r){for(const [format,path] of [["png",route.exampleAsset.png],["webp",route.exampleAsset.webp]]){const meta=await sharp(join("dist",path)).metadata();assert.equal(meta.format,format);assert.equal(meta.width,840);assert.equal(meta.height,1200);}}assert.equal(existsSync("dist/image-sitemap.xml"),release.mode==="production");assert.equal(existsSync("dist/sw.js"),false);console.log("PASS: 48 original SVG + PNG + WebP sets; no service worker on public build.");
+
+for(const route of r.filter(x=>["tactics","templates","futsal"].includes(x.toolMode))){const svg=readFileSync(join("dist",route.exampleAsset.path),"utf8");if(route.toolMode==="tactics")assert.match(svg,/marker-end=/);if(route.toolMode==="templates")assert.match(svg,/FOOTBALL STUDIO/);}console.log("PASS: route-specific original tactics and team sheet illustrations.");

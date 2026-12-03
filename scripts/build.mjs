@@ -3,6 +3,7 @@ import {join,dirname} from "node:path";
 import {iconSvg,pngIcon,icoIcon,iconLinks} from "./brand-icons.mjs";
 import {formationContent} from "./formation-content.mjs";
 import {rasterImages} from "./raster-seo.mjs";
+import {originalExample} from "./seo-examples.mjs";
 import {editorSettings,isolatedOrigin,editorBootstrap,writeOffline} from "./editor-build.mjs";
 import {releasePlan,routeMetadata,sitemap} from "./release-seo.mjs";
 import {newProject,pitchSvg,esc,rowsFor,geometry} from "../public/core.mjs";
@@ -19,7 +20,7 @@ function header(r){const l=labels[r.locale],prefix=r.locale==="en"?"":"/"+r.loca
 for(const r of routes){
  const l=labels[r.locale],e=editorial[r.locale],lib=r.toolMode==="formation-library",detail=r.toolMode==="formation-detail",p=newProject(r.defaultPlayerCount||11,r.defaultPreset||"4-3-3","public-example");p.title=r.h1;
  // stable, original diagrams; never include user data
- const image=pitchSvg(p);put(r.exampleAsset.path,image);const raster=await rasterImages(image);put(r.exampleAsset.png,raster.png);put(r.exampleAsset.webp,raster.webp);
+ const image=originalExample(p,r);put(r.exampleAsset.path,image);const raster=await rasterImages(image);put(r.exampleAsset.png,raster.png);put(r.exampleAsset.webp,raster.webp);
  const related=(r.internalLinks||[]).map(path=>{const item=routeMap.get(path),mode=item?.toolMode;return '<a class="related-card" href="'+esc(path)+'"><span class="related-icon">'+lineIcon(mode==="tactics"?3:mode==="templates"?4:0)+'</span><span class="related-copy"><strong>'+esc(item?.h1||path)+'</strong><small>'+e[11]+'</small></span><span class="related-arrow" aria-hidden="true">↗</span></a>';}).join("");
  const diagram='<picture class="seo-picture"><source type="image/webp" srcset="'+esc(r.exampleAsset.webp)+'"><img class="example" width="560" height="800" src="'+esc(r.exampleAsset.png)+'" alt="'+esc(r.exampleAsset.alt)+'" loading="lazy"></picture><div class="image-downloads"><a href="'+esc(r.exampleAsset.path)+'" download>SVG</a> · <a href="'+esc(r.exampleAsset.png)+'" download>PNG</a> · <a href="'+esc(r.exampleAsset.webp)+'" download>WebP</a></div>';
  const faq=(r.faq||[]).map(f=>'<details><summary>'+esc(f.question)+'</summary><p>'+esc(f.answer)+'</p></details>').join("");

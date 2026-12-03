@@ -15,9 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
-      - name: Record exact build dependency lock for review
-        run: node -e 'console.log("DEPENDENCY_LOCK:"+JSON.stringify(require("./package-lock.json")))'
+      - run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: node --check public/app.mjs
       - name: Install pinned axe audit tool (CI only)
@@ -43,7 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npm run build
       - name: Install pinned test-only tools
         run: npm install --prefix "$RUNNER_TEMP/football-qa" --no-save --no-package-lock lighthouse@13.6.0 playwright@1.58.2
@@ -68,6 +66,8 @@ jobs:
         run: node scripts/editor-check.mjs
         env:
           QA_DIR: ${{ runner.temp }}/football-qa
+      - name: Verify public-only candidate output
+        run: node scripts/public-candidate-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
