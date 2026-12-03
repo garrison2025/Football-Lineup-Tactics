@@ -1,3 +1,4 @@
+import {translate,localizeControls} from "./i18n.mjs";
 import {teamFromProject,validateTeam,applyTeam,parseRosterCSV} from "./teams.mjs";
 import {teamRecords} from "./storage.mjs";
 import {gifEncode,drawSvg,webmType,encodeWebm} from "./video.mjs";
@@ -17,7 +18,7 @@ async function start(){
  if(cfg.mode==="futsal")p.style="indoor";
  const key="ft-project:"+cfg.path,uuid=()=>crypto.randomUUID();let saving=false,autosaveTimer,channel=null;
  const $=s=>root.querySelector(s),button=(id,label,cls="")=>'<button id="'+id+'" class="'+cls+'" type="button">'+esc(label)+'</button>';
- const status=(m)=>{$("#status").textContent=m;};
+ const status=(m)=>{$("#status").textContent=translate(m,locale);};
  const snapshot=()=>JSON.stringify(p);
  function change(fn){playing=false;drawing=null;const old=snapshot();try{fn();p=parseProject(snapshot());undo.push(old);if(undo.length>100)undo.shift();redo=[];changed=true;render();status("Unsaved changes");scheduleSave();}catch(e){p=parseProject(old);render();status(e.message);}}
  function undoRedo(a,b){playing=false;drawing=null;if(!a.length)return;b.push(snapshot());const identity={id:p.id,revision:p.revision};p={...parseProject(a.pop()),...identity};changed=true;render();status("Unsaved changes");scheduleSave();}
@@ -148,7 +149,7 @@ async function start(){
   const g=geometry(p.players);$("#geometry").textContent=g?"Reference 105 × 68 m · Width "+g.width.toFixed(1)+" m · Depth "+g.depth.toFixed(1)+" m · Center "+g.centerX.toFixed(1)+", "+g.centerY.toFixed(1)+" m (geometry only)":"No players";
   $("#framecount").textContent=p.frames.length+" / 60 · "+Math.max(0,p.frames.length-1)+" s";renderTimeline();$("#compare-preset").innerHTML=presets[p.count].map(v=>'<option>'+esc(v)+'</option>').join("");
   $("#events").textContent=p.events.map(e=>(p.players.find(x=>x.id===e.player)?.name||"")+" "+e.minute+"' "+e.type).join(" · ");
-  renderPitch();renderExtra();updateExportSize();
+  renderPitch();renderExtra();updateExportSize();for(const h of root.querySelectorAll("#sheet-table th,#depth-table th"))h.textContent=translate(h.textContent,locale);
  }
  const on=(id,event,fn)=>$("#"+id)?.addEventListener(event,fn);
  if($("#drill-list")){const goal=()=>{$("#drill-goal").textContent=trainingTemplates.find(x=>x.id===$("#drill-list").value).goal+" Use this editable diagram as a coaching reference; adapt players and distances to your group.";};on("drill-list","change",goal);goal();on("apply-drill","click",()=>{if(p.marks.length&&!confirm("Replace current tactical drawings?"))return;change(()=>p=applyDrill(p,trainingTemplates.find(x=>x.id===$("#drill-list").value)));});on("present","click",()=>{studio.classList.toggle("full");studio.scrollIntoView({block:"start"});});}
@@ -215,5 +216,5 @@ async function start(){
  on("clear-local","click",async()=>{if(!db||!confirm("Delete all saved projects and history from this browser? Download a backup first."))return;try{const tx=db.transaction(["projects","snapshots"],"readwrite");tx.objectStore("projects").clear();tx.objectStore("snapshots").clear();await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);});clearTimeout(autosaveTimer);p=newProject(cfg.count,cfg.preset);storeRevision=null;changed=false;undo=[];redo=[];render();await refreshProjects();status("All saved projects cleared");}catch(e){status(e.message);}});
  window.addEventListener("beforeunload",e=>{if(changed){e.preventDefault();e.returnValue="";}});
  if(location.hash.startsWith("#share=")){try{if(location.hash.length>8192)throw Error("Link too large");const v=decodeURIComponent(location.hash.slice(7));p=parseProject(new TextDecoder().decode(Uint8Array.from(atob(v),c=>c.charCodeAt(0))));p.id=uuid();p.revision=0;storeRevision=null;changed=true;history.replaceState(null,"",location.pathname);}catch(e){status("Invalid shared project: "+e.message);}}
- render();openAnchor();await refreshProjects();await refreshTeams();if(!storageAvailable)status("Browser storage unavailable. Use JSON export.");
+ for(const option of root.querySelectorAll("option:not([value])"))option.setAttribute("value",option.value);localizeControls(root,locale);render();openAnchor();await refreshProjects();await refreshTeams();if(!storageAvailable)status("Browser storage unavailable. Use JSON export.");
 }
