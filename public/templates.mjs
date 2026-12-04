@@ -1,4 +1,5 @@
-import {newProject,esc,pitchSvg} from "./core.mjs";
+import {newProject,esc,pitchSvg,presets,clamp} from "./core.mjs";
+import {drillGuide} from "./drill-guides.mjs";
 import {translate} from "./i18n.mjs";
 // Original illustrative practice diagrams. x = longitudinal, y = lateral, 0..1.
 const d=(name,goal,points,kind="pass")=>({name,goal,points,kind});
@@ -51,7 +52,14 @@ export function applyDrill(project,template){
  const p=structuredClone(project);p.title=template.name;
  const points=template.points,make=(type,pts,label="")=>({id:crypto.randomUUID(),type,points:pts.map(([x,y])=>({x,y})),color:"#ffd365",label});
  p.marks=template.kind==="zone"?[make("zone",points.slice(0,2))]:points.slice(1).map((b,i)=>make(template.kind,[points[i],b]));
- p.marks.push(make("ball",[points[0]]),make("text",[[.04,.08]],template.name));return p;
+ p.marks.push(make("ball",[points[0]]),make("text",[[.04,.08]],template.name));const distinct=[...new Map(points.map(v=>[v.join(","),v])).values()];for(const v of distinct)p.marks.push(make("cone",[[clamp(v[0]+.025),clamp(v[1]+.035)]]));p.frames=[];p.frameSeconds=[];p.frameScenes=undefined;p.layerOrder=undefined;return p;
+}
+// A separate coaching diagram uses only the suggested minimum participants.
+export function drillBoard(template,locale="en"){
+ const guide=drillGuide(template.id,locale),n=guide.minPlayers,p=newProject(n,presets[n][0]),unique=[...new Map(template.points.map(v=>[v.join(","),v])).values()],center=unique.reduce((a,v)=>[a[0]+v[0]/unique.length,a[1]+v[1]/unique.length],[0,0]);
+ const anchors=[...unique];for(let i=0;anchors.length<n;i++){const angle=(i+.5)*Math.PI*2/n,xy=[clamp(center[0]+Math.cos(angle)*.15,.07,.93),clamp(center[1]+Math.sin(angle)*.20,.07,.93)];if(!anchors.some(v=>Math.hypot(v[0]-xy[0],v[1]-xy[1])<.06))anchors.push(xy);else if(i>24)anchors.push(xy);}
+ p.players.forEach((x,i)=>Object.assign(x,{name:"P"+(i+1),role:"P"+(i+1),x:clamp(anchors[i][0],.04,.96),y:clamp(anchors[i][1],.04,.96)}));p.title=translate(template.name,locale);
+ const q=applyDrill(p,template);q.title=translate(template.name,locale);q.marks.find(m=>m.type==="text").label=q.title;return q;
 }
 const categories=[
  ["Starting XI",["Formation poster","Starting list","Kit feature","Compact media","Youth team"],["pitch","list","kit","media","youth"]],
@@ -62,10 +70,10 @@ const categories=[
  ["Player feature",["Player of the match","Rating","Key event","Captain","Thank you"],["mvp","rating","key","captain","thanks"]]
 ];
 export const graphicTemplates=categories.flatMap(([category,names,kinds],i)=>names.map((name,j)=>({category,name,kind:kinds[j],id:"graphic-"+i+"-"+j})));
-export function graphicSvg(p,t,{ratio="1:1",opponent="",score="",subtitle="",detail="",playerId="",locale="en"}={}){
+export function graphicSvg(p,t,{ratio="1:1",opponent="",score="",subtitle="",detail="",playerId="",locale="en",themeMode="original",bg1="#0b231e",bg2="#195b44",customAccent="#c7f477"}={}){
  const L=s=>translate(s,locale);const [w,h]=ratio==="16:9"?[1920,1080]:ratio==="4:5"?[1080,1350]:ratio==="9:16"?[1080,1920]:[1080,1080],margin=64,available=w-margin*2,fit=esc;
  const players=p.players.filter(x=>x.side==="home"),starters=players.filter(x=>!x.bench),bench=players.filter(x=>x.bench),selected=players.find(x=>x.id===playerId)||starters[0];
- const themes=[["#0b231e","#195b44","#c7f477"],["#111d31","#244f85","#8bd5ff"],["#2c1a12","#85432b","#ffc46b"],["#251b33","#623d86","#d4b4ff"],["#142626","#2d6765","#9af4e5"],["#26251b","#74682c","#f7e180"]],theme=themes[Math.max(0,categories.findIndex(c=>c[0]===t.category))],accent=theme[2];
+ const themes=[["#0b231e","#195b44","#c7f477"],["#111d31","#244f85","#8bd5ff"],["#2c1a12","#85432b","#ffc46b"],["#251b33","#623d86","#d4b4ff"],["#142626","#2d6765","#9af4e5"],["#26251b","#74682c","#f7e180"]],original=themes[Math.max(0,categories.findIndex(c=>c[0]===t.category))],color=v=>/^#[0-9a-f]{6}$/i.test(v),theme=themeMode==="team"?["#10251e",p.home,p.gk]:themeMode==="custom"&&[bg1,bg2,customAccent].every(color)?[bg1,bg2,customAccent]:original,accent=theme[2];
  const text=(x,y,v,size=36,color="#edf8f2",weight=500,maxWidth=w-x-margin)=>{const original=String(v),chars=Array.from(original),limit=Math.max(1,Math.min(maxWidth,w-x-12)),units=c=>/\s/u.test(c)?.35:/[ilI1.,:!|]/u.test(c)?.42:/[MW@#%&]/u.test(c)?1.12:c.codePointAt(0)>255?1.15:.84;let value=chars.slice(0,120),measure=()=>value.reduce((a,c)=>a+units(c),0),fontSize=Math.max(12,Math.min(size,limit/Math.max(1,measure())));if(measure()*fontSize>limit||value.length<chars.length){while(value.length&&((measure()+1.15)*fontSize>limit||value.length>=120))value.pop();value.push("…");}const expected=measure()*fontSize;return '<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+fontSize+'" font-weight="'+weight+'" fill="'+color+'"'+(expected>limit*.90?' textLength="'+Math.max(1,Math.min(limit,expected)).toFixed(2)+'" lengthAdjust="spacingAndGlyphs"':'')+'><title>'+fit(original)+'</title>'+fit(value.join(""))+'</text>';};
  let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'"><defs><linearGradient id="poster-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+theme[0]+'"/><stop offset="1" stop-color="'+theme[1]+'"/></linearGradient><pattern id="poster-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M0 64V0H64" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern></defs><rect width="100%" height="100%" fill="url(#poster-gradient)"/><rect width="100%" height="100%" fill="url(#poster-grid)"/><path d="M'+(w*.64)+' 0H'+w+'V'+h+'H'+(w*.24)+'Z" fill="'+theme[1]+'" opacity=".28"/><rect x="0" y="0" width="100%" height="12" fill="'+accent+'"/><rect x="'+margin+'" y="'+(h-93)+'" width="'+available+'" height="1" fill="#fff" opacity=".2"/>';
  s+=text(margin,88,L(t.category).toUpperCase(),25,accent,800)+text(margin,150,L(t.name),54,"#fff",800)+text(margin,202,p.title,34)+text(margin,h-42,subtitle,25,"#c5dbd0");

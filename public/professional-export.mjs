@@ -13,3 +13,10 @@ async function tablePages({title,columns,rows,footer="",paper="A4",landscape=fal
 
 export async function tablePdf(spec){return pdfImages(await tablePages(spec),spec.paper,spec.landscape);}
 export async function tablePngPages(spec){return tablePages(spec,true);}
+
+/** A printable coaching page contains its diagram and real text notes. */
+export async function coachingPdf(entries,paper="A4"){
+ if(!Array.isArray(entries)||!entries.length||entries.length>12)throw Error("Select 1–12 coaching pages");
+ const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=1700;const ctx=canvas.getContext("2d"),pages=[];
+ try{for(const entry of entries){const url=URL.createObjectURL(new Blob([entry.svg],{type:"image/svg+xml"}));try{const im=new Image();im.src=url;await im.decode();ctx.fillStyle="#fff";ctx.fillRect(0,0,1200,1700);ctx.fillStyle="#14352a";ctx.font="bold 42px system-ui,sans-serif";let y=74;for(const line of wrap(ctx,entry.title,1080)){ctx.fillText(line,60,y);y+=50;}const scale=Math.min(1080/im.naturalWidth,990/im.naturalHeight);ctx.drawImage(im,(1200-im.naturalWidth*scale)/2,y,im.naturalWidth*scale,im.naturalHeight*scale);y+=im.naturalHeight*scale+55;ctx.font="27px system-ui,sans-serif";ctx.fillStyle="#172b22";for(const note of entry.notes||[]){for(const line of wrap(ctx,note,1080)){if(y>1620)throw Error("Coaching notes exceed page space");ctx.fillText(line,60,y);y+=36;}y+=10;}ctx.font="20px system-ui,sans-serif";ctx.fillText(String(pages.length+1)+" / "+entries.length,60,1655);pages.push(await jpegPage(canvas));}finally{URL.revokeObjectURL(url);}}return pdfImages(pages,paper,false);}finally{canvas.width=canvas.height=1;}
+}
