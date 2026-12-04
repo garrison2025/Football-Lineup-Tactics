@@ -24,7 +24,7 @@ async function start(){
  if(cfg.mode==="futsal")p.style="indoor";
  const key="ft-project:"+cfg.path,uuid=()=>crypto.randomUUID();let saving=false,autosaveTimer,channel=null,conflicted=false,startupWarning="",legacyRecovery=null;
  const $=s=>/^#[a-zA-Z0-9_-]+$/.test(s)?document.getElementById(s.slice(1)):root.querySelector(s),button=(id,label,cls="")=>'<button id="'+id+'" class="'+cls+'" type="button">'+esc(label)+'</button>';
- const status=(m)=>{const el=$("#status");el.textContent=translate(m,locale);const state=/^Saved locally/i.test(m)?"saved":/^Unsaved changes/i.test(m)?"dirty":"";if(el.dataset.feedback!==state){el.dataset.feedback=state;}};
+ const status=(m)=>{const el=$("#status");el.textContent=translate(m,locale);const state=/^Saved locally/i.test(m)?"saved":/^(PNG exported|Matchday graphic exported)/i.test(m)?"exported":/^Unsaved changes/i.test(m)?"dirty":"";if(el.dataset.feedback!==state){el.dataset.feedback=state;}};
  const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
  const snapshot=()=>JSON.stringify(p);
  function change(fn){playing=false;drawing=null;curveControl=null;const old=snapshot();try{fn();trimPhaseReferences(p);if(p.frameSeconds&&p.frameSeconds.length!==p.frames.length)p.frameSeconds=frameTimings(p);p=parseProject(snapshot());undo.push(old);if(undo.length>100)undo.shift();redo=[];changed=true;render();status("Unsaved changes");scheduleSave();}catch(e){p=parseProject(old);render();status(e.message);}}
