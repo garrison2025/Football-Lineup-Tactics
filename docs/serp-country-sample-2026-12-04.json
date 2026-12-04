@@ -429,6 +429,192 @@
           "title": "Lineup Builder - Football Formation Creator"
         }
       ]
+    },
+    {
+      "location": "US",
+      "query": "soccer lineup builder",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://footballlineupbuilder.com/"
+        },
+        {
+          "position": 2,
+          "url": "https://www.hometeamsoccer.com/lineup-builder/?tab=duels"
+        },
+        {
+          "position": 3,
+          "url": "https://drawtactics.com/soccer-lineup-builder"
+        },
+        {
+          "position": 4,
+          "url": "https://www.lineup-builder.co.uk/"
+        },
+        {
+          "position": 5,
+          "url": "https://quicklineup.com"
+        },
+        {
+          "position": 6,
+          "url": "https://picklineup.com"
+        },
+        {
+          "position": 7,
+          "url": "https://kickoffscore.com/lineup-builder"
+        },
+        {
+          "position": 8,
+          "url": "https://www.fotmob.com/lineup-builder"
+        },
+        {
+          "position": 9,
+          "url": "https://touchtight.com/match-planner"
+        },
+        {
+          "position": 10,
+          "url": "https://quicklineup.com/9-a-side-lineup-builder"
+        }
+      ]
+    },
+    {
+      "location": "US",
+      "query": "7v7 soccer formation maker",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://formationbuilder.com/en/lineup-builder/7v7"
+        },
+        {
+          "position": 2,
+          "url": "https://sidelinetools.com/lineups/7v7-soccer-lineup"
+        },
+        {
+          "position": 3,
+          "url": "https://formationbuilder.com/en-US/lineup-builder/7v7"
+        },
+        {
+          "position": 4,
+          "url": "https://tacticboardsoccer.com/formation-builder"
+        },
+        {
+          "position": 5,
+          "url": "https://futbolisland.app/tools/7v7-lineup-builder"
+        },
+        {
+          "position": 6,
+          "url": "https://usepitchlabs.com/learn/tools/7v7-formation-builder"
+        },
+        {
+          "position": 7,
+          "url": "https://pitchplotter.tech/"
+        },
+        {
+          "position": 8,
+          "url": "https://teambranch.io/us/7v7-soccer-team"
+        },
+        {
+          "position": 9,
+          "url": "https://pitchformations.com/formations/7v7"
+        },
+        {
+          "position": 10,
+          "url": "https://benchapp.com/tools/soccer-formation-maker"
+        }
+      ]
+    },
+    {
+      "location": "GB",
+      "query": "football lineup builder",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://footballlineupbuilder.com"
+        },
+        {
+          "position": 2,
+          "url": "https://chosen11.com/"
+        },
+        {
+          "position": 3,
+          "url": "https://homecrowd.io/"
+        },
+        {
+          "position": 4,
+          "url": "https://picklineup.com"
+        },
+        {
+          "position": 5,
+          "url": "https://drawtactics.com/football-lineup-builder"
+        },
+        {
+          "position": 6,
+          "url": "https://www.fotmob.com/en-GB/lineup-builder"
+        },
+        {
+          "position": 7,
+          "url": "https://mylineups.app"
+        },
+        {
+          "position": 8,
+          "url": "https://createformation.com"
+        },
+        {
+          "position": 9,
+          "url": "https://www.lineup-builder.co.uk/"
+        },
+        {
+          "position": 10,
+          "url": "https://formationbuilder.com/en"
+        }
+      ]
+    },
+    {
+      "location": "GB",
+      "query": "football tactics board",
+      "results": [
+        {
+          "position": 1,
+          "url": "https://freetacticsboard.com"
+        },
+        {
+          "position": 2,
+          "url": "https://footballgpt.co/tactics-board"
+        },
+        {
+          "position": 3,
+          "url": "https://enlyo.com/tactics-board"
+        },
+        {
+          "position": 4,
+          "url": "https://totalfootballstudio.com/online-tactics-board"
+        },
+        {
+          "position": 5,
+          "url": "https://drawtactics.com/online-tactics-board"
+        },
+        {
+          "position": 6,
+          "url": "https://footballtacticsboard.com"
+        },
+        {
+          "position": 7,
+          "url": "https://tactico.pro/soccer-tactics"
+        },
+        {
+          "position": 8,
+          "url": "https://tacticboardsoccer.com"
+        },
+        {
+          "position": 9,
+          "url": "https://tactical-board.com/"
+        },
+        {
+          "position": 10,
+          "url": "https://tacticalfootballanalysis.com/introducing-tfa-tactics-board"
+        }
+      ]
     }
-  ]
+  ],
+  "totalResults": 116,
+  "finding": "No lineuptactics.com URL appeared in the 12 returned samples. Do not infer absence from Google index or rankings beyond sampled results. Maintain existing route assignments; editorial guide intent is mixed with tools for 7v7 soccer formations and football lineup template."
 }
