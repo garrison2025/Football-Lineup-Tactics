@@ -1,0 +1,696 @@
+{
+  "version": "V2.2",
+  "note": "Evidence map, not a blanket pass. Test names identify evidence locations; actual status must use CI and external artifacts.",
+  "functions": [
+    {
+      "id": "F01",
+      "name": "新建项目",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "项目创建、真实编辑"
+    },
+    {
+      "id": "F02",
+      "name": "11v11",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "默认人数、预设"
+    },
+    {
+      "id": "F03",
+      "name": "5v5",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "5v5 默认与切换"
+    },
+    {
+      "id": "F04",
+      "name": "6v6",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "6v6 默认与切换"
+    },
+    {
+      "id": "F05",
+      "name": "7v7",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "7v7 默认与切换"
+    },
+    {
+      "id": "F06",
+      "name": "8v8",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "8v8 默认与切换"
+    },
+    {
+      "id": "F07",
+      "name": "9v9",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "9v9 默认与切换"
+    },
+    {
+      "id": "F08",
+      "name": "Futsal",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "室内默认与人数"
+    },
+    {
+      "id": "F09",
+      "name": "添加/编辑姓名和号码",
+      "evidence": "browser-check.mjs",
+      "scope": "姓名编辑及保存"
+    },
+    {
+      "id": "F10",
+      "name": "位置标签",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "角色匹配；自定义位置边界"
+    },
+    {
+      "id": "F11",
+      "name": "自定义球衣/门将/对手颜色",
+      "evidence": "kit-timing.test.mjs; browser-check.mjs",
+      "scope": "配色及球衣；逐件目视待验"
+    },
+    {
+      "id": "F12",
+      "name": "阵型切换",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "预览/锁定/缩编"
+    },
+    {
+      "id": "F13",
+      "name": "自由拖放",
+      "evidence": "browser-check.mjs",
+      "scope": "拖放；真机待验"
+    },
+    {
+      "id": "F14",
+      "name": "对齐吸附",
+      "evidence": "snap.test.mjs; browser-check.mjs",
+      "scope": "吸附基准"
+    },
+    {
+      "id": "F15",
+      "name": "多选/复制/删除",
+      "evidence": "duplicate-marks.test.mjs; browser-check.mjs",
+      "scope": "绘图复制；球员复制不实现以免破坏人数"
+    },
+    {
+      "id": "F16",
+      "name": "替补席与队长",
+      "evidence": "core.test.mjs; teams.test.mjs",
+      "scope": "替补/队长；手工名单场景"
+    },
+    {
+      "id": "F17",
+      "name": "全场/半场",
+      "evidence": "professional-export.test.mjs; browser-check.mjs",
+      "scope": "半场视口"
+    },
+    {
+      "id": "F18",
+      "name": "横竖切换",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "横竖切换"
+    },
+    {
+      "id": "F19",
+      "name": "攻击方向/镜像",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "方向/坐标"
+    },
+    {
+      "id": "F20",
+      "name": "缩放平移",
+      "evidence": "professional-export.test.mjs; browser-check.mjs",
+      "scope": "缩放、双指模拟"
+    },
+    {
+      "id": "F21",
+      "name": "草地/室内/简洁场地图",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "三种场地图"
+    },
+    {
+      "id": "F22",
+      "name": "标题、比分文本及图例（手动）",
+      "evidence": "app.mjs; phases-report.test.mjs",
+      "scope": "标题/手填比分；图例完整性待验"
+    },
+    {
+      "id": "F23",
+      "name": "实线跑动箭头",
+      "evidence": "browser-check.mjs",
+      "scope": "跑动绘图"
+    },
+    {
+      "id": "F24",
+      "name": "虚线传球箭头",
+      "evidence": "browser-check.mjs",
+      "scope": "传球绘图"
+    },
+    {
+      "id": "F25",
+      "name": "曲线及带球路线",
+      "evidence": "core.mjs; browser-check.mjs",
+      "scope": "带球路线；自由曲线能力待验"
+    },
+    {
+      "id": "F26",
+      "name": "区域高亮",
+      "evidence": "browser-check.mjs",
+      "scope": "区域工具"
+    },
+    {
+      "id": "F27",
+      "name": "球/训练锥/标记",
+      "evidence": "core.mjs; browser-check.mjs",
+      "scope": "本地标记"
+    },
+    {
+      "id": "F28",
+      "name": "文字标注",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "文本转义"
+    },
+    {
+      "id": "F29",
+      "name": "双队战术对比",
+      "evidence": "comparison-persistence.test.mjs; browser-check.mjs",
+      "scope": "双队与阵型快照，恢复验证"
+    },
+    {
+      "id": "F30",
+      "name": "分镜关键帧及插值预览",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "插值和关键帧"
+    },
+    {
+      "id": "F31",
+      "name": "播放暂停/速度/逐帧",
+      "evidence": "kit-timing.test.mjs; browser-check.mjs",
+      "scope": "时长与播放；真实播放专项"
+    },
+    {
+      "id": "F32",
+      "name": "Undo/Redo",
+      "evidence": "browser-check.mjs",
+      "scope": "撤销重做"
+    },
+    {
+      "id": "F33",
+      "name": "本地自动保存",
+      "evidence": "browser-check.mjs",
+      "scope": "IndexedDB reload"
+    },
+    {
+      "id": "F34",
+      "name": "历史/收藏与复制",
+      "evidence": "browser-check.mjs",
+      "scope": "收藏、历史和备份"
+    },
+    {
+      "id": "F35",
+      "name": "JSON 导入导出",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "导入验证/JSON"
+    },
+    {
+      "id": "F36",
+      "name": "分享/打开分享",
+      "evidence": "core.test.mjs; editor-check.mjs",
+      "scope": "匿名分享；真机分享待验"
+    },
+    {
+      "id": "F37",
+      "name": "原创阵型模板",
+      "evidence": "core.test.mjs; audit.mjs",
+      "scope": "原创预设"
+    },
+    {
+      "id": "F38",
+      "name": "一键应用模板",
+      "evidence": "browser-check.mjs; templates.test.mjs",
+      "scope": "预设及模板应用"
+    },
+    {
+      "id": "F39",
+      "name": "PNG（透明/背景）",
+      "evidence": "browser-check.mjs; export-verify.py",
+      "scope": "真实 PNG；透明组合待验"
+    },
+    {
+      "id": "F40",
+      "name": "SVG",
+      "evidence": "browser-check.mjs; contract-finishing.test.mjs",
+      "scope": "SVG 输出"
+    },
+    {
+      "id": "F41",
+      "name": "PDF/打印",
+      "evidence": "professional-export.test.mjs; export-verify.py",
+      "scope": "PDF解码；真实打印待验"
+    },
+    {
+      "id": "F42",
+      "name": "社交尺寸",
+      "evidence": "browser-check.mjs; export-verify.py",
+      "scope": "常用尺寸/4K"
+    },
+    {
+      "id": "F43",
+      "name": "可选署名/标题布局",
+      "evidence": "contract-finishing.test.mjs",
+      "scope": "可选署名；所有成品入口待验"
+    },
+    {
+      "id": "F44",
+      "name": "下载预览",
+      "evidence": "browser-check.mjs",
+      "scope": "导出预览"
+    },
+    {
+      "id": "F45",
+      "name": "en/es/pt 三语",
+      "evidence": "browser-check.mjs; drill-guides.test.mjs",
+      "scope": "三语路由；人工翻译校对待验"
+    },
+    {
+      "id": "F46",
+      "name": "键盘与无障碍",
+      "evidence": "quality-check.mjs; browser-check.mjs",
+      "scope": "axe与键盘；真机待验"
+    },
+    {
+      "id": "F47",
+      "name": "离线编辑与导出",
+      "evidence": "editor-check.mjs",
+      "scope": "独立源模拟离线；正式源待部署"
+    },
+    {
+      "id": "F48",
+      "name": "清空本地数据及隐私控制",
+      "evidence": "browser-check.mjs",
+      "scope": "事务清理"
+    },
+    {
+      "id": "F49",
+      "name": "本地球队与名单管理",
+      "evidence": "teams.test.mjs; browser-check.mjs",
+      "scope": "名单与球队库；全部重复号提示待验"
+    },
+    {
+      "id": "F50",
+      "name": "Matchday Studio 比赛日图片",
+      "evidence": "templates.test.mjs; browser-check.mjs",
+      "scope": "30×3、长文本270组合；美术目视待验"
+    },
+    {
+      "id": "F51",
+      "name": "球衣设计",
+      "evidence": "kit-timing.test.mjs; browser-check.mjs",
+      "scope": "上传重编码与删除"
+    },
+    {
+      "id": "F52",
+      "name": "阵型比较、四种状态切换",
+      "evidence": "comparison-persistence.test.mjs; phases-report.test.mjs",
+      "scope": "比较、恢复、四状态；最新CI待验"
+    },
+    {
+      "id": "F53",
+      "name": "36套训练和定位球模板",
+      "evidence": "drill-guides.test.mjs; templates.test.mjs",
+      "scope": "36×3指南；训练适配为建议"
+    },
+    {
+      "id": "F54",
+      "name": "赛后阵容及手工事件",
+      "evidence": "phases-report.test.mjs; browser-check.mjs",
+      "scope": "手填事件、评分、分钟"
+    },
+    {
+      "id": "F55",
+      "name": "阵容表、空白模板、替补、名单、深度表、比赛记录表",
+      "evidence": "export-verify.py; browser-check.mjs",
+      "scope": "表格与PDF；纸质打印待验"
+    },
+    {
+      "id": "F56",
+      "name": "动画时间轴、步骤标记、循环、GIF/WebM",
+      "evidence": "kit-timing.test.mjs; video.test.mjs; browser-check.mjs",
+      "scope": "时长、GIF/WebM；真实设备解码待验"
+    },
+    {
+      "id": "F57",
+      "name": "20阵型专题专业化",
+      "evidence": "audit.mjs; formation-content.mjs",
+      "scope": "20篇内容与关联；人工教练审核待验"
+    },
+    {
+      "id": "F58",
+      "name": "快速/专业双模式",
+      "evidence": "browser-check.mjs; quality-check.mjs",
+      "scope": "双模式/移动端；端到端目视待验"
+    },
+    {
+      "id": "F59",
+      "name": "原创图片SEO与传播",
+      "evidence": "audit.mjs; release-seo.test.mjs",
+      "scope": "144公开图；正式索引待部署"
+    },
+    {
+      "id": "F60",
+      "name": "本地数据、安全及兼容增强",
+      "evidence": "browser-check.mjs; editor-check.mjs",
+      "scope": "事务、隐私与离线；正式隔离待验"
+    },
+    {
+      "id": "F61",
+      "name": "专业战术几何分析",
+      "evidence": "professional-export.test.mjs; contract-finishing.test.mjs",
+      "scope": "几何与手选传球线"
+    },
+    {
+      "id": "F62",
+      "name": "轮换与出场时间计划",
+      "evidence": "core.test.mjs; professional-export.test.mjs",
+      "scope": "分钟守恒及PDF；真实打印待验"
+    },
+    {
+      "id": "F63",
+      "name": "全屏教练演示",
+      "evidence": "browser-check.mjs; app.mjs",
+      "scope": "教练演示翻页、键盘；全屏拒绝/真机待验"
+    },
+    {
+      "id": "F64",
+      "name": "本地比赛报告",
+      "evidence": "phases-report.test.mjs; export-verify.py",
+      "scope": "报告输出/缺失数据"
+    },
+    {
+      "id": "F65",
+      "name": "专业批量导出",
+      "evidence": "professional-export.test.mjs; export-verify.py",
+      "scope": "ZIP解压；取消/内存专项待验"
+    },
+    {
+      "id": "F66",
+      "name": "对象编辑",
+      "evidence": "snap.test.mjs; duplicate-marks.test.mjs",
+      "scope": "对象操作；全组合Undo待验"
+    },
+    {
+      "id": "F67",
+      "name": "独立移动工作台",
+      "evidence": "browser-check.mjs; quality-check.mjs",
+      "scope": "320/390/430、模拟手势；软键盘真机待验"
+    },
+    {
+      "id": "F68",
+      "name": "快速录入及阵型转换",
+      "evidence": "core.test.mjs; browser-check.mjs",
+      "scope": "确定性转换/锁定/预览"
+    },
+    {
+      "id": "F69",
+      "name": "关键词意图与部署审计",
+      "evidence": "audit.mjs",
+      "scope": "419/493目标一致；原始指标CSV待验"
+    },
+    {
+      "id": "F70",
+      "name": "球队创建与阵容表专门工作区",
+      "evidence": "browser-check.mjs; workflow-content.mjs",
+      "scope": "实际锚点与功能；完整流程抽查"
+    },
+    {
+      "id": "F71",
+      "name": "20个阵型专题深度与关联",
+      "evidence": "audit.mjs; formation-content.mjs",
+      "scope": "20独立专题；人工内容校对待验"
+    },
+    {
+      "id": "F72",
+      "name": "图片SEO",
+      "evidence": "audit.mjs; release-seo.test.mjs",
+      "scope": "144图/生成；线上HTTP待验"
+    },
+    {
+      "id": "F73",
+      "name": "统一阵型/模板规则",
+      "evidence": "core.test.mjs; templates.test.mjs",
+      "scope": "阵型/模板规则"
+    },
+    {
+      "id": "F74",
+      "name": "本地数据可靠性",
+      "evidence": "browser-check.mjs",
+      "scope": "事务、历史、旧存档、冲突；配额/强杀待验"
+    },
+    {
+      "id": "F75",
+      "name": "广告/跨源兼容和安全",
+      "evidence": "editor-check.mjs; public-candidate-check.mjs",
+      "scope": "模拟源隔离；正式广告/真机待验"
+    },
+    {
+      "id": "F76",
+      "name": "GitHub月度维护及发布可靠性",
+      "evidence": "check.yml; verify-live.mjs",
+      "scope": "月度巡检；部署失败、回滚与连续运行待验"
+    }
+  ],
+  "tests": [
+    {
+      "id": "T01",
+      "name": "功能及质量矩阵",
+      "related": "F01–F76"
+    },
+    {
+      "id": "T02",
+      "name": "人数和阵型",
+      "related": "F02–F08/F73"
+    },
+    {
+      "id": "T03",
+      "name": "几何一致性",
+      "related": "F17–F20/F30/F61"
+    },
+    {
+      "id": "T04",
+      "name": "输出",
+      "related": "F39–F44/F55"
+    },
+    {
+      "id": "T05",
+      "name": "项目安全",
+      "related": "F33–F36/F60/F74"
+    },
+    {
+      "id": "T06",
+      "name": "隔离/隐私",
+      "related": "F47/F60/F75"
+    },
+    {
+      "id": "T07",
+      "name": "移动端",
+      "related": "F67"
+    },
+    {
+      "id": "T08",
+      "name": "性能",
+      "related": "F58/F76"
+    },
+    {
+      "id": "T09",
+      "name": "无障碍",
+      "related": "F45–F46/F67"
+    },
+    {
+      "id": "T10",
+      "name": "SEO",
+      "related": "F69–F72"
+    },
+    {
+      "id": "T11",
+      "name": "GEO/抓取",
+      "related": "F69/F72/F75"
+    },
+    {
+      "id": "T12",
+      "name": "广告",
+      "related": "F75"
+    },
+    {
+      "id": "T13",
+      "name": "发布",
+      "related": "F76"
+    },
+    {
+      "id": "T14",
+      "name": "内容及权利",
+      "related": "F50–F53/F59/F72"
+    },
+    {
+      "id": "T15",
+      "name": "名单/项目与迁移",
+      "related": "F33–F35/F49/F74"
+    },
+    {
+      "id": "T16",
+      "name": "Matchday模板",
+      "related": "F50"
+    },
+    {
+      "id": "T17",
+      "name": "训练模板/战术比较",
+      "related": "F52–F53/F56"
+    },
+    {
+      "id": "T18",
+      "name": "GIF/WebM",
+      "related": "F56"
+    },
+    {
+      "id": "T19",
+      "name": "本地资产及安全",
+      "related": "F51/F60"
+    },
+    {
+      "id": "T20",
+      "name": "双市场SEO",
+      "related": "F69"
+    },
+    {
+      "id": "T21",
+      "name": "原创知识内容",
+      "related": "F57/F71"
+    },
+    {
+      "id": "T22",
+      "name": "双模式与打印",
+      "related": "F55/F58"
+    },
+    {
+      "id": "T23",
+      "name": "F61几何分析",
+      "related": "F61"
+    },
+    {
+      "id": "T24",
+      "name": "F62轮换",
+      "related": "F62"
+    },
+    {
+      "id": "T25",
+      "name": "F63演示",
+      "related": "F63"
+    },
+    {
+      "id": "T26",
+      "name": "F64报告",
+      "related": "F64"
+    },
+    {
+      "id": "T27",
+      "name": "F65批量导出",
+      "related": "F65"
+    },
+    {
+      "id": "T28",
+      "name": "F66对象编辑",
+      "related": "F66"
+    },
+    {
+      "id": "T29",
+      "name": "F67移动工作台",
+      "related": "F67"
+    },
+    {
+      "id": "T30",
+      "name": "F68阵型转换",
+      "related": "F68"
+    },
+    {
+      "id": "T31",
+      "name": "F69关键词",
+      "related": "F69"
+    },
+    {
+      "id": "T32",
+      "name": "F70球队创建",
+      "related": "F70"
+    },
+    {
+      "id": "T33",
+      "name": "F71阵型专题",
+      "related": "F71"
+    },
+    {
+      "id": "T34",
+      "name": "F72图片SEO",
+      "related": "F72"
+    },
+    {
+      "id": "T35",
+      "name": "F73统一规则",
+      "related": "F73"
+    },
+    {
+      "id": "T36",
+      "name": "F74数据可靠性",
+      "related": "F74"
+    },
+    {
+      "id": "T37",
+      "name": "F75广告隔离",
+      "related": "F75"
+    },
+    {
+      "id": "T38",
+      "name": "F76月度维护",
+      "related": "F76"
+    }
+  ],
+  "seo": [
+    {
+      "id": "SEO-01",
+      "name": "结构和覆盖",
+      "evidence": "audit.mjs: 419/493及48目标；原始volume/KD/CPC/anchor CSV未取得"
+    },
+    {
+      "id": "SEO-02",
+      "name": "元数据与正文",
+      "evidence": "audit.mjs: 静态Title/H1/H2/Description/FAQ/内链"
+    },
+    {
+      "id": "SEO-03",
+      "name": "功能与锚点",
+      "evidence": "browser-check.mjs: 48路径锚点；逐市场任务操作需扩充"
+    },
+    {
+      "id": "SEO-04",
+      "name": "内链和语言",
+      "evidence": "release-seo.test.mjs + audit.mjs: reciprocal hreflang/internal links；正式HTTP未核"
+    },
+    {
+      "id": "SEO-05",
+      "name": "原创图",
+      "evidence": "audit.mjs: 144文件与图片格式；线上抓取未核"
+    },
+    {
+      "id": "SEO-06",
+      "name": "canonical/index",
+      "evidence": "release-seo.test.mjs: preview/candidate/production门禁；正式域名未绑定"
+    },
+    {
+      "id": "SEO-07",
+      "name": "结构化数据/GEO",
+      "evidence": "release-seo.test.mjs: JSON-LD；正式渲染及外部爬虫未核"
+    },
+    {
+      "id": "SEO-08",
+      "name": "真实运行与监测",
+      "evidence": "quality-check.mjs / verify-live.mjs: 模拟与线上核验；线上版本滞后，搜索平台未提交"
+    }
+  ]
+}
