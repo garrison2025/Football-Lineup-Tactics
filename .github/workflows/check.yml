@@ -84,6 +84,10 @@ jobs:
         run: node scripts/offline-upgrade-check.mjs
         env:
           QA_DIR: ${{ runner.temp }}/football-qa
+      - name: Verify Matchday Studio interaction polish
+        run: node scripts/ui-polish-check.mjs
+        env:
+          QA_DIR: ${{ runner.temp }}/football-qa
       - name: Restore preview build before legacy isolation regression
         run: npm run build
         env:
