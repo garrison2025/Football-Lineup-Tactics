@@ -17,7 +17,7 @@ try{
    const startup=await page.evaluate(()=>({ready:performance.getEntriesByName("lineup-editor-ready").at(-1)?.startTime??null,work:performance.getEntriesByName("lineup-editor-startup").at(-1)?.duration??null,preview:document.querySelector("#export-preview-image").hasAttribute("src"),timeline:document.querySelector("#timeline-preview").hasAttribute("src"),reportRows:document.querySelectorAll("#report-minutes tbody tr").length}));
    assert.ok(Number.isFinite(startup.ready)&&Number.isFinite(startup.work));assert.equal(startup.preview,false);assert.equal(startup.timeline,false);assert.equal(startup.reportRows,0);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-   if(mobile){await page.locator(".mobile-tabs button[data-tab=squad]").tap();await page.locator("#starting-xi button").nth(1).tap();}else{await page.locator("#starting-xi button").nth(1).click();}
+   if(mobile){await page.locator(".mobile-tabs button[data-tab=squad]").tap();await page.locator("#starting-xi button").nth(1).tap();}else{await page.locator(".arena-rail [data-tab=squad]").click();await page.locator("#starting-xi button").nth(1).click();}
    await page.locator("#name").fill("Device QA player");await page.locator("#name").press("Tab");
    assert.ok(await page.locator("#starting-xi").innerText().then(x=>x.includes("Device QA player")));
    const selected=await page.locator("#pitch [data-player][aria-pressed=true]").getAttribute("data-player");
@@ -31,11 +31,11 @@ try{
    await page.reload();await page.locator("#pitch svg").waitFor();assert.ok(await page.locator("#pitch svg").innerHTML().then(x=>x.includes("Device QA player".slice(0,16))));
    if(mobile)await page.locator(".mobile-tabs button[data-tab=squad]").tap();assert.ok(await page.locator("#starting-xi").innerText().then(x=>x.includes("Device QA player")));
    if(name==="Desktop Firefox"){
-    await page.locator("#animation > summary").click();await page.locator("#frame").click();await page.locator("#frame").click();
+    await page.locator(".arena-rail [data-tab=tactics]").click();await page.locator("#animation > summary").click();await page.locator("#frame").click();await page.locator("#frame").click();
     assert.equal(await page.locator(".timeline-card").count(),2);
     await page.locator("#save").click();await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Saved locally"));
     await page.reload();await page.locator("#pitch svg").waitFor();await page.waitForFunction(()=>!document.querySelector("#app").hasAttribute("data-loading"));
-    assert.equal(await page.locator("#animation").evaluate(el=>el.open),false);
+    assert.equal(await page.locator("#animation").evaluate(el=>el.open),false);await page.locator(".arena-rail [data-tab=tactics]").click();
     assert.equal(await page.locator(".timeline-card").count(),0);assert.equal(await page.locator("#timeline-preview").evaluate(el=>el.hasAttribute("src")),false);
     await page.locator("#animation > summary").click();await page.waitForFunction(()=>document.querySelectorAll(".timeline-card").length===2&&document.querySelector("#timeline-preview").hasAttribute("src"));
     console.log("RESTORED TIMELINE LAZY VERIFIED");
