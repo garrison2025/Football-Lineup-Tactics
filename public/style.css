@@ -500,3 +500,12 @@ body.light{--bg:#eef3f4;--panel:#fff;--surface:#e8eff1;--raised:#d8e5e9;--canvas
   .library-page .library-controls output{flex:0 0 auto}
  }
 }
+
+/* Keep formation, player editing, drawing and export within normal phone viewport.
+   HUD is informational; move it below the interactive dock, not ahead of actions. */
+@media screen and (max-width:820px){
+ #studio[data-arena]:not(.full) .pitch-wrap>.board-hud{order:2}
+ #studio[data-arena]:not(.full) .pitch-wrap>.canvas-status{order:3}
+ #studio[data-arena]:not(.full) .pitch-wrap>.pitch{height:min(53svh,480px,max(250px,calc(100svh - 490px)),calc((100vw - 25px)*1.42857))}
+ #studio[data-arena]:not(.full)[data-orientation=horizontal] .pitch-wrap>.pitch{height:min(38svh,380px,calc((100vw - 25px)*.7))}
+}
