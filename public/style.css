@@ -512,3 +512,5 @@ body.light{--bg:#eef3f4;--panel:#fff;--surface:#e8eff1;--raised:#d8e5e9;--canvas
 
 /* Additional tools stay outside the eight-button dock and wrap on narrow screens. */
 .section .tool-grid{min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr))}.local-photo-controls input[type=file]{max-width:100%;min-width:0}.coach-view [data-share-board]{max-width:min(100%,720px);margin-inline:auto}.coach-view [data-share-board] svg{max-height:75vh;width:100%;height:auto}#rotation-timeline svg{width:100%;height:auto}.section input[type=range]{max-width:100%}
+
+#reference-map svg{width:100%;height:auto;display:block} .coach-view [data-share-timeline]{flex-wrap:wrap;justify-content:center} .coach-view [data-share-range]{min-width:80px;max-width:40vw} #sheet-table{overflow-x:auto} #sheet-table td{white-space:nowrap}
