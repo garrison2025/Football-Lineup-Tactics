@@ -106,6 +106,10 @@ jobs:
         env:
           QA_DIR: ${{ runner.temp }}/football-qa
         run: node scripts/arena-quality-check.mjs
+      - name: Test real slow-network and low-end CPU editor interaction
+        env:
+          QA_DIR: ${{ runner.temp }}/football-qa
+        run: node scripts/mobile-slow-check.mjs
       - name: Restore preview build before legacy isolation regression
         run: npm run build
         env:
