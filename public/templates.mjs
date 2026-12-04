@@ -1,5 +1,4 @@
 import {newProject,esc,pitchSvg,presets,clamp} from "./core.mjs";
-import {drillGuide} from "./drill-guides.mjs";
 import {translate} from "./i18n.mjs";
 // Original illustrative practice diagrams. x = longitudinal, y = lateral, 0..1.
 const d=(name,goal,points,kind="pass")=>({name,goal,points,kind});
@@ -55,8 +54,8 @@ export function applyDrill(project,template){
  p.marks.push(make("ball",[points[0]]),make("text",[[.04,.08]],template.name));const distinct=[...new Map(points.map(v=>[v.join(","),v])).values()];for(const v of distinct)p.marks.push(make("cone",[[clamp(v[0]+.025),clamp(v[1]+.035)]]));p.frames=[];p.frameSeconds=[];p.frameScenes=undefined;p.layerOrder=undefined;return p;
 }
 // A separate coaching diagram uses only the suggested minimum participants.
-export function drillBoard(template,locale="en"){
- const guide=drillGuide(template.id,locale),n=guide.minPlayers,p=newProject(n,presets[n][0]),unique=[...new Map(template.points.map(v=>[v.join(","),v])).values()],center=unique.reduce((a,v)=>[a[0]+v[0]/unique.length,a[1]+v[1]/unique.length],[0,0]);
+export function drillBoard(template,n,locale="en"){
+ if(!Number.isInteger(n)||n<2||n>11)throw Error("Invalid drill participants");const p=newProject(n,presets[n][0]),unique=[...new Map(template.points.map(v=>[v.join(","),v])).values()],center=unique.reduce((a,v)=>[a[0]+v[0]/unique.length,a[1]+v[1]/unique.length],[0,0]);
  const anchors=[...unique];for(let i=0;anchors.length<n;i++){const angle=(i+.5)*Math.PI*2/n,xy=[clamp(center[0]+Math.cos(angle)*.15,.07,.93),clamp(center[1]+Math.sin(angle)*.20,.07,.93)];if(!anchors.some(v=>Math.hypot(v[0]-xy[0],v[1]-xy[1])<.06))anchors.push(xy);else if(i>24)anchors.push(xy);}
  p.players.forEach((x,i)=>Object.assign(x,{name:"P"+(i+1),role:"P"+(i+1),x:clamp(anchors[i][0],.04,.96),y:clamp(anchors[i][1],.04,.96)}));p.title=translate(template.name,locale);
  const q=applyDrill(p,template);q.title=translate(template.name,locale);q.marks.find(m=>m.type==="text").label=q.title;return q;

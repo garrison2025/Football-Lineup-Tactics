@@ -51,7 +51,7 @@ test("incremental GIF fallback honours cancellation",async()=>{const controller=
 
 import {trainingTemplates,graphicTemplates,drillBoard,graphicSvg} from "../public/templates.mjs";
 import {drillGuide} from "../public/drill-guides.mjs";
-test("36 separate training diagrams have suggested participants and editable equipment",()=>{for(const x of trainingTemplates){const p=drillBoard(x);assert.equal(p.players.length,drillGuide(x.id).minPlayers);assert.ok(p.marks.some(m=>m.type==="cone"));validateProject(p);}});
+test("36 separate training diagrams have suggested participants and editable equipment",()=>{for(const x of trainingTemplates){const p=drillBoard(x,drillGuide(x.id).minPlayers);assert.equal(p.players.length,drillGuide(x.id).minPlayers);assert.ok(p.marks.some(m=>m.type==="cone"));validateProject(p);}});
 test("30 posters render all 4 sizes with custom theme and persist private graphic fields",()=>{const p=newProject();p.graphic={template:"graphic-0-0",ratio:"9:16",theme:"custom",bg1:"#102030",bg2:"#405060",accent:"#abcdef",opponent:"Private opponent",score:"2-1",subtitle:"",detail:""};const q=validateProject(p);assert.deepEqual(q.graphic,p.graphic);assert.equal(anonymousProject(q).graphic,undefined);for(const x of graphicTemplates)for(const ratio of ["1:1","4:5","16:9","9:16"]){const svg=graphicSvg(q,x,{ratio,themeMode:"custom",bg1:"#102030",bg2:"#405060",customAccent:"#abcdef"});assert.match(svg,/stop-color="#102030"/);if(ratio==="9:16")assert.match(svg,/width="1080" height="1920"/);}});
 
 import {balancedRotation,rotationTimelineSvg,comparisonOverlaySvg,captureComparison} from "../public/core.mjs";
