@@ -17,3 +17,11 @@ test("locked outfield players cannot consume the goalkeeper slot",()=>{
 test("incremental GIF matches synchronous encoding and rejects incomplete or repeated finish",async()=>{
  const frames=[new Uint8Array(16),new Uint8Array(16).fill(255)];const e=createGifEncoder(2,2);assert.throws(()=>e.finish());for(const frame of frames)e.addFrame(frame);const out=new Uint8Array(await e.finish().arrayBuffer());assert.deepEqual(out,new Uint8Array(await gifEncode(2,2,frames).arrayBuffer()));assert.throws(()=>e.finish());assert.throws(()=>e.addFrame(frames[0]));
 });
+
+import {cropPitchSvg,croppedExportSize} from "../public/viewport.mjs";
+import {pitchSvg,exportDimensions,withSourceCredit} from "../public/core.mjs";
+test("export crop uses correct viewbox without altering project and supports credit",()=>{
+ const p=newProject(),before=JSON.stringify(p),svg=pitchSvg(p),crop=cropPitchSvg(svg,"vertical","second");
+ assert.match(crop,/viewBox="0 0 560 440"/);assert.match(crop,/viewBox="0 360 560 440" overflow="hidden"/);assert.match(withSourceCredit(crop,true),/viewBox="0 0 560 468"/);assert.equal(JSON.stringify(p),before);
+ assert.deepEqual(croppedExportSize("horizontal","first",480),[377,480]);assert.deepEqual(exportDimensions("1080x1920"),[1080,1920]);assert.equal(cropPitchSvg(svg,"vertical","full"),svg);assert.throws(()=>cropPitchSvg(svg,"vertical","wrong"));
+});

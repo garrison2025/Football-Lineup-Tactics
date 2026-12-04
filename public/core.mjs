@@ -153,7 +153,7 @@ export function shareFragment(project,limit=8192){
  return {json,fragment:fragment.length<=limit?fragment:null};
 }
 export function exportDimensions(value,orientation="vertical",customWidth,customHeight){
- const sizes={"1080x1080":[1080,1080],"1080x1350":[1080,1350],"1920x1080":[1920,1080]};
+ const sizes={"1080x1080":[1080,1080],"1080x1350":[1080,1350],"1080x1920":[1080,1920],"1920x1080":[1920,1080]};
  let size=sizes[value];
  if(value==="4096")size=orientation==="horizontal"?[4096,2867]:[2867,4096];
  if(value==="custom")size=[Number(customWidth),Number(customHeight)];
