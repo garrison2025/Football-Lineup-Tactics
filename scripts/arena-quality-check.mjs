@@ -6,7 +6,7 @@ const dir=process.env.QA_DIR;if(!dir)throw Error("QA_DIR required");
 const {chromium,firefox,webkit}=await import("file://"+join(dir,"node_modules/playwright/index.mjs"));
 const out="artifacts/quality/arena",url="http://127.0.0.1:4194",routes=["/","/tactics-board/","/lineup-templates/","/formations/","/es/","/pt/"];
 await mkdir(out,{recursive:true});
-const server=spawn(process.execPath,["scripts/serve.mjs"],{env:{...process.env,SERVE_PORT:"4194"},stdio:"inherit"});const sleep=ms=>new Promise(r=>setTimeout(r,ms));const rows=[],captures=[],failures=[];
+const server=spawn(process.execPath,["scripts/serve.mjs"],{env:{...process.env,SERVE_PORT:"4194"},stdio:"inherit"});const sleep=ms=>new Promise(r=>setTimeout(r,ms));const rows=[],captures=[],failures=[];let privacy=null;
 const slug=r=>r==="/"?"home":r.replace(/^\/|\/$/g,"").replaceAll("/","-");
 async function capture(page,engine,width,route,state,full=false){const artifact=engine+"-"+width+"-"+slug(route)+"-"+state+".png";await page.screenshot({path:join(out,artifact),fullPage:full,animations:"disabled"});captures.push({engine,width,route,viewport:width===1440?"desktop":width===390?"mobile":"other",state,artifact});}
 try{
@@ -14,9 +14,9 @@ try{
  for(const [engine,api] of [["chromium",chromium],["firefox",firefox],["webkit",webkit]]){
   const browser=await api.launch({headless:true});
   try{for(const width of [360,390,768,1024,1440]){
-   const height=width===360?800:width===390?844:width===768?1024:width===1024?768:1000,ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,acceptDownloads:true,reducedMotion:"no-preference"});const page=await ctx.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   const height=width===360?800:width===390?844:width===768?1024:width===1024?768:1000,ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,acceptDownloads:true,reducedMotion:"no-preference"});const page=await ctx.newPage();const errors=[],requests=[];page.on("pageerror",e=>errors.push(e.message));page.on("request",r=>{if(/^https?:/.test(r.url())){const u=new URL(r.url());requests.push({origin:u.origin,path:u.pathname,method:r.method(),resourceType:r.resourceType()});}});
    try{for(const route of routes){
-    errors.length=0;
+    errors.length=0;requests.length=0;
     try{
      const response=await page.goto(url+route,{waitUntil:"domcontentloaded"});assert.equal(response.status(),200);
      const editor=route!=="/formations/";if(editor){await page.locator("#pitch svg").waitFor();await page.waitForFunction(()=>!document.querySelector("#app").hasAttribute("data-loading"));}
@@ -41,6 +41,16 @@ try{
       await page.locator(".arena-rail [data-tab=pitch]").click();assert.equal(await page.locator("#export-preview-image").getAttribute("src"),null);
       for(let i=0;i<3;i++){await page.locator(".arena-rail [data-tab=tools]").click();await page.locator(".arena-rail [data-tab=pitch]").click();}
       assert.equal(await page.locator(".right").isVisible(),false);
+      if(engine==="chromium"&&width===390){
+       if(!await page.locator("#save").isVisible())await page.locator("#more-actions").click();
+       await page.locator("#save").click();await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Saved locally"));
+       await page.reload();await page.locator("#pitch svg").waitFor();await page.waitForFunction(()=>!document.querySelector("#app").hasAttribute("data-loading"));
+       assert.ok(await page.locator("#pitch svg").innerHTML().then(v=>v.includes("Álex João")));
+       const unexpected=requests.filter(r=>r.origin!==url||!["GET","HEAD"].includes(r.method));
+       const externalScripts=await page.locator("script[src]").evaluateAll((els,origin)=>els.map(x=>new URL(x.src,origin)).filter(x=>x.protocol.startsWith("http")&&x.origin!==origin).map(x=>x.origin),url);
+       privacy={status:!unexpected.length&&!externalScripts.length?"PASS":"FAIL",scope:"Current no-ad candidate; local edit, real PNG, save and reload; not future ad vendor/CMP verification",engine,width,requests,unexpected,externalScripts,localPersistence:true};
+       await writeFile(join(out,"privacy-report.json"),JSON.stringify(privacy,null,2));assert.equal(privacy.status,"PASS");
+      }
       await page.emulateMedia({reducedMotion:"reduce"});assert.equal(await page.locator(".arena-rail [data-tab=pitch]").evaluate(e=>getComputedStyle(e).transitionDuration),"0s");
      }
      assert.deepEqual(errors,[]);rows.push({engine,browser:browser.version(),width,height,route,passed:true,initial,task:editor&&route==="/"?true:null,physicalDevice:false});
@@ -49,4 +59,4 @@ try{
   }}finally{await browser.close()}
  }
 }finally{server.kill();await writeFile(join(out,"browser-report.json"),JSON.stringify({rows,captures,failures},null,2));console.log("ARENA MATRIX",JSON.stringify({passed:rows.length,failures,captures:captures.length}));}
-assert.equal(failures.length,0);assert.equal(rows.length,90);
+assert.equal(failures.length,0);assert.equal(rows.length,90);assert.equal(privacy?.status,"PASS");
