@@ -9,10 +9,10 @@
       "scope": "项目创建、真实编辑",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -22,10 +22,10 @@
       "scope": "默认人数、预设",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -35,10 +35,10 @@
       "scope": "5v5 默认与切换",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -48,10 +48,10 @@
       "scope": "6v6 默认与切换",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -61,10 +61,10 @@
       "scope": "7v7 默认与切换",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -74,10 +74,10 @@
       "scope": "8v8 默认与切换",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -87,10 +87,10 @@
       "scope": "9v9 默认与切换",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -100,10 +100,10 @@
       "scope": "室内默认与人数",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -113,10 +113,10 @@
       "scope": "姓名编辑及保存",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -126,10 +126,10 @@
       "scope": "角色匹配；自定义位置边界",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -139,10 +139,10 @@
       "scope": "配色及球衣；逐件目视待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -152,10 +152,10 @@
       "scope": "预览/锁定/缩编",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -165,10 +165,10 @@
       "scope": "拖放；真机待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -178,10 +178,10 @@
       "scope": "吸附基准",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -191,10 +191,10 @@
       "scope": "绘图复制；球员复制不实现以免破坏人数",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -204,10 +204,10 @@
       "scope": "替补/队长；手工名单场景",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -217,10 +217,10 @@
       "scope": "半场视口",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -230,10 +230,10 @@
       "scope": "横竖切换",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -243,10 +243,10 @@
       "scope": "方向/坐标",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -256,10 +256,10 @@
       "scope": "缩放、双指模拟",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -269,10 +269,10 @@
       "scope": "三种场地图",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -282,10 +282,10 @@
       "scope": "标题/手填比分；图例完整性待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -295,10 +295,10 @@
       "scope": "跑动绘图",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -308,10 +308,10 @@
       "scope": "传球绘图",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -321,10 +321,10 @@
       "scope": "带球路线；自由曲线能力待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -334,10 +334,10 @@
       "scope": "区域工具",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -347,10 +347,10 @@
       "scope": "本地标记",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -360,10 +360,10 @@
       "scope": "文本转义",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -373,10 +373,10 @@
       "scope": "双队与阵型快照，恢复验证",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -386,10 +386,10 @@
       "scope": "插值和关键帧",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -399,10 +399,10 @@
       "scope": "时长与播放；真实播放专项",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -412,10 +412,10 @@
       "scope": "撤销重做",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -425,10 +425,10 @@
       "scope": "IndexedDB reload",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -438,10 +438,10 @@
       "scope": "收藏、历史和备份",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -451,10 +451,10 @@
       "scope": "导入验证/JSON",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -464,10 +464,10 @@
       "scope": "匿名分享；真机分享待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -477,10 +477,10 @@
       "scope": "原创预设",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -490,10 +490,10 @@
       "scope": "预设及模板应用",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -503,10 +503,10 @@
       "scope": "真实 PNG；透明组合待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -516,10 +516,10 @@
       "scope": "SVG 输出",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -529,10 +529,10 @@
       "scope": "PDF解码；真实打印待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -542,10 +542,10 @@
       "scope": "常用尺寸/4K",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -555,10 +555,10 @@
       "scope": "可选署名；所有成品入口待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -568,10 +568,10 @@
       "scope": "导出预览",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -581,10 +581,10 @@
       "scope": "三语路由；人工翻译校对待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -594,23 +594,23 @@
       "scope": "axe与键盘；真机待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
       "id": "F47",
       "name": "离线编辑与导出",
-      "evidence": "scripts/site-offline.mjs; public/offline-enable.mjs; scripts/quality-check.mjs",
-      "scope": "Single-origin opt-in public asset cache, online-first; reload/edit/export offline. First preparation requires network; external ads remain outside offline cache.",
+      "evidence": "scripts/site-offline.mjs; public/offline-enable.mjs; scripts/quality-check.mjs; scripts/offline-upgrade-check.mjs",
+      "scope": "Versioned same-origin public resource snapshot; query navigation and safe repair; third-party ad requests outside cache.",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "implementation changed; new browser evidence pending"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline offline reload/edit/PNG/locale navigation passed; v2 upgrade, failed install and repair regression pending."
       }
     },
     {
@@ -620,10 +620,10 @@
       "scope": "事务清理",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -633,10 +633,10 @@
       "scope": "名单与球队库；全部重复号提示待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -646,10 +646,10 @@
       "scope": "30×3、长文本270组合；美术目视待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -659,10 +659,10 @@
       "scope": "上传重编码与删除",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -672,10 +672,10 @@
       "scope": "比较、恢复、四状态；最新CI待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -685,10 +685,10 @@
       "scope": "36×3指南；训练适配为建议",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -698,10 +698,10 @@
       "scope": "手填事件、评分、分钟",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -711,10 +711,10 @@
       "scope": "表格与PDF；纸质打印待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -724,10 +724,10 @@
       "scope": "Bounded MediaRecorder lifecycle, VP8 preference, valid WebM container and recoverable GIF fallback.",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "previous main WebM timeout; repair pending regression"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Actual WebM EBML download passed on merged main."
       }
     },
     {
@@ -737,10 +737,10 @@
       "scope": "20篇内容与关联；人工教练审核待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -750,23 +750,23 @@
       "scope": "双模式/移动端；端到端目视待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
       "id": "F59",
       "name": "原创图片SEO与传播",
-      "evidence": "audit.mjs; release-seo.test.mjs",
+      "evidence": "scripts/audit.mjs; scripts/verify-live.mjs; run 47264252547",
       "scope": "144公开图；正式索引待部署",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline live generated images and sitemap HTTP passed; actual search index not verified."
       }
     },
     {
@@ -776,10 +776,10 @@
       "scope": "Browser-local projects, transaction backup, migration and safe imports; separate advertising isolation requirement superseded by user-approved one-site architecture.",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "partial evidence; advertising activation external"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Local storage migration and backup browser checks passed; provider-specific advertising remains external."
       }
     },
     {
@@ -789,10 +789,10 @@
       "scope": "几何与手选传球线",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -802,10 +802,10 @@
       "scope": "分钟守恒及PDF；真实打印待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -815,10 +815,10 @@
       "scope": "教练演示翻页、键盘；全屏拒绝/真机待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -828,10 +828,10 @@
       "scope": "报告输出/缺失数据",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -841,10 +841,10 @@
       "scope": "ZIP解压；取消/内存专项待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -854,10 +854,10 @@
       "scope": "对象操作；全组合Undo待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -867,10 +867,10 @@
       "scope": "Native collapsible workbench panels and mobile tab navigation; true device testing separate.",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "simulation evidence only; true-device blocked"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Android Chrome and iOS WebKit simulated 8 routes each passed; real devices pending."
       }
     },
     {
@@ -880,23 +880,23 @@
       "scope": "确定性转换/锁定/预览",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
       "id": "F69",
       "name": "关键词意图与部署审计",
-      "evidence": "scripts/audit.mjs; scripts/verify-live.mjs; run 47257646410",
+      "evidence": "scripts/audit.mjs; scripts/verify-live.mjs; run 47264252547",
       "scope": "48 routes, 419 keyword strings, 493 market mappings, source digest and live canonical/alternates.",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "baseline live and static evidence passed; country-specific SERP not certified"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "48 routes, 419 strings, 493 country records, 228 HTTP checks passed; actual US/GB SERP remains external."
       }
     },
     {
@@ -906,10 +906,10 @@
       "scope": "实际锚点与功能；完整流程抽查",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -919,23 +919,23 @@
       "scope": "20独立专题；人工内容校对待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
       "id": "F72",
       "name": "图片SEO",
-      "evidence": "scripts/verify-live.mjs; run 47257646410",
+      "evidence": "scripts/verify-live.mjs; run 47264252547",
       "scope": "144 generated SVG/PNG/WebP images and image sitemap verified.",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "baseline live evidence passed"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "All generated image references and sitemap HTTP passed; indexing not independently confirmed."
       }
     },
     {
@@ -945,10 +945,10 @@
       "scope": "阵型/模板规则",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -958,10 +958,10 @@
       "scope": "事务、历史、旧存档、冲突；配额/强杀待验",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -971,23 +971,23 @@
       "scope": "User-approved single site, ordinary advertising integration; original separate-origin requirement superseded. Retain truthful privacy disclosure and applicable consent.",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "ad credentials and actual consent/display test pending"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "No advertising enabled; provider credentials and actual ad consent/display checks pending; distinct origin superseded."
       }
     },
     {
       "id": "F76",
       "name": "GitHub月度维护及发布可靠性",
-      "evidence": ".github/workflows/check.yml; scripts/pages-production-gate.mjs; scripts/verify-live.mjs",
+      "evidence": ".github/workflows/check.yml; scripts/pages-production-gate.mjs; scripts/verify-live.mjs; run 47264252547",
       "scope": "Single-site release SHA; Actions dependency audit, fixed SHA actions, production build gates and monthly schedule.",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "baseline live passed; browser regression pending; branch protection and real rollback unavailable"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Main check, quality and live-release passed; Actions v6 and new snapshot checks pending CI; branch protection and real rollback external."
       }
     }
   ],
@@ -998,10 +998,10 @@
       "related": "F01–F76",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1010,10 +1010,10 @@
       "related": "F02–F08/F73",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1022,10 +1022,10 @@
       "related": "F17–F20/F30/F61",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1034,10 +1034,10 @@
       "related": "F39–F44/F55",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1046,10 +1046,10 @@
       "related": "F33–F36/F60/F74",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1058,10 +1058,10 @@
       "related": "F47/F60/F75",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1070,10 +1070,10 @@
       "related": "F67",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1082,10 +1082,10 @@
       "related": "F58/F76",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1094,10 +1094,10 @@
       "related": "F45–F46/F67",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1106,10 +1106,10 @@
       "related": "F69–F72",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1118,10 +1118,10 @@
       "related": "F69/F72/F75",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1130,10 +1130,10 @@
       "related": "F75",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1142,10 +1142,10 @@
       "related": "F76",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1154,10 +1154,10 @@
       "related": "F50–F53/F59/F72",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1166,10 +1166,10 @@
       "related": "F33–F35/F49/F74",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1178,10 +1178,10 @@
       "related": "F50",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1190,10 +1190,10 @@
       "related": "F52–F53/F56",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1202,10 +1202,10 @@
       "related": "F56",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1214,10 +1214,10 @@
       "related": "F51/F60",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1226,10 +1226,10 @@
       "related": "F69",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1238,10 +1238,10 @@
       "related": "F57/F71",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1250,10 +1250,10 @@
       "related": "F55/F58",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1262,10 +1262,10 @@
       "related": "F61",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1274,10 +1274,10 @@
       "related": "F62",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1286,10 +1286,10 @@
       "related": "F63",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1298,10 +1298,10 @@
       "related": "F64",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1310,10 +1310,10 @@
       "related": "F65",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1322,10 +1322,10 @@
       "related": "F66",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1334,10 +1334,10 @@
       "related": "F67",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1346,10 +1346,10 @@
       "related": "F68",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1358,10 +1358,10 @@
       "related": "F69",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1370,10 +1370,10 @@
       "related": "F70",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1382,10 +1382,10 @@
       "related": "F71",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1394,10 +1394,10 @@
       "related": "F72",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1406,10 +1406,10 @@
       "related": "F73",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1418,10 +1418,10 @@
       "related": "F74",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1430,10 +1430,10 @@
       "related": "F75",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "external advertising pending"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Provider-specific advertising acceptance pending; historical isolation requirement superseded."
       },
       "scope": "Original isolation acceptance superseded; verify applicable provider consent, standard scripts and actual device behavior when enabled.",
       "evidence": "docs/RELEASE-SEO.md"
@@ -1444,10 +1444,10 @@
       "related": "F76",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "external gates remain"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Main CI and monthly schedule configured; observed recurring schedule, rollback and branch protection external; mailbox receipt waived."
       },
       "scope": "Single-origin release and monthly audit; real rollback, protection, notification and continuous schedule are separate external gates.",
       "evidence": ".github/workflows/check.yml; docs/CLOUDFLARE-RECOVERY.md"
@@ -1460,10 +1460,10 @@
       "evidence": "audit.mjs: 419/493及48目标；原始volume/KD/CPC/anchor CSV未取得",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1472,10 +1472,10 @@
       "evidence": "audit.mjs: 静态Title/H1/H2/Description/FAQ/内链",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1484,10 +1484,10 @@
       "evidence": "browser-check.mjs: 48路径锚点；逐市场任务操作需扩充",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1496,10 +1496,10 @@
       "evidence": "release-seo.test.mjs + audit.mjs: reciprocal hreflang/internal links；正式HTTP未核",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1508,10 +1508,10 @@
       "evidence": "audit.mjs: 144文件与图片格式；线上抓取未核",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1520,10 +1520,10 @@
       "evidence": "release-seo.test.mjs: preview/candidate/production门禁；正式域名未绑定",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1532,10 +1532,10 @@
       "evidence": "release-seo.test.mjs: JSON-LD；正式渲染及外部爬虫未核",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     },
     {
@@ -1544,10 +1544,10 @@
       "evidence": "quality-check.mjs / verify-live.mjs: 模拟与线上核验；线上版本滞后，搜索平台未提交",
       "review": {
         "date": "2026-12-04",
-        "baseline": "b7b1b6e089c32939a718cd97e922b61862f17912",
-        "baselineRun": "47257646410",
-        "earlierFullBrowserRun": "47255736879",
-        "status": "evidence-mapped; not individually certified for current revision"
+        "baseline": "d42727805d9ef35def83d7650938d9e1f523b67e",
+        "baselineRun": "47264252547",
+        "earlierFullBrowserRun": "47264252547",
+        "status": "Baseline suite passed; evidence mapped, not individually certified; residual scope retained."
       }
     }
   ]

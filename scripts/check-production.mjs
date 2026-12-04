@@ -16,7 +16,7 @@ const info=JSON.parse(readFileSync("dist/release.json","utf8"));
 assert.equal(info.mode,"production");assert.equal(info.indexApproved,48);
 const img=readFileSync("dist/image-sitemap.xml","utf8");assert.equal((img.match(/<image:loc>/g)||[]).length,144);const headers=readFileSync("dist/_headers","utf8");for(const path of ["/robots.txt","/sitemap.xml","/image-sitemap.xml"])assert.ok(headers.includes(path+"\n  Cache-Control: no-cache, max-age=0, must-revalidate"));console.log("PASS: actual production build has 48 approved URLs and no global noindex header");
 
-const offline=JSON.parse(readFileSync("dist/offline-manifest.json","utf8"));
+const offline=JSON.parse(readFileSync("dist/offline-manifest.json","utf8"));assert.equal(offline.protocol,2);assert.ok(headers.includes("/offline-manifest.json\n  Cache-Control: no-cache, max-age=0, must-revalidate"));
 for(const path of paths)assert.ok(offline.urls.includes(path));
 for(const path of ["/about/","/privacy/","/terms/","/licenses/","/contact/"]){const html=readFileSync("dist"+path+"index.html","utf8");for(const lang of ["en","es","pt"])assert.ok(html.includes('id="'+lang+'" lang="'+lang+'"'));assert.ok(offline.urls.includes(path));}
 assert.ok(offline.urls.includes("/app.mjs"));assert.ok(offline.urls.includes("/video.mjs"));
