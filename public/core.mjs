@@ -59,7 +59,7 @@ export function validateFrameScenes(raw,frames,playerIds){
 }
 export function frameSceneList(p){return p.frames.map((_,i)=>p.frameScenes?.[i]??null);}
 export function animatedProject(source,at){
- const q=structuredClone(source);if(!source.frames.length)return q;
+ const q={...source,players:source.players.map(x=>({...x})),marks:source.marks.map(m=>({...m,points:m.points.map(x=>({...x}))}))};if(!source.frames.length)return q;
  const i=clamp(at,0,source.frames.length-1),aIndex=Math.floor(i),bIndex=Math.ceil(i),f=i-aIndex,a=new Map(source.frames[aIndex].map(x=>[x.id,x])),b=new Map(source.frames[bIndex].map(x=>[x.id,x])),sa=source.frameScenes?.[aIndex],sb=source.frameScenes?.[bIndex],paths=new Map((sa?.paths||[]).map(x=>[x.id,x.control]));
  const interpolate=(u,v,id)=>{const control=paths.get(id);return control?{x:(1-f)**2*u.x+2*(1-f)*f*control.x+f*f*v.x,y:(1-f)**2*u.y+2*(1-f)*f*control.y+f*f*v.y}:{x:u.x+(v.x-u.x)*f,y:u.y+(v.y-u.y)*f};};
  const states=new Map((sa?.players||[]).map(x=>[x.id,x]));for(const x of q.players){const u=a.get(x.id),v=b.get(x.id);if(u&&v)Object.assign(x,interpolate(u,v,x.id));const state=states.get(x.id);if(state)Object.assign(x,{bench:state.bench,hidden:state.hidden});}
