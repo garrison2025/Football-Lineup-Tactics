@@ -25,3 +25,12 @@ test("export crop uses correct viewbox without altering project and supports cre
  assert.match(crop,/viewBox="0 0 560 440"/);assert.match(crop,/viewBox="0 360 560 440" overflow="hidden"/);assert.match(withSourceCredit(crop,true),/viewBox="0 0 560 468"/);assert.equal(JSON.stringify(p),before);
  assert.deepEqual(croppedExportSize("horizontal","first",480),[377,480]);assert.deepEqual(exportDimensions("1080x1920"),[1080,1920]);assert.equal(cropPitchSvg(svg,"vertical","full"),svg);assert.throws(()=>cropPitchSvg(svg,"vertical","wrong"));
 });
+
+import {captureFrameScene,animatedProject,bindFramePath,frameSceneList} from "../public/core.mjs";
+test("animation snapshots move balls and drawings, bind curve, and redact private notes",()=>{
+ const p=newProject(5),id=p.players[1].id,ball={id:"ball",type:"ball",points:[{x:.2,y:.2}],color:"#ffffff",label:"Secret ball"},route={id:"route",type:"dribble",points:[{x:.2,y:.2},{x:.5,y:.9},{x:.8,y:.2}],color:"#ffffff",label:"Secret route"};
+ p.players[1].x=.2;p.players[1].y=.2;p.marks=[ball,route];p.frames=[p.players.map(({id,x,y})=>({id,x,y}))];p.frameScenes=[captureFrameScene(p,"Secret note")];
+ p.players[1].x=.8;p.players[1].y=.2;p.marks=[{...ball,points:[{x:.8,y:.2}]}];p.frames.push(p.players.map(({id,x,y})=>({id,x,y})));p.frameScenes.push(captureFrameScene(p));
+ bindFramePath(p,0,id,"route");bindFramePath(p,0,"ball","route");
+ const q=validateProject(JSON.parse(JSON.stringify(p))),mid=animatedProject(q,.5);assert.ok(Math.abs(mid.players[1].y-.55)<1e-8);assert.ok(Math.abs(mid.marks[0].points[0].y-.55)<1e-8);assert.equal(animatedProject(q,1).marks.length,1);assert.equal(frameSceneList(q).length,2);assert.equal(anonymousProject(q).frameScenes[0].note,"");assert.ok(!JSON.stringify(anonymousProject(q)).includes("Secret"));assert.equal(formationChange(q,"2-2-1",6).frameScenes,undefined);
+});
