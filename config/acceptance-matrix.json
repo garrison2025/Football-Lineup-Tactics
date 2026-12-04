@@ -1,6 +1,6 @@
 {
   "version": "V2.2",
-  "note": "Evidence map, not a blanket pass. Latest completed candidate suite 4a4701b/run 47271187284; previous verified production e731497/run 47269814479. Main 24a5692 function check passed; exact production check pending as of review. Preserve historical baselines and distinguish suite evidence, external conditions and explicitly superseded contracts.",
+  "note": "Evidence map, not a blanket pass. Latest completed candidate suite 4a4701b/run 47271187284; previous verified production e731497/run 47269814479. Main 24a5692 function check passed; exact production check pending as of review. Preserve historical baselines and distinguish suite evidence, external conditions and explicitly superseded contracts. Owner-approved 2026-12-04 deferral: formal trademark clearance and registration are optional commercialization tasks, not launch acceptance blockers.",
   "functions": [
     {
       "id": "F01",
@@ -1335,7 +1335,7 @@
         "baseline": "4a4701b50453a3914db63fe0d5eccdad7302f9fb",
         "baselineRun": "47271187284",
         "earlierFullBrowserRun": "47264252547",
-        "status": "Original assets documented; similar commercial names found; registration and legal clearance unresolved.",
+        "status": "Original assets documented; similar commercial names found. Owner on 2026-12-04 deferred formal trademark clearance/registration to optional commercialization, not a launch blocker; legal clearance is not asserted.",
         "productionBaseline": "e7314976f1fb1f79d8f915d76799a218ad8f1c75",
         "productionRun": "47269814479"
       }
