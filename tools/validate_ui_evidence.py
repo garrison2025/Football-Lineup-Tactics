@@ -43,7 +43,12 @@ def validate(data, root):
         need(bool(p.get("difference")), f"prototype {i}: structural difference required")
     artifact(data.get("design_artifact"), "design")
     artifact(data.get("review_artifact"), "review")
-    need(data.get("review_mode") == "INDEPENDENT" and bool(data.get("designer")) and bool(data.get("reviewer")) and data.get("designer") != data.get("reviewer"), "independent review required")
+    # Project-specific owner decision, 2026-12-04: independent review optional.
+    # Actual visual critique artifact remains mandatory. Never relabel self-review.
+    mode = data.get("review_mode")
+    designer, reviewer = data.get("designer"), data.get("reviewer")
+    named = all(isinstance(v, str) and bool(v.strip()) for v in (designer, reviewer))
+    need(named and (mode == "SAME_AGENT" or (mode == "INDEPENDENT" and designer != reviewer)), "documented visual review required (SAME_AGENT or genuine INDEPENDENT)")
     routes = data.get("critical_routes", [])
     need(bool(routes) and all(isinstance(r, str) and r.startswith("/") for r in routes), "critical routes required")
     captures = data.get("captures", [])
