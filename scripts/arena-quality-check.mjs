@@ -53,6 +53,7 @@ try{
       }
       await page.emulateMedia({reducedMotion:"reduce"});assert.equal(await page.locator(".arena-rail [data-tab=pitch]").evaluate(e=>getComputedStyle(e).transitionDuration),"0s");
      }
+     if(!editor){const search=page.locator("#formation-search"),reset=page.locator("#formation-reset"),empty=page.locator("#formation-empty");assert.ok(await reset.isDisabled());await search.fill("no-match-qa");assert.ok(await empty.isVisible());assert.equal(await page.locator("#formation-results").textContent(),"0 / 20");if(engine==="chromium"&&[390,1440].includes(width))await capture(page,engine,width,route,"no-results");await reset.click();assert.equal(await search.inputValue(),"");assert.ok(await empty.isHidden());assert.equal(await page.locator("#formation-results").textContent(),"20 / 20");assert.ok(await reset.isDisabled());assert.ok(await search.evaluate(e=>document.activeElement===e));await page.locator("#formation-defense").selectOption("4");assert.ok(await reset.isEnabled());await reset.click();assert.equal(await page.locator("#formation-results").textContent(),"20 / 20");}
      assert.deepEqual(errors,[]);rows.push({engine,browser:browser.version(),width,height,route,passed:true,initial,task:editor&&route==="/"?true:null,physicalDevice:false});
     }catch(e){failures.push({engine,width,route,error:String(e),errors:[...errors]});await capture(page,engine,width,route,"failure").catch(()=>{});}
    }}finally{await ctx.close()}
