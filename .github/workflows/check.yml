@@ -1,25 +1,39 @@
 name: Preview checks
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
   schedule:
     - cron: '17 3 1 * *'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
+      - name: Record locked dependency vulnerability audit
+        run: |
+          mkdir -p artifacts/release-audit
+          npm audit --json > artifacts/release-audit/npm-audit.json
       - run: npm run check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: dependency-audit
+          path: artifacts/release-audit/npm-audit.json
+          retention-days: 30
       - name: Rebuild both targets twice and compare byte digests
         run: node scripts/reproducible-build.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: reproducibility-report
@@ -31,29 +45,29 @@ jobs:
       - run: node scripts/browser-check.mjs
         env:
           AXE_SOURCE: ${{ runner.temp }}/football-axe/node_modules/axe-core/axe.min.js
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: preview-dist
           path: dist
           retention-days: 7
       - name: Open exported files with independent parsers
         run: python3 scripts/export-verify.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: export-samples
           path: artifacts/exports
           retention-days: 7
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ui-screenshots
           path: artifacts/ui
           retention-days: 7
   quality:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
@@ -66,13 +80,17 @@ jobs:
       - run: node scripts/quality-check.mjs
         env:
           QA_DIR: ${{ runner.temp }}/football-qa
+      - name: Restore preview build before legacy isolation regression
+        run: npm run build
+        env:
+          RELEASE_MODE: preview
       - name: Build isolated editor for offline regression
         run: npm run build:editor
         env:
           EDITOR_ORIGIN: http://127.0.0.1:4174
           PUBLIC_SITE_ORIGIN: http://127.0.0.1:4173
           EDITOR_TEST: "1"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: editor-dist
           path: dist-editor
@@ -83,7 +101,7 @@ jobs:
           QA_DIR: ${{ runner.temp }}/football-qa
       - name: Verify public-only candidate output
         run: node scripts/public-candidate-check.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: quality-reports
@@ -94,12 +112,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - run: node scripts/verify-live.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: live-http-report
