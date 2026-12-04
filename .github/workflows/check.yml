@@ -76,7 +76,7 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/football-qa" --no-save --no-package-lock lighthouse@13.6.0 playwright@1.58.2
       - name: Install browser engines
         run: |
-          "$RUNNER_TEMP/football-qa/node_modules/.bin/playwright" install --with-deps chromium webkit
+          "$RUNNER_TEMP/football-qa/node_modules/.bin/playwright" install --with-deps chromium webkit firefox
       - run: node scripts/quality-check.mjs
         env:
           QA_DIR: ${{ runner.temp }}/football-qa
@@ -86,6 +86,10 @@ jobs:
           QA_DIR: ${{ runner.temp }}/football-qa
       - name: Verify Matchday Studio interaction polish
         run: node scripts/ui-polish-check.mjs
+        env:
+          QA_DIR: ${{ runner.temp }}/football-qa
+      - name: Verify fresh-start and cross-engine device compatibility
+        run: node scripts/device-compatibility-check.mjs
         env:
           QA_DIR: ${{ runner.temp }}/football-qa
       - name: Restore preview build before legacy isolation regression
