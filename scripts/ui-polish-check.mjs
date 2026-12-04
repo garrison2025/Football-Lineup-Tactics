@@ -14,7 +14,7 @@ try{
   try{
    const ctx=await browser.newContext({...options,acceptDownloads:true,reducedMotion:"no-preference"});const page=await ctx.newPage();let errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(url+"/");await page.locator("#pitch svg").waitFor();const mobile=name!=="desktop";
-   const choose=mobile?"[data-tab=tools]":"[data-inspector=style]",other=mobile?"[data-tab=export]":"[data-inspector=export]";
+   const choose=mobile?".mobile-tabs button[data-tab=tools]":".inspector-tabs button[data-inspector=style]",other=mobile?".mobile-tabs button[data-tab=export]":".inspector-tabs button[data-inspector=export]";
    await page.locator(choose).click();await page.locator(other).click();
    await page.waitForFunction(()=>document.querySelector("#studio").dataset.inspector==="export");
    assert.equal(await page.locator("[data-pane=export]").isVisible(),true);
@@ -22,7 +22,7 @@ try{
    // The short animation may finish before remote evaluation; verify its CSS contract separately.
    const declared=await page.locator("[data-pane=export]").evaluate(el=>{el.dataset.panelEnter="true";const n=getComputedStyle(el).animationName;el.removeAttribute("data-panel-enter");return n;});
    assert.equal(declared,"studio-panel-in");assert.ok(["none","studio-panel-in"].includes(animated));
-   if(mobile)await page.locator("[data-tab=pitch]").click();
+   if(mobile)await page.locator(".mobile-tabs button[data-tab=pitch]").click();
    await page.locator("#theme").click();assert.ok(await page.locator("body").evaluate(el=>el.classList.contains("light")));
    await page.screenshot({path:join(out,"matchday-"+name+"-light.png"),fullPage:false,animations:"disabled"});
    await page.locator("#theme").click();assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("light")),false);
