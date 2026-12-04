@@ -16,3 +16,10 @@ for name in ["lineup.pdf","team-sheet.pdf","match-report.pdf"]:
     if shutil.which("pdftoppm"):
         subprocess.run(["pdftoppm","-f","1","-l","1","-scale-to","800","-png",str(p/name),str(p/name.with_suffix(".preview") if isinstance(name,pathlib.Path) else p/(name+".preview"))],check=True)
 print("Independent ZIP extraction, PNG dimensions, PDF header and available PDF decoder verified.")
+
+with zipfile.ZipFile(p/"football-exports-partial.zip") as z:
+    assert z.testzip() is None
+    manifest=json.loads(z.read("manifest.json"))
+    assert manifest["cancelled"] is True
+    assert set(z.namelist())==set(manifest["completed"])|{"manifest.json"}
+print("Cancelled archive opens, manifest matches completed entries.")
