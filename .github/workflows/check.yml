@@ -102,6 +102,10 @@ jobs:
         run: node scripts/device-compatibility-check.mjs
         env:
           QA_DIR: ${{ runner.temp }}/football-qa
+      - name: Verify Arena across required browser and viewport matrix
+        env:
+          QA_DIR: ${{ runner.temp }}/football-qa
+        run: node scripts/arena-quality-check.mjs
       - name: Restore preview build before legacy isolation regression
         run: npm run build
         env:
