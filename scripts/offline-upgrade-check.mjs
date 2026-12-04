@@ -12,7 +12,7 @@ const old=await manifest(),url="http://127.0.0.1:4180";
 const server=spawn(process.execPath,["scripts/serve.mjs"],{env:{...process.env,SERVE_DIST:dist,SERVE_PORT:"4180"},stdio:"inherit"});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const {chromium}=await import("file://"+join(process.env.QA_DIR,"node_modules/playwright/index.mjs"));
-let browser;const result={baseline:old.cache,query:false,recovery:false,failedInstallPreserved:false,upgrade:false,projectPersisted:false,download:false};
+let browser;const result={baseline:old.cache,query:false,recovery:false,partialRepairRolledBack:false,failedInstallPreserved:false,upgrade:false,projectPersisted:false,download:false};
 try{
  for(let i=0;i<50;i++){try{if((await fetch(url+"/offline-manifest.json")).ok)break;}catch{}await sleep(200);}
  browser=await chromium.launch({headless:true});
@@ -28,6 +28,15 @@ try{
  assert.equal(await page.evaluate(async key=>(await caches.open(key)).delete("/app.mjs"),old.cache),true);
  assert.equal((await ask(page,"offline-status")).ok,false);
  await page.locator("[data-enable-offline]").click();await page.waitForFunction(()=>document.querySelector("[data-offline-status]")?.textContent.includes("is ready"),{},{timeout:100000});assert.equal((await ask(page,"offline-status")).ok,true);result.recovery=true;
+ // A second-batch HTTP failure must leave every missing entry absent, not a partial repair.
+ const lost=old.urls.filter(path=>path.endsWith(".png")&&!path.startsWith("/brand-v3/")).slice(0,13);
+ assert.equal(lost.length,13);const last=lost[12],lastFile=join(dist,last),savedFile=join(root,"repair-failure.png");
+ await page.evaluate(async({key,paths})=>{const c=await caches.open(key);for(const path of paths)await c.delete(path);},{key:old.cache,paths:lost});
+ await rename(lastFile,savedFile);
+ try{const failed=await ask(page,"offline-repair");assert.equal(failed.ok,false);assert.match(failed.error,/HTTP 404/);
+ const remaining=await page.evaluate(async({key,paths})=>{const c=await caches.open(key);return (await Promise.all(paths.map(async path=>!!await c.match(path)))).filter(Boolean).length;},{key:old.cache,paths:lost});
+ assert.equal(remaining,0,"Failed repair must not leave partial entries");assert.equal((await ask(page,"offline-status")).cache,old.cache);result.partialRepairRolledBack=true;}finally{await rename(savedFile,lastFile);}
+ assert.equal((await ask(page,"offline-repair")).ok,true);assert.equal((await ask(page,"offline-status")).ok,true);
  // A broken candidate must not displace the old active cache.
  const css=join(dist,"style.css"),originalCss=await readFile(css,"utf8");
  await writeFile(css,originalCss+"\n/* failed offline candidate */\n");writeSiteOffline(dist,routes);const broken=await manifest();
