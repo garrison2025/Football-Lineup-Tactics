@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import {aggregate} from "./maintenance-report.mjs";
+const input={sha:"a".repeat(40),event:"schedule",run:"1",check:"success",quality:"success",live:"success",q:{home:{allLcpWithinTarget:true,coldScore:97}},l:{commit:"a".repeat(40),checks:228,failed:0,redirects:[{ok:true}]}};
+test("maintenance report accepts matching successful jobs",()=>{const r=aggregate(input);assert.deepEqual(r.failures,[]);assert.deepEqual(r.warnings,[]);});
+test("maintenance report retains LCP and redirect exceptions",()=>{const r=aggregate({...input,q:{home:{allLcpWithinTarget:false,coldScore:84}},l:{...input.l,redirects:[{ok:false}]}});assert.equal(r.warnings.length,3);assert.deepEqual(r.failures,[]);});
+test("maintenance report rejects failed and missing or stale evidence",()=>{assert.equal(aggregate({...input,check:"failure",q:null,l:{...input.l,commit:"b".repeat(40)}}).failures.length,3);assert.equal(aggregate({...input,live:"cancelled"}).failures.length,1);});

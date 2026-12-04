@@ -24,6 +24,14 @@ jobs:
         run: |
           mkdir -p artifacts/release-audit
           npm audit --json > artifacts/release-audit/npm-audit.json
+      - name: Reproduce Cloudflare Pages main build and lifecycle gates
+        run: |
+          npm run build
+          node -e 'const r=require("./dist/release.json");if(r.commit!==process.env.CF_PAGES_COMMIT_SHA||r.routes!==48||r.mode!=="production"||r.indexApproved!==48)throw Error("Cloudflare production release mismatch");console.log("CLOUDFLARE BUILD PARITY VERIFIED",JSON.stringify(r))'
+        env:
+          CF_PAGES: "1"
+          CF_PAGES_BRANCH: main
+          CF_PAGES_COMMIT_SHA: ${{ github.sha }}
       - run: npm run check
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
@@ -63,6 +71,8 @@ jobs:
           path: artifacts/ui
           retention-days: 7
   quality:
+    outputs:
+      metrics: ${{ steps.metrics.outputs.metrics }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -113,6 +123,10 @@ jobs:
           QA_DIR: ${{ runner.temp }}/football-qa
       - name: Verify public-only candidate output
         run: node scripts/public-candidate-check.mjs
+      - name: Collect quality evidence
+        id: metrics
+        if: always()
+        run: node scripts/maintenance-report.mjs collect-quality
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
@@ -120,6 +134,8 @@ jobs:
           path: artifacts/quality
           retention-days: 14
   live-release:
+    outputs:
+      metrics: ${{ steps.metrics.outputs.metrics }}
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -129,9 +145,37 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/verify-live.mjs
+      - name: Collect live evidence
+        id: metrics
+        if: always()
+        run: node scripts/maintenance-report.mjs collect-live
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
           name: live-http-report
           path: artifacts/release-audit/live-http.json
+          retention-days: 30
+  maintenance-report:
+    if: always() && github.ref == 'refs/heads/main'
+    needs: [check, quality, live-release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Summarize release or monthly audit
+        env:
+          CHECK_RESULT: ${{ needs.check.result }}
+          QUALITY_RESULT: ${{ needs.quality.result }}
+          LIVE_RESULT: ${{ needs.live-release.result }}
+          QUALITY_METRICS: ${{ needs.quality.outputs.metrics }}
+          LIVE_METRICS: ${{ needs.live-release.outputs.metrics }}
+        run: node scripts/maintenance-report.mjs report
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: maintenance-report
+          path: artifacts/maintenance
           retention-days: 30
