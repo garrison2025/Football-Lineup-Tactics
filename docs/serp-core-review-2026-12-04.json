@@ -1,0 +1,150 @@
+{
+  "checkedUtc": "2026-12-04",
+  "method": "Public search provider (TinyFish country US/GB, language en), first-page response. Not a Google/Bing rank report or exact physical location. 118 returned rows across 12 queries; first three URLs retained per query (one tracking parameter removed). Target domain absent from returned results; cannot infer absence from the whole index. No new volume/KD/CPC claims.",
+  "rows": [
+    {
+      "country": "US",
+      "keyword": "lineup builder",
+      "returned": 8,
+      "existingPath": "/",
+      "observedFirstThree": [
+        "https://www.lineup-builder.co.uk/",
+        "https://www.fotmob.com/lineup-builder",
+        "https://www.buildlineup.com/"
+      ],
+      "targetDomainReturned": false
+    },
+    {
+      "country": "US",
+      "keyword": "soccer formation maker",
+      "returned": 10,
+      "existingPath": "/",
+      "observedFirstThree": [
+        "https://benchapp.com/tools/soccer-formation-maker",
+        "https://quicklineup.com",
+        "https://dreamerbuild.com/en/formation-builder"
+      ],
+      "targetDomainReturned": false
+    },
+    {
+      "country": "US",
+      "keyword": "soccer lineup maker",
+      "returned": 10,
+      "existingPath": "/",
+      "observedFirstThree": [
+        "https://quicklineup.com",
+        "https://kickoffscore.com/lineup-builder",
+        "https://createformation.com"
+      ],
+      "targetDomainReturned": false
+    },
+    {
+      "country": "GB",
+      "keyword": "football lineup builder",
+      "returned": 10,
+      "existingPath": "/",
+      "observedFirstThree": [
+        "https://www.lineup-builder.co.uk/",
+        "https://footballlineupbuilder.com",
+        "https://chosen11.com/"
+      ],
+      "targetDomainReturned": false
+    },
+    {
+      "country": "GB",
+      "keyword": "football formation creator",
+      "returned": 10,
+      "existingPath": "/",
+      "observedFirstThree": [
+        "https://formtheteam.com",
+        "https://www.lineup-builder.co.uk/",
+        "https://thisisfootball247.com/football-formation-creator"
+      ],
+      "targetDomainReturned": false
+    },
+    {
+      "country": "GB",
+      "keyword": "football tactics board",
+      "returned": 10,
+      "existingPath": "/tactics-board/",
+      "observedFirstThree": [
+        "https://freetacticsboard.com",
+        "https://enlyo.com/tactics-board",
+        "https://tactico.pro/soccer-tactics"
+      ],
+      "targetDomainReturned": false
+    },
+    {
+      "country": "US",
+      "keyword": "soccer tactics board",
+      "returned": 10,
+      "existingPath": "/tactics-board/",
+      "observedFirstThree": [
+        "https://tacticboardsoccer.com",
+        "https://tactical-board.com/",
+        "https://tactico.pro/soccer-tactics"
+      ],
+      "targetDomainReturned": false
+    },
+    {
+      "country": "US",
+      "keyword": "tactical board online",
+      "returned": 10,
+      "existingPath": "/tactics-board/",
+      "observedFirstThree": [
+        "https://tactical-board.com",
+        "https://tactical-board.com/user-guide/uk.html",
+        "https://tactical-board.com/animation/432fb4698b6ea5_bluk"
+      ],
+      "targetDomainReturned": false
+    },
+    {
+      "country": "US",
+      "keyword": "football lineup template",
+      "returned": 10,
+      "existingPath": "/lineup-templates/",
+      "observedFirstThree": [
+        "https://picklineup.com/team-sheet-template",
+        "https://www.magnific.com/psd/line-up-football",
+        "https://lineupdesk.com/lineup-builder"
+      ],
+      "targetDomainReturned": false
+    },
+    {
+      "country": "US",
+      "keyword": "7v7 soccer formations",
+      "returned": 10,
+      "existingPath": "/lineup-builder/7v7/",
+      "observedFirstThree": [
+        "https://pitchformations.com/formations/7v7",
+        "https://quickstartsoccer.com/7v7-soccer-formations",
+        "https://youthsoccer101.net/7v7-formations/"
+      ],
+      "targetDomainReturned": false
+    },
+    {
+      "country": "US",
+      "keyword": "8v8 soccer formations",
+      "returned": 10,
+      "existingPath": "/lineup-builder/8v8/",
+      "observedFirstThree": [
+        "https://soccercoachlab.com/blog/8-a-side-soccer-tactics",
+        "https://sidelinetools.com/lineups/8v8-soccer-lineup",
+        "https://www.soccerhelp.com/soccer-formations-diagrams-8v8.shtml"
+      ],
+      "targetDomainReturned": false
+    },
+    {
+      "country": "GB",
+      "keyword": "football lineup template",
+      "returned": 10,
+      "existingPath": "/lineup-templates/",
+      "observedFirstThree": [
+        "https://homecrowd.io/",
+        "https://kickly.net/project/football-lineup-editable-template",
+        "https://picklineup.com/team-sheet-template"
+      ],
+      "targetDomainReturned": false
+    }
+  ]
+}
