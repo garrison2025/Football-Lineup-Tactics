@@ -20,3 +20,5 @@ Cold-start regression identified in run 47304394750: static drill guide import v
 Candidate 9: advanced freehand, polygon, circle, pole, mannequin and mini-goal objects, bounded stroke styles and same-side away substitutions. Legacy eight-button dock unchanged. New pointer actions require browser verification.
 
 Candidate 10: gzip-compressed anonymous fragments with strict encoded and decoded limits, legacy share decoder, explicit read-only preview dialog and edit-as-new-copy workflow; no local project replacement until explicit action. Legacy fallback remains JSON when the link exceeds its bound.
+
+Candidate 11: local square-cropped bounded player photos (PNG only, no remote network), photo marker mode and player-feature poster photos. Private photos are stripped from anonymous links and comparison snapshots. Poster header alignment and vertical offsets are editable, not a freeform layer-based poster editor. Indoor court uses separate illustrative futsal markings and 40×20 m reference dimensions; not a certified rules engine. New tests require CI.

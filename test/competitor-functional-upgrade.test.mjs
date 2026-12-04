@@ -65,3 +65,6 @@ test("away substitutions conserve both teams' active counts",()=>{const p=oppone
 
 import {compactShare,decodeSharedFragment} from "../public/core.mjs";
 test("compressed shares are bounded, anonymous and preserve tactical data",async()=>{const p=newProject();p.title="private title";p.players[0].name="private player";for(let i=0;i<15;i++)p.frames.push(p.players.map(({id,x,y})=>({id,x,y})));const result=await compactShare(p);assert.ok(result.fragment?.startsWith("#share2="));const q=await decodeSharedFragment(result.fragment);assert.equal(q.frames.length,15);assert.ok(!JSON.stringify(q).includes("private"));await assert.rejects(()=>decodeSharedFragment("#share2=invalid"),/./);await assert.rejects(()=>decodeSharedFragment("#share2="+"a".repeat(8192)),/too large/);assert.equal((await compactShare(p,64)).fragment,null);});
+
+import {validateLocalPhoto} from "../public/core.mjs";
+test("bounded local photos, anonymous sharing and custom poster layout",()=>{const p=newProject(5);p.style="indoor";p.appearance={mode:"photo",scale:1,label:"name",fontSize:13};assert.throws(()=>validateLocalPhoto("https://example.com/photo.png"));assert.throws(()=>validateLocalPhoto("data:image/svg+xml;base64,AAAA"));assert.match(pitchSvg(p),/Q/);const svg=graphicSvg(p,graphicTemplates[0],{layout:{header:"center",headerY:15,footerY:0}});assert.match(svg,/text-anchor="middle"/);});
