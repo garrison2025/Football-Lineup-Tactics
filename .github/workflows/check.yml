@@ -17,6 +17,14 @@ jobs:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
       - run: npm run check
+      - name: Rebuild both targets twice and compare byte digests
+        run: node scripts/reproducible-build.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reproducibility-report
+          path: artifacts/release-audit/reproducibility.json
+          retention-days: 30
       - run: node --check public/app.mjs
       - name: Install pinned axe audit tool (CI only)
         run: npm install --prefix "$RUNNER_TEMP/football-axe" --no-save --no-package-lock axe-core@4.14.1
@@ -84,10 +92,16 @@ jobs:
   live-release:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
-    timeout-minutes: 11
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node scripts/verify-live.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-http-report
+          path: artifacts/release-audit/live-http.json
+          retention-days: 30
