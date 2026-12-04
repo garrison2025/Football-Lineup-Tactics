@@ -31,35 +31,45 @@ export async function encodeGifFrames(width,height,count,delay,render,signal,pro
  if(signal.aborted)throw Error("Export cancelled");return worker?(await send({type:"finish"})).blob:encoder.finish();
  }finally{worker?.terminate();}
 }
-export async function drawSvg(canvas,svg){const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));try{const im=new Image();im.src=url;await im.decode();const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.fillStyle="#124e36";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);return ctx;}finally{URL.revokeObjectURL(url);}}
+export async function drawSvg(canvas,svg){const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));try{const im=new Image();im.src=url;await im.decode();const ctx=canvas.getContext("2d");ctx.fillStyle="#124e36";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);return ctx;}finally{URL.revokeObjectURL(url);}}
 export function webmType(){if(typeof MediaRecorder==="undefined"||typeof HTMLCanvasElement==="undefined"||!HTMLCanvasElement.prototype.captureStream)return "";return ["video/webm;codecs=vp8","video/webm;codecs=vp9","video/webm"].find(x=>MediaRecorder.isTypeSupported(x))||"";}
 function bounded(work,ms,signal,label){return new Promise((resolve,reject)=>{let timer;const finish=(fn,v)=>{clearTimeout(timer);signal?.removeEventListener("abort",abort);fn(v);};const abort=()=>finish(reject,Error("Export cancelled"));if(signal?.aborted){abort();return;}signal?.addEventListener("abort",abort,{once:true});timer=setTimeout(()=>finish(reject,Error(label)),ms);Promise.resolve(work).then(v=>finish(resolve,v),e=>finish(reject,e));});}
-export async function encodeWebm(canvas,render,count,fps,signal,progress){
- const type=webmType();if(!type)throw Error("WebM not supported in this browser");
+async function recordWebm(canvas,render,count,fps,signal,progress,{manual=false,type=webmType()}={}){
+ if(!type)throw Error("WebM not supported in this browser");
  if(!Number.isInteger(count)||count<2||count>241||!Number.isFinite(fps)||fps<1||fps>30)throw Error("Invalid video frame limits");
  if(signal.aborted)throw Error("Export cancelled");
  await bounded(Promise.resolve().then(()=>render(0)),3000,signal,"Video frame decode timed out");
- const stream=canvas.captureStream(fps);let rec;const chunks=[];
+ const stream=canvas.captureStream(manual?0:fps);let rec;const chunks=[];
  try{
   rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:Math.max(1800000,Math.min(6000000,canvas.width*canvas.height*6))});
-  let stopped=false,recordError=null,settle;
+  let stopped=false,recordError=null,settle,started;const ready=new Promise(resolve=>{started=resolve;});
   const done=new Promise(resolve=>{settle=resolve;});
-  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-  rec.onerror=e=>{recordError=e.error||Error("Recorder failed");settle();};
+  rec.onstart=()=>started();rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  rec.onerror=e=>{recordError=e.error||Error("Recorder failed");started();settle();};
   rec.onstop=()=>{stopped=true;settle();};
-  rec.start(250);
+  rec.start();await bounded(ready,4000,signal,"Video recorder start timed out");if(recordError)throw recordError;
   const track=stream.getVideoTracks()[0];if(!track)throw Error("No video capture track");
   for(let i=0;i<count;i++){
    if(signal.aborted)throw Error("Export cancelled");if(recordError)throw recordError;if(rec.state!=="recording")throw Error("Recorder stopped unexpectedly");
    await bounded(Promise.resolve().then(()=>render(i)),3000,signal,"Video frame decode timed out");
-   track.requestFrame?.();progress(i+1,count);
+   if(manual&&!track.requestFrame)throw Error("Manual capture unsupported");track.requestFrame?.();progress(i+1,count);
    await bounded(new Promise(r=>setTimeout(r,1000/fps)),2000,signal,"Video frame timer timed out");
   }
-  if(rec.state==="recording"){try{rec.requestData();}catch{}rec.stop();}
+  // Let the compositor/encoder consume the final canvas update before stop.
+  await bounded(new Promise(r=>setTimeout(r,Math.max(250,2000/fps))),2000,signal,"Video final frame timed out");
+  if(rec.state==="recording")rec.stop();
   await bounded(done,5000,signal,"Video recorder stop timed out");
   if(recordError)throw recordError;if(!stopped)throw Error("Video recording did not finish");
   const blob=new Blob(chunks,{type:"video/webm"});if(blob.size<4)throw Error("Empty video");
   const magic=new Uint8Array(await blob.slice(0,4).arrayBuffer());if(magic.join(",")!=="26,69,223,163")throw Error("Invalid WebM output");
   return blob;
  }finally{if(rec&&rec.state!=="inactive"){try{rec.stop();}catch{}}stream.getTracks().forEach(t=>t.stop());}
+}
+
+export async function encodeWebm(canvas,render,count,fps,signal,progress=()=>{}){
+ const type=webmType();if(!type)throw Error("WebM not supported in this browser");
+ // An attached canvas avoids capture starvation in some compositors. It is visually offscreen, not display:none.
+ const wasConnected=canvas.isConnected,oldStyle=canvas.getAttribute("style"),oldAria=canvas.getAttribute("aria-hidden");
+ if(!wasConnected){canvas.setAttribute("aria-hidden","true");Object.assign(canvas.style,{position:"fixed",left:"-10000px",top:"0",width:"1px",height:"1px",pointerEvents:"none"});document.body.append(canvas);}
+ try{try{return await recordWebm(canvas,render,count,fps,signal,progress,{manual:true,type});}catch(e){if(signal.aborted)throw e;progress(0,count);const alternate=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(x=>x!==type&&MediaRecorder.isTypeSupported(x))||type;return await recordWebm(canvas,render,count,fps,signal,progress,{manual:false,type:alternate});}}finally{if(!wasConnected){canvas.remove();if(oldStyle===null)canvas.removeAttribute("style");else canvas.setAttribute("style",oldStyle);if(oldAria===null)canvas.removeAttribute("aria-hidden");else canvas.setAttribute("aria-hidden",oldAria);}}
 }
