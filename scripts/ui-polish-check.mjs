@@ -14,6 +14,23 @@ try{
   try{
    const ctx=await browser.newContext({...options,acceptDownloads:true,reducedMotion:"no-preference"});const page=await ctx.newPage();let errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(url+"/");await page.locator("#pitch svg").waitFor();const mobile=name!=="desktop";
+   await page.evaluate(()=>scrollTo(0,0));
+   await page.screenshot({path:join(out,"pro-studio-"+name+"-first-screen.png"),fullPage:false,animations:"disabled"});
+   assert.equal(await page.locator("#pitch svg #studio-pitch-light").count(),1);
+   assert.equal(await page.locator("#pitch [data-player][aria-pressed=true] circle[stroke='#c9fb72']").count(),1);
+   if(mobile){
+    await page.locator("#edit-selected").tap();
+    assert.equal(await page.locator(".player-sheet").evaluate(e=>e.open),true);
+    assert.equal(await page.locator(".player-sheet #name").isVisible(),true);
+    await page.screenshot({path:join(out,"pro-studio-"+name+"-player-sheet.png"),fullPage:false,animations:"disabled"});
+    await page.locator("#close-player-sheet").tap();
+    assert.equal(await page.locator(".player-sheet").evaluate(e=>e.open),false);
+    assert.equal(await page.locator("#studio").getAttribute("data-tab"),"pitch");
+    assert.equal(await page.locator("#squad-builder #player-editor").count(),1);
+   }else{
+    const layout=await page.evaluate(()=>{const p=document.querySelector("#pitch svg").getBoundingClientRect(),d=document.querySelector(".canvas-dock").getBoundingClientRect();return {pitchHeight:p.height,below:d.top>=p.bottom-2,dockVisible:d.bottom<=innerHeight+2};});
+    assert.ok(layout.pitchHeight>=550&&layout.below&&layout.dockVisible,JSON.stringify(layout));
+   }
    const choose=mobile?".mobile-tabs button[data-tab=tools]":".inspector-tabs button[data-inspector=style]",other=mobile?".mobile-tabs button[data-tab=export]":".inspector-tabs button[data-inspector=export]";
    await page.locator(choose).click();await page.locator(other).click();
    await page.waitForFunction(()=>document.querySelector("#studio").dataset.inspector==="export");
@@ -27,6 +44,7 @@ try{
    await page.screenshot({path:join(out,"matchday-"+name+"-light.png"),fullPage:false,animations:"disabled"});
    await page.locator("#theme").click();assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("light")),false);
    await page.screenshot({path:join(out,"matchday-"+name+"-dark.png"),fullPage:false,animations:"disabled"});
+   await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:join(out,"pro-studio-"+name+"-theme-dark.png"),fullPage:false,animations:"disabled"});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
    const pending=page.waitForEvent("download",{timeout:30000});await page.locator("#png").click();const file=await pending;
    await page.waitForFunction(()=>document.querySelector("#status").dataset.feedback==="exported");
