@@ -30,6 +30,16 @@ try{
    await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Saved locally"));
    await page.reload();await page.locator("#pitch svg").waitFor();assert.ok(await page.locator("#pitch svg").innerHTML().then(x=>x.includes("Device QA player".slice(0,16))));
    if(mobile)await page.locator(".mobile-tabs button[data-tab=squad]").tap();assert.ok(await page.locator("#starting-xi").innerText().then(x=>x.includes("Device QA player")));
+   if(name==="Desktop Firefox"){
+    await page.locator("#animation > summary").click();await page.locator("#frame").click();await page.locator("#frame").click();
+    assert.equal(await page.locator(".timeline-card").count(),2);
+    await page.locator("#save").click();await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Saved locally"));
+    await page.reload();await page.locator("#pitch svg").waitFor();await page.waitForFunction(()=>!document.querySelector("#app").hasAttribute("data-loading"));
+    assert.equal(await page.locator("#animation").evaluate(el=>el.open),false);
+    assert.equal(await page.locator(".timeline-card").count(),0);assert.equal(await page.locator("#timeline-preview").evaluate(el=>el.hasAttribute("src")),false);
+    await page.locator("#animation > summary").click();await page.waitForFunction(()=>document.querySelectorAll(".timeline-card").length===2&&document.querySelector("#timeline-preview").hasAttribute("src"));
+    console.log("RESTORED TIMELINE LAZY VERIFIED");
+   }
    await page.goto(url+"/tactics-board/#report-workbench");await page.locator("#pitch svg").waitFor();await page.waitForFunction(()=>document.querySelector("#report-workbench").open&&document.querySelectorAll("#report-minutes tbody tr").length>0);
    await page.goto(url+"/es/");await page.locator("#pitch svg").waitFor();assert.equal(await page.locator("html").getAttribute("lang"),"es");
    assert.deepEqual(errors,[]);results.push({name,engine:browser.version(),passed:true,mobileSimulation:mobile,physicalDevice:false,startup,keyboard:true,select:true,move:true,png:true,localPersistence:true,deepLinkReport:true,locale:true,noOverflow:true});
