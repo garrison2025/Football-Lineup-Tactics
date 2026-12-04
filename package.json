@@ -9,9 +9,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",
-    "check": "npm test && npm run build && node scripts/audit.mjs",
+    "check": "npm test && npm run check:production && npm run build && node scripts/audit.mjs",
     "dev": "npm run build && node scripts/serve.mjs",
-    "build:editor": "BUILD_TARGET=editor node scripts/build.mjs"
+    "build:editor": "BUILD_TARGET=editor node scripts/build.mjs",
+    "check:production": "node scripts/check-production.mjs"
   },
   "devDependencies": {
     "sharp": "0.35.6"
