@@ -18,3 +18,5 @@ Candidate 7: persistent player secondary position, foot, availability and notes;
 Cold-start regression identified in run 47304394750: static drill guide import violated optional-module gate. Removed that import from templates; drill participant count is explicitly supplied by the already lazy-loaded guide. Added browser smoke for custom/opponent formation, visual controls, pitch grid, rotation timeline, scene capture and 9:16 graphics, plus 120 image decodes. Candidate remains unmerged.
 
 Candidate 9: advanced freehand, polygon, circle, pole, mannequin and mini-goal objects, bounded stroke styles and same-side away substitutions. Legacy eight-button dock unchanged. New pointer actions require browser verification.
+
+Candidate 10: gzip-compressed anonymous fragments with strict encoded and decoded limits, legacy share decoder, explicit read-only preview dialog and edit-as-new-copy workflow; no local project replacement until explicit action. Legacy fallback remains JSON when the link exceeds its bound.
