@@ -22,7 +22,7 @@ const point=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.
 export const phaseKeys=["possession","defending","pressing","retreat"];
 export function capturePhase(p){return {positions:p.players.filter(x=>!x.bench).map(({id,x,y})=>({id,x,y})),marks:structuredClone(p.marks)};}
 export function usePhase(p,key){const phase=p.phases?.[key];if(!phase)throw Error("No saved tactical state");const q=structuredClone(p),positions=new Map(phase.positions.map(x=>[x.id,x]));for(const x of q.players){const pos=positions.get(x.id);if(pos&&!x.locked&&!x.bench){x.x=pos.x;x.y=pos.y;}}q.marks=structuredClone(phase.marks);return q;}
-export function trimPhaseReferences(p){const ids=new Set(p.players.map(x=>x.id));for(const phase of Object.values(p.phases||{}))phase.positions=phase.positions.filter(x=>ids.has(x.id));if(p.report){for(const k of ["actual","planned","rating"])if(p.report[k])for(const id of Object.keys(p.report[k]))if(!ids.has(id))delete p.report[k][id];}}
+export function trimPhaseReferences(p){const ids=new Set(p.players.map(x=>x.id));if(p.rotationPlan&&[...p.rotationPlan.starters,...p.rotationPlan.changes.flatMap(x=>[...x.off,...x.on])].some(id=>!ids.has(id))){delete p.rotationPlan;if(p.report)p.report.planned={};}for(const phase of Object.values(p.phases||{}))phase.positions=phase.positions.filter(x=>ids.has(x.id));if(p.report){for(const k of ["actual","planned","rating"])if(p.report[k])for(const id of Object.keys(p.report[k]))if(!ids.has(id))delete p.report[k][id];}}
 export function matchReportRows(p,labels){const r=p.report||{},rows=[];for(const [k,label] of [["opponent",labels.opponent],["score",labels.score],["notes",labels.notes],["custom",labels.custom]])if(r[k])rows.push([label,r[k],"",""]);for(const x of p.players.filter(x=>x.side==="home"))rows.push([x.number+" "+x.name,x.role,Object.hasOwn(r.actual||{},x.id)?String(r.actual[x.id]):"",Object.hasOwn(r.planned||{},x.id)?String(r.planned[x.id]):"",Object.hasOwn(r.rating||{},x.id)?String(r.rating[x.id]):""]);for(const e of p.events){const x=p.players.find(v=>v.id===e.player);rows.push([labels.event,(x?.name||"")+" · "+e.type+" · "+e.minute+"'","",""]);}return rows;}
 export function reportMinutes(raw,players,max=180){const ids=new Set(players.map(x=>x.id)),result=Object.create(null);if(raw===undefined)return result;if(!raw||Array.isArray(raw)||typeof raw!=="object")throw Error("Invalid report minutes");for(const [id,v] of Object.entries(raw)){if(!ids.has(id)||typeof v!=="number"||!Number.isFinite(v)||v<0||v>max)throw Error("Invalid report minutes");result[id]=v;}return result;}
 
@@ -45,10 +45,10 @@ export function validateProject(p){
  if(p.players.filter(x=>x.side==="home"&&!x.bench).length!==p.count)throw Error("Invalid starting player count");
  if(p.boardLabels!==undefined&&(!p.boardLabels||!string(p.boardLabels.score,40)||!string(p.boardLabels.legend,100)))throw Error("Invalid board labels");
  const kitDesign=validateKitDesign(p.kitDesign);if(p.frameSeconds!==undefined&&(!Array.isArray(p.frameSeconds)||p.frameSeconds.length!==p.frames.length||p.frameSeconds.some(x=>!Number.isFinite(x)||x<.25||x>5)))throw Error("Invalid frame duration");
- const comparison=validateComparison(p.comparison);
+ const comparison=validateComparison(p.comparison),rotationPlan=validateRotationPlan(p.rotationPlan,p.players);
  const phases=Object.create(null);if(p.phases!==undefined){if(!p.phases||Array.isArray(p.phases)||typeof p.phases!=="object")throw Error("Invalid tactical states");for(const [key,value] of Object.entries(p.phases)){if(!phaseKeys.includes(key)||!value||!Array.isArray(value.positions)||value.positions.length>80||!Array.isArray(value.marks)||value.marks.length>300)throw Error("Invalid tactical state");const seen=new Set();for(const pos of value.positions){if(!point(pos)||!playerIds.has(pos.id)||seen.has(pos.id))throw Error("Invalid tactical state position");seen.add(pos.id);}const validated=validateProject({...p,phases:undefined,report:undefined,marks:value.marks,frames:[],frameSeconds:undefined,events:[],comparison:undefined});phases[key]={positions:value.positions.map(({id,x,y})=>({id,x,y})),marks:validated.marks};}}
  let report;if(p.report!==undefined){const r=p.report;if(!r||typeof r!=="object"||Array.isArray(r)||!string(r.opponent??"",120)||!string(r.score??"",40)||!string(r.notes??"",1000)||!string(r.custom??"",250))throw Error("Invalid match report");report={opponent:r.opponent??"",score:r.score??"",notes:r.notes??"",custom:r.custom??"",actual:reportMinutes(r.actual,p.players),planned:reportMinutes(r.planned,p.players),...(r.rating!==undefined?{rating:reportMinutes(r.rating,p.players,10)}:{})};}
- return {schemaVersion:3,id:p.id,title:p.title,count:p.count,preset:p.preset,style:p.style,orientation:p.orientation,direction:p.direction,home:p.home,away:p.away,gk:p.gk,kit:p.kit,...(p.boardLabels?{boardLabels:{score:p.boardLabels.score,legend:p.boardLabels.legend}}:{}),...(kitDesign?{kitDesign}:{}),...(p.frameSeconds?{frameSeconds:[...p.frameSeconds]}:{}),...(Object.keys(phases).length?{phases}:{}),...(report?{report}:{}),...(comparison?{comparison}:{}),players:p.players.map(({id,name,number,role,x,y,side,bench,captain,locked,hidden,group})=>({id,name,number,role,x,y,side,bench,captain,locked,hidden,...(group?{group}:{})})),marks:p.marks.map(({id,type,points,color,label,group,hidden,locked})=>({id,type,points:points.map(({x,y})=>({x,y})),color,label,...(group?{group}:{}),...(hidden?{hidden:true}:{}),...(locked?{locked:true}:{})})),frames:p.frames.map(f=>f.map(({id,x,y})=>({id,x,y}))),events:p.events.map(({player,type,minute})=>({player,type,minute})),revision:p.revision};
+ return {schemaVersion:3,id:p.id,title:p.title,count:p.count,preset:p.preset,style:p.style,orientation:p.orientation,direction:p.direction,home:p.home,away:p.away,gk:p.gk,kit:p.kit,...(p.boardLabels?{boardLabels:{score:p.boardLabels.score,legend:p.boardLabels.legend}}:{}),...(kitDesign?{kitDesign}:{}),...(p.frameSeconds?{frameSeconds:[...p.frameSeconds]}:{}),...(Object.keys(phases).length?{phases}:{}),...(report?{report}:{}),...(comparison?{comparison}:{}),...(rotationPlan?{rotationPlan}:{}),players:p.players.map(({id,name,number,role,x,y,side,bench,captain,locked,hidden,group})=>({id,name,number,role,x,y,side,bench,captain,locked,hidden,...(group?{group}:{})})),marks:p.marks.map(({id,type,points,color,label,group,hidden,locked})=>({id,type,points:points.map(({x,y})=>({x,y})),color,label,...(group?{group}:{}),...(hidden?{hidden:true}:{}),...(locked?{locked:true}:{})})),frames:p.frames.map(f=>f.map(({id,x,y})=>({id,x,y}))),events:p.events.map(({player,type,minute})=>({player,type,minute})),revision:p.revision};
 }
 export function parseProject(text){if(text.length>500000)throw Error("File too large");return validateProject(JSON.parse(text));}
 // Preserve identity and locked coordinates; retain starters before recruiting reserves.
@@ -59,10 +59,14 @@ export function formationChange(p,preset,count=p.count){
  const cost=(p,s)=>(role(p)===s.role?0:role(p)==="GK"||s.role==="GK"?100:10)+Math.hypot(p.x-s.x,p.y-s.y);
  const assign=(i,p)=>{const s=slots[i];used.add(p.id);assigned[i]={...p,bench:false,x:p.locked?p.x:s.x,y:p.locked?p.y:s.y,role:p.locked||!["GK","DF","MF","FW"].includes(p.role)?p.role:s.role};};
  const nearest=(players,indices)=>{let best=null;for(const i of indices)for(const x of players){const c=cost(x,slots[i]);if(!best||c<best.c-1e-9)best={i,x,c};}return best;};
- // Lock GK and other locked starters first; no locked player is silently benched.
- for(const x of [...locked].sort((a,b)=>Number(role(b)==="GK")-Number(role(a)==="GK"))){const hit=nearest([x],slots.map((_,i)=>i).filter(i=>!assigned[i]));assign(hit.i,x);}
- // Protect the goalkeeper role when a current starter is available.
- if(!assigned[0]){const g=home.find(x=>!used.has(x.id)&&role(x)==="GK");if(g)assign(0,g);}
+ // Reserve the goalkeeper slot before placing locked outfield players.
+ const keepers=locked.filter(x=>role(x)==="GK");
+ if(keepers.length>1)throw Error("Resolve multiple locked goalkeepers before changing formation");
+ const keeper=keepers[0]||home.find(x=>role(x)==="GK")||bench.find(x=>!x.locked&&role(x)==="GK");
+ if(keeper)assign(0,keeper);
+ const lockedOutfield=locked.filter(x=>!used.has(x.id));
+ if(lockedOutfield.length>count-1)throw Error("Unlock an outfield player to reserve the goalkeeper position");
+ for(const x of lockedOutfield){const hit=nearest([x],slots.map((_,i)=>i).filter(i=>i!==0&&!assigned[i]));if(!hit)throw Error("No available slot for locked player");assign(hit.i,x);}
  for(const pool of [home,bench.filter(x=>!x.locked)]){while(true){const hit=nearest(pool.filter(x=>!used.has(x.id)),slots.map((_,i)=>i).filter(i=>!assigned[i]));if(!hit)break;assign(hit.i,hit.x);}}
  const numbers=new Set(p.players.filter(x=>x.side==="home").map(x=>x.number));for(let i=0;i<count;i++)if(!assigned[i]){let n=1;while(numbers.has(String(n)))n++;numbers.add(String(n));assigned[i]={...slots[i],id:crypto.randomUUID(),name:slots[i].role,number:String(n),side:"home",bench:false,captain:false,locked:false,hidden:false};}
  const players=[...assigned,...home.filter(x=>!used.has(x.id)).map(x=>({...x,bench:true})),...bench.filter(x=>!used.has(x.id)),...away];
@@ -70,6 +74,22 @@ export function formationChange(p,preset,count=p.count){
  return {...p,count,preset,players,frames:count===p.count&&preset===p.preset?p.frames:[],frameSeconds:count===p.count&&preset===p.preset?p.frameSeconds:undefined};
 }
 export function geometry(players,L=105,W=68){const p=players.filter(x=>!x.bench&&!x.hidden&&x.side==="home");if(!p.length)return null;const x=p.map(v=>v.x),y=p.map(v=>v.y);return {depth:(Math.max(...x)-Math.min(...x))*L,width:(Math.max(...y)-Math.min(...y))*W,centerX:x.reduce((a,b)=>a+b,0)/x.length*L,centerY:y.reduce((a,b)=>a+b,0)/y.length*W};}
+export function validateRotationPlan(raw,players){
+ if(raw===undefined)return undefined;
+ if(!raw||typeof raw!=="object"||!Array.isArray(raw.starters)||!Array.isArray(raw.changes)||raw.starters.length<1||raw.starters.length>11||raw.changes.length>300||!Number.isSafeInteger(raw.duration)||raw.duration<60||raw.duration>10800)throw Error("Invalid rotation plan");
+ const home=new Set(players.filter(x=>x.side==="home").map(x=>x.id));
+ if(raw.starters.some(id=>!home.has(id)))throw Error("Unknown rotation starter");
+ const changes=raw.changes.map(c=>{if(!c||!Array.isArray(c.off)||!Array.isArray(c.on)||c.off.length<1||c.off.length>11||c.on.length>11||[...c.off,...c.on].some(id=>!home.has(id)))throw Error("Unknown rotation player");return {second:c.second,off:[...c.off],on:[...c.on]};});
+ rotationMinutes(raw.starters,changes,raw.duration);
+ return {duration:raw.duration,starters:[...raw.starters],changes:changes.sort((a,b)=>a.second-b.second)};
+}
+export function rotationIntervals(plan){
+ const active=new Set(plan.starters),groups=new Map();
+ for(const c of plan.changes){const g=groups.get(c.second)||{off:[],on:[]};g.off.push(...c.off);g.on.push(...c.on);groups.set(c.second,g);}
+ const intervals=[];let previous=0;
+ for(const [second,g] of [...groups].sort((a,b)=>a[0]-b[0])){if(second>previous)intervals.push({start:previous,end:second,players:[...active]});for(const id of g.off)active.delete(id);for(const id of g.on)active.add(id);previous=second;}
+ if(previous<plan.duration)intervals.push({start:previous,end:plan.duration,players:[...active]});return intervals;
+}
 export function rotationMinutes(starters,changes,duration){
  if(!Number.isSafeInteger(duration)||duration<0||new Set(starters).size!==starters.length||!Array.isArray(changes))throw Error("Invalid rotation");
  const groups=new Map();for(const c of changes){
@@ -117,7 +137,7 @@ export function pitchSvg(p,{transparent=false,selected="",interactive=false}={})
 /** Anonymous sharing removes all user-defined text, not only display names. */
 export function anonymousProject(project){
  const q=validateProject(project), ids=new Map(),groups=new Map();const groupFor=g=>{if(!g)return undefined;if(!groups.has(g))groups.set(g,crypto.randomUUID());return groups.get(g);};
- q.id=crypto.randomUUID();q.title="Shared lineup";q.revision=0;delete q.phases;delete q.report;delete q.comparison;delete q.boardLabels;if(q.kitDesign)delete q.kitDesign.crest;
+ q.id=crypto.randomUUID();q.title="Shared lineup";q.revision=0;delete q.phases;delete q.report;delete q.comparison;delete q.rotationPlan;delete q.boardLabels;if(q.kitDesign)delete q.kitDesign.crest;
  const roles=new Set(["GK","DF","MF","FW","SUB"]);
  q.players=q.players.map((p,i)=>{const id=crypto.randomUUID();ids.set(p.id,id);const role=roles.has(p.role)?p.role:(p.bench?"SUB":"Player");return {...p,id,role,name:role,number:String(i+1),group:groupFor(p.group)};});
  q.marks=q.marks.map(m=>({...m,id:crypto.randomUUID(),label:"",group:groupFor(m.group)}));
@@ -162,7 +182,7 @@ export function passLine(players,a,b,length=105,width=68){if(a===b)throw Error("
 export function withSourceCredit(svg,credit=false){if(!credit)return svg;const m=/viewBox="0 0 (\d+) (\d+)"/.exec(svg);if(!m)throw Error("Unexpected export viewBox");const w=Number(m[1]),h=Number(m[2]);return svg.replace(m[0],'viewBox="0 0 '+w+' '+(h+28)+'"').replace(/ height="\d+"(?= role="img")/,' height="'+(h+28)+'"').replace(/<\/svg>$/,'<rect x="0" y="'+h+'" width="'+w+'" height="28" fill="#142e25"/><text x="'+(w/2)+'" y="'+(h+19)+'" fill="#ffffff" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13">Created with Lineup Tactics</text></svg>');}
 
 // Comparison snapshots are self-contained bounded geometry and roster records, never nested projects.
-function comparisonRecord(p){const {comparison,phases,report,frames,frameSeconds,events,kitDesign,...base}=p;return validateProject({...base,kitDesign:kitDesign?{...kitDesign,crest:undefined}:undefined,frames:[],events:[]});}
+function comparisonRecord(p){const {comparison,phases,report,rotationPlan,frames,frameSeconds,events,kitDesign,...base}=p;return validateProject({...base,kitDesign:kitDesign?{...kitDesign,crest:undefined}:undefined,frames:[],events:[]});}
 export function validateComparison(raw){if(raw===undefined)return undefined;if(!raw||typeof raw!=="object"||!raw.a||!raw.b)throw Error("Invalid comparison");const a=comparisonRecord(raw.a),b=comparisonRecord(raw.b),ids=x=>x.players.map(y=>y.id).sort().join("\u0000");if(a.count!==b.count||ids(a)!==ids(b))throw Error("Comparison requires the same squad");return {a,b};}
 export function captureComparison(p,preset){const a=comparisonRecord(p),b=comparisonRecord(formationChange(a,preset));return validateComparison({a,b});}
 export function restoreComparison(p,key){if(!["a","b"].includes(key)||!p.comparison)throw Error("No saved comparison");const s=p.comparison[key],before=new Map(p.players.map(x=>[x.id,x]));if(s.players.length!==before.size||s.players.some(x=>!before.has(x.id)))throw Error("Current squad has changed; use the saved comparison for export");const players=s.players.map(x=>{const current=before.get(x.id);if(current.locked&&(current.x!==x.x||current.y!==x.y||current.bench!==x.bench))throw Error("Unlock players before restoring a different position");return {...current,x:x.x,y:x.y,role:x.role,bench:x.bench};});return validateProject({...p,count:s.count,preset:s.preset,players,marks:structuredClone(s.marks),frames:[],frameSeconds:[]});}
