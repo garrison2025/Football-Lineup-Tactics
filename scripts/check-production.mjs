@@ -14,4 +14,4 @@ assert.equal(paths.length,48);
 assert.doesNotMatch(readFileSync("dist/_headers","utf8"),/X-Robots-Tag: noindex/i);
 const info=JSON.parse(readFileSync("dist/release.json","utf8"));
 assert.equal(info.mode,"production");assert.equal(info.indexApproved,48);
-console.log("PASS: actual production build has 48 approved URLs and no global noindex header");
+const img=readFileSync("dist/image-sitemap.xml","utf8");assert.equal((img.match(/<image:loc>/g)||[]).length,144);const headers=readFileSync("dist/_headers","utf8");for(const path of ["/robots.txt","/sitemap.xml","/image-sitemap.xml"])assert.ok(headers.includes(path+"\n  Cache-Control: no-cache, max-age=0, must-revalidate"));console.log("PASS: actual production build has 48 approved URLs and no global noindex header");
