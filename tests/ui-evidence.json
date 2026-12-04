@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "scope": "major-ui",
+  "commit": "PENDING_SELECTED_RELEASE",
+  "research": [],
+  "prototypes": [],
+  "selected_prototype": "",
+  "designer": "Implementation agent",
+  "reviewer": "",
+  "review_mode": "NOT RUN",
+  "review_artifact": "",
+  "design_artifact": "",
+  "critical_routes": [
+    "/",
+    "/tactics-board/",
+    "/lineup-templates/",
+    "/formations/",
+    "/es/",
+    "/pt/"
+  ],
+  "captures": [],
+  "checks": {
+    "browser": {
+      "status": "NOT RUN",
+      "artifact": "",
+      "reason": "Pending selected production candidate and actual reviewed evidence; no PASS inferred."
+    },
+    "visual_baseline": {
+      "status": "NOT RUN",
+      "artifact": "",
+      "reason": "Pending selected production candidate and actual reviewed evidence; no PASS inferred."
+    },
+    "accessibility": {
+      "status": "NOT RUN",
+      "artifact": "",
+      "reason": "Pending selected production candidate and actual reviewed evidence; no PASS inferred."
+    },
+    "interaction": {
+      "status": "NOT RUN",
+      "artifact": "",
+      "reason": "Pending selected production candidate and actual reviewed evidence; no PASS inferred."
+    },
+    "mobile": {
+      "status": "NOT RUN",
+      "artifact": "",
+      "reason": "Pending selected production candidate and actual reviewed evidence; no PASS inferred."
+    },
+    "normal_motion": {
+      "status": "NOT RUN",
+      "artifact": "",
+      "reason": "Pending selected production candidate and actual reviewed evidence; no PASS inferred."
+    },
+    "reduced_motion": {
+      "status": "NOT RUN",
+      "artifact": "",
+      "reason": "Pending selected production candidate and actual reviewed evidence; no PASS inferred."
+    },
+    "performance": {
+      "status": "NOT RUN",
+      "artifact": "",
+      "reason": "Pending selected production candidate and actual reviewed evidence; no PASS inferred."
+    },
+    "seo": {
+      "status": "NOT RUN",
+      "artifact": "",
+      "reason": "Pending selected production candidate and actual reviewed evidence; no PASS inferred."
+    },
+    "ads_privacy": {
+      "status": "NOT RUN",
+      "artifact": "",
+      "reason": "Pending selected production candidate and actual reviewed evidence; no PASS inferred."
+    }
+  }
+}
