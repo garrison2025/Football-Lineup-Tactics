@@ -1,11 +1,11 @@
 {
   "siteOrigin": "https://lineuptactics.com",
-  "editorOrigin": "https://editor.lineuptactics.com",
+  "editorOrigin": null,
   "domainVerified": true,
-  "editorIsolationVerified": false,
   "contentReviewed": false,
   "localeReviewed": false,
   "rightsReviewed": false,
   "productionHttpVerified": false,
-  "approvedPaths": []
+  "approvedPaths": [],
+  "deploymentMode": "single-site"
 }
