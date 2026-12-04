@@ -31,7 +31,7 @@ try{
     const layout=await page.evaluate(()=>{const p=document.querySelector("#pitch svg").getBoundingClientRect(),d=document.querySelector(".canvas-dock").getBoundingClientRect();return {pitchHeight:p.height,below:d.top>=p.bottom-2,dockVisible:d.bottom<=innerHeight+2};});
     assert.ok(layout.pitchHeight>=550&&layout.below&&layout.dockVisible,JSON.stringify(layout));
    }
-   const choose=mobile?".mobile-tabs button[data-tab=tools]":".inspector-tabs button[data-inspector=style]",other=mobile?".mobile-tabs button[data-tab=export]":".inspector-tabs button[data-inspector=export]";
+   const choose=mobile?".mobile-tabs button[data-tab=tools]":".arena-rail button[data-tab=tools]",other=mobile?".mobile-tabs button[data-tab=export]":".arena-rail button[data-tab=export]";
    await page.locator(choose).click();await page.locator(other).click();
    await page.waitForFunction(()=>document.querySelector("#studio").dataset.inspector==="export");
    assert.equal(await page.locator("[data-pane=export]").isVisible(),true);
