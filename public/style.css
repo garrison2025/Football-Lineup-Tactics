@@ -509,3 +509,6 @@ body.light{--bg:#eef3f4;--panel:#fff;--surface:#e8eff1;--raised:#d8e5e9;--canvas
  #studio[data-arena]:not(.full) .pitch-wrap>.pitch{height:min(53svh,480px,max(250px,calc(100svh - 490px)),calc((100vw - 25px)*1.42857))}
  #studio[data-arena]:not(.full)[data-orientation=horizontal] .pitch-wrap>.pitch{height:min(38svh,380px,calc((100vw - 25px)*.7))}
 }
+
+/* Additional tools stay outside the eight-button dock and wrap on narrow screens. */
+.section .tool-grid{min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr))}.local-photo-controls input[type=file]{max-width:100%;min-width:0}.coach-view [data-share-board]{max-width:min(100%,720px);margin-inline:auto}.coach-view [data-share-board] svg{max-height:75vh;width:100%;height:auto}#rotation-timeline svg{width:100%;height:auto}.section input[type=range]{max-width:100%}
