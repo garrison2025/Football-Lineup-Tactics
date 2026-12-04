@@ -2,14 +2,82 @@
   "schema_version": 2,
   "scope": "major-ui",
   "commit": "PENDING_SELECTED_RELEASE",
-  "research": [],
-  "prototypes": [],
-  "selected_prototype": "",
+  "research": [
+    {
+      "url": "https://linear.app/now/behind-the-latest-design-refresh",
+      "domain": "work management",
+      "analogous": false,
+      "learning": "Quiet controls and consistent command hierarchy",
+      "checked_date": "2026-12-04",
+      "desktop": "",
+      "mobile": ""
+    },
+    {
+      "url": "https://help.figma.com/hc/en-us/articles/360039832014-Design-prototype-and-explore-layer-properties-in-the-right-sidebar",
+      "domain": "creative editing",
+      "analogous": true,
+      "learning": "Contextual inspector and prominent canvas",
+      "checked_date": "2026-12-04",
+      "desktop": "",
+      "mobile": ""
+    },
+    {
+      "url": "https://help.desmos.com/hc/en-us/articles/4406040715149-Getting-Started-Desmos-Graphing-Calculator",
+      "domain": "mathematical tools",
+      "analogous": true,
+      "learning": "Visible editable artifact",
+      "checked_date": "2026-12-04",
+      "desktop": "",
+      "mobile": ""
+    },
+    {
+      "url": "https://www.tradingview.com/support/solutions/43000703396-drawing-tools-available-on-tradingview/",
+      "domain": "financial charting",
+      "analogous": true,
+      "learning": "Drawing control hierarchy",
+      "checked_date": "2026-12-04",
+      "desktop": "",
+      "mobile": ""
+    },
+    {
+      "url": "https://www.notion.com/help/workspaces-on-mobile",
+      "domain": "knowledge management",
+      "analogous": false,
+      "learning": "Readable content and mobile navigation",
+      "checked_date": "2026-12-04",
+      "desktop": "",
+      "mobile": ""
+    }
+  ],
+  "prototypes": [
+    {
+      "id": "arena",
+      "difference": "Rail and contextual side panel; chosen",
+      "desktop": "prototypes/arena-desktop-first.png",
+      "mobile": "prototypes/arena-mobile-first.png",
+      "interaction": "prototypes/prototype-results.json"
+    },
+    {
+      "id": "split",
+      "difference": "Persistent single split workbench",
+      "desktop": "prototypes/split-desktop-first.png",
+      "mobile": "prototypes/split-mobile-first.png",
+      "interaction": "prototypes/prototype-results.json"
+    },
+    {
+      "id": "broadcast",
+      "difference": "Bottom tray and canvas-first presentation",
+      "desktop": "prototypes/broadcast-desktop-first.png",
+      "mobile": "prototypes/broadcast-mobile-first.png",
+      "interaction": "prototypes/prototype-results.json"
+    }
+  ],
+  "selected_prototype": "arena",
   "designer": "Implementation agent",
-  "reviewer": "",
-  "review_mode": "NOT RUN",
-  "review_artifact": "",
-  "design_artifact": "",
+  "reviewer": "Implementation agent (separate critique pass)",
+  "review_mode": "SAME_AGENT",
+  "review_artifact": "review.md",
+  "design_artifact": "DESIGN.md",
   "critical_routes": [
     "/",
     "/tactics-board/",
