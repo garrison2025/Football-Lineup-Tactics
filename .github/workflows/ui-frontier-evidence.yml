@@ -1,0 +1,31 @@
+name: UI frontier evidence (one-off)
+on:
+  push:
+    branches: [design/starter-standard-workspace]
+    paths:
+      - 'scripts/ui-frontier-capture.mjs'
+      - '.github/workflows/ui-frontier-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/football-qa" --no-save --no-package-lock playwright@1.58.2
+      - run: '"$RUNNER_TEMP/football-qa/node_modules/.bin/playwright" install --with-deps chromium'
+      - name: Capture public references without bypassing access restrictions
+        env:
+          QA_DIR: ${{ runner.temp }}/football-qa
+        run: node scripts/ui-frontier-capture.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: ui-frontier-captures
+          path: artifacts/ui-frontier
+          retention-days: 30

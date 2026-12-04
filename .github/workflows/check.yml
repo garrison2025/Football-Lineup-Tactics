@@ -102,6 +102,10 @@ jobs:
         run: node scripts/device-compatibility-check.mjs
         env:
           QA_DIR: ${{ runner.temp }}/football-qa
+      - name: Verify Arena across required browser and viewport matrix
+        env:
+          QA_DIR: ${{ runner.temp }}/football-qa
+        run: node scripts/arena-quality-check.mjs
       - name: Restore preview build before legacy isolation regression
         run: npm run build
         env:
@@ -178,4 +182,39 @@ jobs:
         with:
           name: maintenance-report
           path: artifacts/maintenance
+          retention-days: 30
+
+  ui-release-contract:
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'design/starter-standard-workspace'
+    needs: [check, quality]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Collect real prototype and candidate evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_RESULT: ${{ needs.check.result }}
+          QUALITY_RESULT: ${{ needs.quality.result }}
+        run: |
+          mkdir -p release-evidence/prototypes release-evidence/quality release-evidence/check
+          cp DESIGN.md release-evidence/DESIGN.md
+          cp docs/ui-engineering/REVIEW.md release-evidence/review.md
+          gh run download 47287343243 --repo "$GITHUB_REPOSITORY" --name ui-prototype-comparison --dir release-evidence/prototypes || echo "::warning::Prototype artifact unavailable"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name quality-reports --dir release-evidence/quality || echo "::warning::Quality artifact unavailable"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name ui-screenshots --dir release-evidence/check || echo "::warning::Check artifact unavailable"
+          mkdir -p release-evidence/candidate-dist
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name preview-dist --dir release-evidence/candidate-dist || echo "::warning::Candidate build artifact unavailable"
+          python3 scripts/arena-seo-parity.py --candidate release-evidence/candidate-dist --output release-evidence/seo-parity.json || echo "::warning::SEO parity not verified; validator will block release"
+          rm -rf release-evidence/candidate-dist
+          python3 scripts/assemble-ui-evidence.py
+      - name: Enforce Website Starter Standard UI evidence contract
+        run: python3 tools/validate_ui_evidence.py --manifest release-evidence/candidate-manifest.json --evidence-dir release-evidence --output release-evidence/ui-contract.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: ui-release-evidence
+          path: release-evidence
           retention-days: 30

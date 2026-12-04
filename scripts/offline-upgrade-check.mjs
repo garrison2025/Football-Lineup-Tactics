@@ -21,7 +21,7 @@ try{
  await page.goto(url+"/");await page.locator("#pitch svg").waitFor();
  await page.locator("[data-enable-offline]").click();await page.waitForFunction(()=>document.querySelector("[data-offline-status]")?.textContent.includes("is ready"),{},{timeout:100000});await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  assert.equal((await ask(page,"offline-status")).cache,old.cache);
- await page.locator("#title").fill("Offline upgrade QA lineup");await page.locator("#title").dispatchEvent("change");await page.locator("#save").click();await page.waitForFunction(()=>document.body.textContent.includes("Saved locally"));
+ await page.locator(".arena-rail [data-tab=squad]").click();await page.locator("#title").fill("Offline upgrade QA lineup");await page.locator("#title").dispatchEvent("change");await page.locator("#save").click();await page.waitForFunction(()=>document.body.textContent.includes("Saved locally"));
  await ctx.setOffline(true);await page.goto(url+"/?utm_source=offline-qa");await page.locator("#pitch svg").waitFor();assert.equal(await page.locator("#title").inputValue(),"Offline upgrade QA lineup");result.query=true;
  await ctx.setOffline(false);
  // Remove a real cached module while keeping the current page and project intact.
