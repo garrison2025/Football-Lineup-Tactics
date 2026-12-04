@@ -200,3 +200,17 @@ body.light{--bg:#eef3f4;--panel:#fff;--surface:#e8eff1;--raised:#d8e5e9;--canvas
 @keyframes studio-feedback{from{opacity:.65;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
 @keyframes studio-panel-in{from{opacity:.8;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 @keyframes studio-selection{from{opacity:.35}to{opacity:1}}
+
+/* Screenshot QA: explicit light-mode foregrounds and resilient narrow export controls. */
+@media screen{
+ body.light .nav a:not(.brand),body.light .nav [hreflang]{color:#40545f}
+ body.light .player:not(.active){color:#152630;background:transparent}
+ body.light .player:not(.active) .num{color:#152630;background:#d8e5e9}
+ body.light .player small{color:#465c68}
+ body.light #all-formations{color:#25433b;background:#e8eff1;border-color:#bdcdd4}
+ body.light .canvas-dock button:not([aria-pressed=true]),body.light .inspector-tabs button:not([aria-pressed=true]),body.light .mobile-tabs button:not([aria-pressed=true]){color:#40545f;background:#e8eff1}
+ body.light .formation-card,body.light .pitch-style-card,body.light .template-card{color:#152630}
+ #export-lineup>.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #export-lineup>.row>button{min-height:40px;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding:7px 6px}
+ @media(max-width:820px){#export-lineup>.row>button{min-height:44px}}
+}
