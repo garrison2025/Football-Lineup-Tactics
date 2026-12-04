@@ -205,6 +205,10 @@ jobs:
           gh run download 47287343243 --repo "$GITHUB_REPOSITORY" --name ui-prototype-comparison --dir release-evidence/prototypes || echo "::warning::Prototype artifact unavailable"
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name quality-reports --dir release-evidence/quality || echo "::warning::Quality artifact unavailable"
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name ui-screenshots --dir release-evidence/check || echo "::warning::Check artifact unavailable"
+          mkdir -p release-evidence/candidate-dist
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name preview-dist --dir release-evidence/candidate-dist || echo "::warning::Candidate build artifact unavailable"
+          python3 scripts/arena-seo-parity.py --candidate release-evidence/candidate-dist --output release-evidence/seo-parity.json || echo "::warning::SEO parity not verified; validator will block release"
+          rm -rf release-evidence/candidate-dist
           python3 scripts/assemble-ui-evidence.py
       - name: Enforce Website Starter Standard UI evidence contract
         run: python3 tools/validate_ui_evidence.py --manifest release-evidence/candidate-manifest.json --evidence-dir release-evidence --output release-evidence/ui-contract.json
