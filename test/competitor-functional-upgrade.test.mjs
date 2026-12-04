@@ -34,3 +34,12 @@ test("animation snapshots move balls and drawings, bind curve, and redact privat
  bindFramePath(p,0,id,"route");bindFramePath(p,0,"ball","route");
  const q=validateProject(JSON.parse(JSON.stringify(p))),mid=animatedProject(q,.5);assert.ok(Math.abs(mid.players[1].y-.55)<1e-8);assert.ok(Math.abs(mid.marks[0].points[0].y-.55)<1e-8);assert.equal(animatedProject(q,1).marks.length,1);assert.equal(frameSceneList(q).length,2);assert.equal(anonymousProject(q).frameScenes[0].note,"");assert.ok(!JSON.stringify(anonymousProject(q)).includes("Secret"));assert.equal(formationChange(q,"2-2-1",6).frameScenes,undefined);
 });
+
+import {layout,roleFamily,opponentFormation,swapStarters,presets} from "../public/core.mjs";
+test("custom formations and independent opponent lineup preserve home identities",()=>{
+ for(const [count,options] of Object.entries(presets))for(const preset of options)assert.equal(layout(preset,+count).length,+count);
+ const p=newProject(),home=p.players.map(x=>x.id),q=opponentFormation(p,"2-3-1",7);
+ assert.equal(q.players.filter(x=>x.side==="away"&&!x.bench).length,7);assert.deepEqual(q.players.filter(x=>x.side==="home").map(x=>x.id),home);
+ const next=opponentFormation(q,"3-1-2",7);assert.deepEqual(new Set(next.players.map(x=>x.id)),new Set(q.players.map(x=>x.id)));
+ const a=next.players[1],b=next.players[2],ax=a.x,ay=a.y,bx=b.x,by=b.y;swapStarters(next,a.id,b.id);assert.deepEqual([a.x,a.y,b.x,b.y],[bx,by,ax,ay]);validateProject(next);assert.equal(roleFamily(layout("4-3-3",11)[1].role),"DF");assert.ok(layout("4-3-3",11).some(x=>x.role==="LW"));
+});
