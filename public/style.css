@@ -526,7 +526,7 @@ body.light{--bg:#eef3f4;--panel:#fff;--surface:#e8eff1;--raised:#d8e5e9;--canvas
  #studio[data-arena] .canvas-header #selection{overflow-wrap:anywhere;min-width:0}
  #studio[data-arena] .canvas-hint{font-size:13px;line-height:1.55;color:var(--muted)}
  #studio[data-arena] .canvas-header #edit-selected{border:1px solid var(--line);background:var(--surface)}
- #studio[data-arena] #pitch [data-player] text:last-of-type{font-size:15px;font-weight:750;paint-order:stroke;stroke-width:.5px;stroke:#081c16}
+ #studio[data-arena] #pitch [data-player] text:last-of-type{font-weight:750;paint-order:stroke;stroke-width:.5px;stroke:#081c16}
  #studio[data-arena] #pitch [data-player][aria-pressed=true] text:last-of-type{stroke:#c9fb72}
  #studio[data-arena] #pitch [data-player]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
  .library-page .library-controls{align-items:end;gap:12px}
@@ -551,7 +551,7 @@ body.light{--bg:#eef3f4;--panel:#fff;--surface:#e8eff1;--raised:#d8e5e9;--canvas
   #studio[data-arena]:not(.full)[data-tab=pitch] .canvas-header{grid-column:3;grid-row:2;align-self:center;justify-self:start;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:min(100%,180px);gap:10px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
   #studio[data-arena]:not(.full)[data-tab=pitch] .canvas-header #selection{max-width:100%;font-size:14px;line-height:1.4}
   #studio[data-arena]:not(.full)[data-tab=pitch] .canvas-header #edit-selected{min-height:44px;white-space:normal}
-  #studio[data-arena]:not(.full)[data-tab=pitch] .canvas-header .canvas-hint{display:block;margin:0}
+  #studio[data-arena]:not(.full)[data-tab=pitch] .canvas-header .canvas-hint{display:block;margin:0;padding:0;white-space:normal;overflow:visible;text-overflow:clip}
   #studio[data-arena]:not(.full)[data-tab=pitch] .canvas-dock{grid-row:3}
   #studio[data-arena]:not(.full)[data-tab=pitch] .canvas-status{grid-row:4}
  }
@@ -563,7 +563,6 @@ body.light{--bg:#eef3f4;--panel:#fff;--surface:#e8eff1;--raised:#d8e5e9;--canvas
   #studio[data-arena] .canvas-dock button .ui-icon{width:18px;height:18px}
   #studio[data-arena] .canvas-dock button span{overflow-wrap:anywhere}
   #studio[data-arena] .arena-rail button{font-size:11px}
-  #studio[data-arena] #pitch [data-player] text:last-of-type{font-size:16px}
   .library-page #formation-reset{flex:0 1 auto;font-size:13px}
   .library-page .library-empty{padding:16px}
  }
