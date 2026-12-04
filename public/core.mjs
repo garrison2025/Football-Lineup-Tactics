@@ -38,7 +38,9 @@ export function matchReportRows(p,labels){const r=p.report||{},rows=[];for(const
 export function reportMinutes(raw,players,max=180){const ids=new Set(players.map(x=>x.id)),result=Object.create(null);if(raw===undefined)return result;if(!raw||Array.isArray(raw)||typeof raw!=="object")throw Error("Invalid report minutes");for(const [id,v] of Object.entries(raw)){if(!ids.has(id)||typeof v!=="number"||!Number.isFinite(v)||v<0||v>max)throw Error("Invalid report minutes");result[id]=v;}return result;}
 
 // Optional scene snapshots keep old schema-3 position-only projects readable.
-export function captureFrameScene(p,note=""){return {marks:structuredClone(p.marks),note,paths:[]};}
+export function captureFrameScene(p,note=""){return {marks:structuredClone(p.marks),note,paths:[],players:p.players.map(({id,bench,hidden})=>({id,bench,hidden}))};}
+export function removePlayer(p,id){const x=p.players.find(v=>v.id===id);if(!x||x.locked||(!x.bench&&x.side==="home"))throw Error("Unlock the player or swap a home starter first");p.players=p.players.filter(v=>v.id!==id);p.events=p.events.filter(v=>v.player!==id);p.frames=p.frames.map(f=>f.filter(v=>v.id!==id));if(p.frameScenes)p.frameScenes=p.frameScenes.map(scene=>scene?{...scene,paths:scene.paths.filter(v=>v.id!==id),...(scene.players?{players:scene.players.filter(v=>v.id!==id)}:{})}:null);trimPhaseReferences(p);if(p.layerOrder)p.layerOrder=p.layerOrder.filter(v=>v!==id);return p;}
+export function clearUnlockedMarks(p){p.marks=p.marks.filter(m=>m.locked);return p;}
 export const markTypes=["run","pass","dribble","zone","text","ball","cone","freehand","polygon","circle","pole","mannequin","mini-goal"];
 const pointLimit=type=>["freehand","polygon"].includes(type)?80:type==="dribble"?3:2;
 const minPoints=type=>type==="polygon"?3:["freehand","circle"].includes(type)?2:1;
@@ -53,14 +55,14 @@ export function validateFrameScenes(raw,frames,playerIds){
  return raw.map((scene,i)=>{if(scene===null)return null;if(!scene||!Array.isArray(scene.marks)||scene.marks.length>300||!string(scene.note??"",240)||!Array.isArray(scene.paths)||scene.paths.length>80)throw Error("Invalid animation scene");
  const seen=new Set(),marks=scene.marks.map(m=>safeSceneMark(m,playerIds,seen)),targets=new Set();
  const paths=scene.paths.map(path=>{if(!path||!string(path.id,80)||targets.has(path.id)||(!playerIds.has(path.id)&&!marks.some(m=>m.id===path.id&&m.type==="ball"))||!point(path.control))throw Error("Invalid animation path");targets.add(path.id);return {id:path.id,control:{x:path.control.x,y:path.control.y}};});
- return {marks,note:scene.note??"",paths};});
+ const states=scene.players;if(states!==undefined&&(!Array.isArray(states)||states.length>80||new Set(states.map(x=>x?.id)).size!==states.length||states.some(x=>!x||!playerIds.has(x.id)||typeof x.bench!=="boolean"||typeof x.hidden!=="boolean")))throw Error("Invalid animation player state");return {marks,note:scene.note??"",paths,...(states?{players:states.map(({id,bench,hidden})=>({id,bench,hidden}))}:{})};});
 }
 export function frameSceneList(p){return p.frames.map((_,i)=>p.frameScenes?.[i]??null);}
 export function animatedProject(source,at){
  const q=structuredClone(source);if(!source.frames.length)return q;
  const i=clamp(at,0,source.frames.length-1),aIndex=Math.floor(i),bIndex=Math.ceil(i),f=i-aIndex,a=new Map(source.frames[aIndex].map(x=>[x.id,x])),b=new Map(source.frames[bIndex].map(x=>[x.id,x])),sa=source.frameScenes?.[aIndex],sb=source.frameScenes?.[bIndex],paths=new Map((sa?.paths||[]).map(x=>[x.id,x.control]));
  const interpolate=(u,v,id)=>{const control=paths.get(id);return control?{x:(1-f)**2*u.x+2*(1-f)*f*control.x+f*f*v.x,y:(1-f)**2*u.y+2*(1-f)*f*control.y+f*f*v.y}:{x:u.x+(v.x-u.x)*f,y:u.y+(v.y-u.y)*f};};
- for(const x of q.players){const u=a.get(x.id),v=b.get(x.id);if(u&&v)Object.assign(x,interpolate(u,v,x.id));}
+ const states=new Map((sa?.players||[]).map(x=>[x.id,x]));for(const x of q.players){const u=a.get(x.id),v=b.get(x.id);if(u&&v)Object.assign(x,interpolate(u,v,x.id));const state=states.get(x.id);if(state)Object.assign(x,{bench:state.bench,hidden:state.hidden});}
  const from=sa?.marks??source.marks,to=sb?.marks??source.marks,byId=new Map(to.map(m=>[m.id,m]));
  q.marks=from.map(m=>{const next=byId.get(m.id);if(!next||next.type!==m.type||next.points.length!==m.points.length)return structuredClone(m);return {...structuredClone(m),points:m.points.map((u,j)=>interpolate(u,next.points[j],m.type==="ball"?m.id:""))};});
  return q;
@@ -220,7 +222,7 @@ export function anonymousProject(project){
  q.id=crypto.randomUUID();q.title="Shared lineup";q.revision=0;delete q.phases;delete q.report;delete q.comparison;delete q.rotationPlan;delete q.graphic;delete q.boardLabels;if(q.kitDesign)delete q.kitDesign.crest;
  const roles=new Set(["GK","DF","MF","FW","SUB","CB","LB","RB","LWB","RWB","SW","CDM","CM","CAM","DM","AM","LM","RM","ST","CF","LW","RW","SS"]);
  q.players=q.players.map((p,i)=>{const id=crypto.randomUUID();ids.set(p.id,id);const role=roles.has(p.role)?p.role:(p.bench?"SUB":"Player");const {meta,photo,...safe}=p;return {...safe,id,role,name:role,number:String(i+1),group:groupFor(p.group)};});
- const markIds=new Map(),anonMark=m=>{if(!markIds.has(m.id))markIds.set(m.id,crypto.randomUUID());return {...m,id:markIds.get(m.id),label:"",group:groupFor(m.group)};};q.marks=q.marks.map(anonMark);if(q.frameScenes)q.frameScenes=q.frameScenes.map(scene=>{if(!scene)return null;const marks=scene.marks.map(anonMark);return {marks,note:"",paths:scene.paths.map(path=>({...path,id:ids.get(path.id)||markIds.get(path.id)}))};});
+ const markIds=new Map(),anonMark=m=>{if(!markIds.has(m.id))markIds.set(m.id,crypto.randomUUID());return {...m,id:markIds.get(m.id),label:"",group:groupFor(m.group)};};q.marks=q.marks.map(anonMark);if(q.frameScenes)q.frameScenes=q.frameScenes.map(scene=>{if(!scene)return null;const marks=scene.marks.map(anonMark);return {marks,note:"",paths:scene.paths.map(path=>({...path,id:ids.get(path.id)||markIds.get(path.id)})),...(scene.players?{players:scene.players.map(x=>({...x,id:ids.get(x.id)}))}:{})};});
  if(q.layerOrder)q.layerOrder=q.layerOrder.map(id=>ids.get(id)||markIds.get(id)).filter(Boolean);q.frames=q.frames.map(f=>f.map(x=>({...x,id:ids.get(x.id)})));q.events=[];
  return validateProject(q);
 }
