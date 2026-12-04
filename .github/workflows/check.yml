@@ -24,6 +24,14 @@ jobs:
         run: |
           mkdir -p artifacts/release-audit
           npm audit --json > artifacts/release-audit/npm-audit.json
+      - name: Reproduce Cloudflare Pages main build and lifecycle gates
+        run: |
+          npm run build
+          node -e 'const r=require("./dist/release.json");if(r.commit!==process.env.CF_PAGES_COMMIT_SHA||r.routes!==48||r.mode!=="production"||r.indexApproved!==48)throw Error("Cloudflare production release mismatch");console.log("CLOUDFLARE BUILD PARITY VERIFIED",JSON.stringify(r))'
+        env:
+          CF_PAGES: "1"
+          CF_PAGES_BRANCH: main
+          CF_PAGES_COMMIT_SHA: ${{ github.sha }}
       - run: npm run check
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
