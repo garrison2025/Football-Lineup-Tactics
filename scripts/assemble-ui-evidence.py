@@ -31,6 +31,6 @@ setcheck("ads_privacy",privacy.get("status")=="PASS","quality/arena/privacy-repo
 axe=list((root/"check").rglob("*axe*.json"))
 if axe and os.environ.get("CHECK_RESULT")=="success":
     setcheck("accessibility",True,str(axe[0].relative_to(root)),"Existing axe audit and functional check passed")
-# Approved visual comparison, reference images and independent reviewer
+# Approved visual comparison and reference images; documented SAME_AGENT review is permitted by owner
 # deliberately remain unset until reviewed evidence exists. Never convert absence to PASS.
 (root/"candidate-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
