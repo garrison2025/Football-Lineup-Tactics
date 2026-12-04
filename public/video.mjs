@@ -15,17 +15,33 @@ export function createGifEncoder(width,height,delay=17){
  return {addFrame,finish};
 }
 export function gifEncode(width,height,frames,delay=17){const encoder=createGifEncoder(width,height,delay);for(const frame of frames)encoder.addFrame(frame);return encoder.finish();}
+// The same static module doubles as a worker, so the existing offline cache includes it.
+if(typeof WorkerGlobalScope!=="undefined"&&globalThis instanceof WorkerGlobalScope){
+ let encoder;
+ globalThis.onmessage=({data:m})=>{try{if(m.type==="init")encoder=createGifEncoder(m.width,m.height,m.delay);else if(m.type==="frame")encoder.addFrame(new Uint8ClampedArray(m.buffer));else if(m.type==="finish"){globalThis.postMessage({ok:true,blob:encoder.finish()});return;}else throw Error("Unknown GIF worker message");globalThis.postMessage({ok:true});}catch(e){globalThis.postMessage({ok:false,error:String(e.message||e)});}};
+}
+export async function encodeGifFrames(width,height,count,delay,render,signal,progress=()=>{}){
+ if(!Number.isInteger(count)||count<1||count>121)throw Error("GIF limits exceeded");
+ if(signal.aborted)throw Error("Export cancelled");
+ let worker=null;
+ const send=(message,transfer=[])=>new Promise((resolve,reject)=>{const clean=()=>{clearTimeout(timer);signal.removeEventListener("abort",abort);worker.onmessage=null;worker.onerror=null;};const fail=e=>{clean();reject(e);};const abort=()=>fail(Error("Export cancelled"));const timer=setTimeout(()=>fail(Error("GIF worker timed out")),15000);signal.addEventListener("abort",abort,{once:true});worker.onmessage=({data})=>{clean();data.ok?resolve(data):reject(Error(data.error||"GIF worker failed"));};worker.onerror=()=>fail(Error("GIF worker failed"));try{worker.postMessage(message,transfer);}catch(e){fail(e);}});
+ try{if(typeof Worker!=="undefined"){try{worker=new Worker(new URL(import.meta.url),{type:"module"});await send({type:"init",width,height,delay});}catch(e){worker?.terminate();worker=null;if(signal.aborted)throw e;}}
+ const encoder=worker?null:createGifEncoder(width,height,delay);
+ for(let i=0;i<count;i++){if(signal.aborted)throw Error("Export cancelled");const rgba=await render(i);if(signal.aborted)throw Error("Export cancelled");if(worker){const buffer=rgba.byteOffset===0&&rgba.byteLength===rgba.buffer.byteLength?rgba.buffer:rgba.slice().buffer;await send({type:"frame",buffer},[buffer]);}else {encoder.addFrame(rgba);await new Promise(r=>setTimeout(r,0));}progress(i+1,count);}
+ if(signal.aborted)throw Error("Export cancelled");return worker?(await send({type:"finish"})).blob:encoder.finish();
+ }finally{worker?.terminate();}
+}
 export async function drawSvg(canvas,svg){const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));try{const im=new Image();im.src=url;await im.decode();const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.fillStyle="#124e36";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);return ctx;}finally{URL.revokeObjectURL(url);}}
 export function webmType(){if(typeof MediaRecorder==="undefined"||typeof HTMLCanvasElement==="undefined"||!HTMLCanvasElement.prototype.captureStream)return "";return ["video/webm;codecs=vp8","video/webm;codecs=vp9","video/webm"].find(x=>MediaRecorder.isTypeSupported(x))||"";}
 function bounded(work,ms,signal,label){return new Promise((resolve,reject)=>{let timer;const finish=(fn,v)=>{clearTimeout(timer);signal?.removeEventListener("abort",abort);fn(v);};const abort=()=>finish(reject,Error("Export cancelled"));if(signal?.aborted){abort();return;}signal?.addEventListener("abort",abort,{once:true});timer=setTimeout(()=>finish(reject,Error(label)),ms);Promise.resolve(work).then(v=>finish(resolve,v),e=>finish(reject,e));});}
 export async function encodeWebm(canvas,render,count,fps,signal,progress){
  const type=webmType();if(!type)throw Error("WebM not supported in this browser");
- if(!Number.isInteger(count)||count<2||count>181||!Number.isFinite(fps)||fps<1||fps>30)throw Error("Invalid video frame limits");
+ if(!Number.isInteger(count)||count<2||count>241||!Number.isFinite(fps)||fps<1||fps>30)throw Error("Invalid video frame limits");
  if(signal.aborted)throw Error("Export cancelled");
  await bounded(Promise.resolve().then(()=>render(0)),3000,signal,"Video frame decode timed out");
  const stream=canvas.captureStream(fps);let rec;const chunks=[];
  try{
-  rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:1800000});
+  rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:Math.max(1800000,Math.min(6000000,canvas.width*canvas.height*6))});
   let stopped=false,recordError=null,settle;
   const done=new Promise(resolve=>{settle=resolve;});
   rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};

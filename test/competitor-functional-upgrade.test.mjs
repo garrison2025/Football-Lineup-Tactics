@@ -43,3 +43,8 @@ test("custom formations and independent opponent lineup preserve home identities
  const next=opponentFormation(q,"3-1-2",7);assert.deepEqual(new Set(next.players.map(x=>x.id)),new Set(q.players.map(x=>x.id)));
  const a=next.players[1],b=next.players[2],ax=a.x,ay=a.y,bx=b.x,by=b.y;swapStarters(next,a.id,b.id);assert.deepEqual([a.x,a.y,b.x,b.y],[bx,by,ax,ay]);validateProject(next);assert.equal(roleFamily(layout("4-3-3",11)[1].role),"DF");assert.ok(layout("4-3-3",11).some(x=>x.role==="LW"));
 });
+
+import {boardLayerOrder,moveLayerSelection} from "../public/core.mjs";
+import {encodeGifFrames} from "../public/video.mjs";
+test("unified layers reorder drawings and players in SVG and persist",()=>{const p=newProject(5),id=p.players[0].id;p.marks=[{id:"ball",type:"ball",points:[{x:.2,y:.4}],color:"#ffffff",label:""}];assert.equal(boardLayerOrder(p)[0],"ball");moveLayerSelection(p,["ball"],1);assert.equal(boardLayerOrder(p)[0],id);const q=validateProject(p),svg=pitchSvg(q,{interactive:true});assert.ok(svg.indexOf('data-player="'+id+'"')<svg.indexOf('data-mark="ball"'));assert.ok(anonymousProject(q).layerOrder.every(x=>x!=="ball"&&x!==id));});
+test("incremental GIF fallback honours cancellation",async()=>{const controller=new AbortController();const result=await encodeGifFrames(2,2,2,17,async()=>new Uint8ClampedArray(16),controller.signal);assert.equal((await result.arrayBuffer()).byteLength>0,true);await assert.rejects(()=>encodeGifFrames(2,2,2,17,async()=>{controller.abort();return new Uint8ClampedArray(16);},controller.signal),/cancelled/);});
